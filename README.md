@@ -14,7 +14,7 @@ make
 
 ## Tasks
 - [x] Initialise a private git repo with a readme
-- [ ] Create a makefile with the required rules
+- [x] Create a makefile with the required rules
 - [ ] Read all the subject
 - [ ] (bonus)
 
