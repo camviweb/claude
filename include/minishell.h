@@ -12,5 +12,7 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-# include <stdio.h> // test
+# include <stdio.h> // printf
+# include <stdlib.h> // malloc, free
+# include <unistd.h> // write
 #endif
