@@ -15,6 +15,7 @@ make
 ## Tasks
 - [x] Initialise a private git repo with a readme
 - [x] Create a makefile with the required rules
+- [ ] Create a list of tokens and identify the type of each
 - [ ] Read all the subject
 - [ ] (bonus)
 
@@ -27,8 +28,7 @@ make
 - [ ] valgrind
 
 ## Functions
-readline rl_clear_history rl_on_new_line
-rl_replace_line rl_redisplay add_history
+rl_clear_history rl_on_new_line rl_replace_line rl_redisplay add_history
 access open read
 close fork wait waitpid wait3 wait4 signal
 sigaction sigemptyset sigaddset kill exit

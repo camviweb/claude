@@ -12,7 +12,9 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-# include <stdio.h> // printf
+# include <readline/history.h>
+# include <readline/readline.h>
+# include <stdio.h>  // printf
 # include <stdlib.h> // malloc, free
 # include <unistd.h> // write
 #endif

@@ -5,7 +5,8 @@ SRCD	=src/
 OBJD	=obj
 
 CFLAGS	=-Wall -Wextra -Werror
-CC		=cc $(CFLAGS)
+RLFLAG	=-lreadline
+CC		=cc $(CFLAGS) $(RLFLAG)
 
 SRC		=$(addprefix $(SRCD), main.c \
 								utils.c \

@@ -14,5 +14,14 @@
 
 int	main(void)
 {
-	printf("Makefile works");
+	char *line;
+	
+	while (1)
+    {
+        line = readline("claude$ ");
+        printf("Line given: %s\n", line);
+        free(line);
+    }
+    return (0);
 }
+
