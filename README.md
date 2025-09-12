@@ -4,6 +4,14 @@
 ## Description
 Recode bash
 
+## Usage
+### Compilation
+```bash
+make
+```
+
+### Execution
+
 ## Tasks
 - [x] Initialise a private git repo with a readme
 - [ ] Create a makefile with the required rules
