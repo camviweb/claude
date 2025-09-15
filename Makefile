@@ -6,7 +6,6 @@ OBJD	=obj
 
 CFLAGS	=-Wall -Wextra -Werror
 RLFLAG	=-lreadline
-CC		=cc $(CFLAGS) $(RLFLAG)
 
 SRC		=$(addprefix $(SRCD), main.c \
 								utils.c \
@@ -18,11 +17,11 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	@echo "[CREATING] $(NAME)"
-	@$(CC) $^ -o $@
+	@cc $(RLFLAG) $^ -o $@
 
 $(OBJD)/%.o: $(SRCD)%.c | $(OBJD)
 	@echo "[COMPILING] $(notdir $<)"
-	@$(CC) -I$(INCD) -c $< -o $@
+	@cc $(CFLAGS) -I$(INCD) -c $< -o $@
 
 $(OBJD):
 	mkdir -p $(OBJD)

@@ -11,6 +11,9 @@ make
 ```
 
 ### Execution
+```bash
+./minishell
+```
 
 ## Tasks
 - [x] Initialise a private git repo with a readme
