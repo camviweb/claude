@@ -5,7 +5,15 @@ SRCD	=src/
 OBJD	=obj
 
 CFLAGS	=-Wall -Wextra -Werror
-RLFLAG	=-lreadline
+
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+    # macOS
+    RLFLAG = -L/opt/homebrew/opt/readline/lib -I/opt/homebrew/opt/readline/include -lreadline
+else
+    # Linux
+    RLFLAG = -lreadline
+endif
 
 SRC		=$(addprefix $(SRCD), main.c \
 								utils.c \
@@ -21,7 +29,7 @@ $(NAME): $(OBJ)
 
 $(OBJD)/%.o: $(SRCD)%.c | $(OBJD)
 	@echo "[COMPILING] $(notdir $<)"
-	@cc $(CFLAGS) -I$(INCD) -c $< -o $@
+	@cc $(CFLAGS) -I$(INCD) $(if $(findstring Darwin,$(UNAME_S)),-I/opt/homebrew/opt/readline/include,) -c $< -o $@
 
 $(OBJD):
 	mkdir -p $(OBJD)
