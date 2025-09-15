@@ -14,7 +14,7 @@
 # define MINISHELL_H
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <stdio.h>  // printf
+# include <stdio.h>  // printf, readline
 # include <stdlib.h> // malloc, free
 # include <unistd.h> // write
 #endif

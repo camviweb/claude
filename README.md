@@ -31,7 +31,7 @@ make
 - [ ] valgrind
 
 ## Functions
-rl_clear_history rl_on_new_line rl_replace_line rl_redisplay add_history
+rl_clear_history rl_on_new_line rl_replace_line rl_redisplay
 access open read
 close fork wait waitpid wait3 wait4 signal
 sigaction sigemptyset sigaddset kill exit

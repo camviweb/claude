@@ -14,14 +14,19 @@
 
 int	main(void)
 {
-	char *line;
-	
-	while (1)
-    {
-        line = readline("claude$ ");
-        printf("Line given: %s\n", line);
-        free(line);
-    }
-    return (0);
-}
+	char	*line;
 
+	while (1)
+	{
+		line = readline("claude$ ");
+		printf("Line given: %s\n", line);
+		if (!*line)
+		{
+			free(line);
+			continue ;
+		}
+		add_history(line);
+		free(line);
+	}
+	return (0);
+}
