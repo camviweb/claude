@@ -14,7 +14,7 @@ make
 
 ## Tasks
 - [x] Initialise a private git repo with a readme
-- [ ] Create a makefile with the required rules
+- [x] Create a makefile with the required rules
 - [ ] Read all the subject
 - [ ] (bonus)
 
@@ -29,7 +29,7 @@ make
 ## Functions
 readline rl_clear_history rl_on_new_line
 rl_replace_line rl_redisplay add_history
-printf malloc free write access open read
+access open read
 close fork wait waitpid wait3 wait4 signal
 sigaction sigemptyset sigaddset kill exit
 getcwd chdir stat lstat fstat unlink execve
