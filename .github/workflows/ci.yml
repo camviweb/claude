@@ -1,0 +1,22 @@
+name: ft_forge
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  ft-forge:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: ft_forge
+      uses: batuergun/ft_forge@v1
+      with:
+        project_path: '.'
+        makefile_target: 'all'
+        strict_mode: 'true'
