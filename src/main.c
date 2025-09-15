@@ -12,13 +12,25 @@
 
 #include "minishell.h"
 
+void	handle_signint(int signum)
+{
+	(void)signum;
+	printf("\n");
+	rl_replace_line("", 0);
+	rl_on_new_line();
+	rl_redisplay();
+}
+
 int	main(void)
 {
 	char	*line;
 
+	signal(SIGINT, handle_signint);
 	while (1)
 	{
 		line = readline("claude$ ");
+		if (!line)
+			break ;
 		printf("Line given: %s\n", line);
 		if (!*line)
 		{

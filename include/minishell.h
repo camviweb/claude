@@ -17,4 +17,5 @@
 # include <stdio.h>  // printf, readline
 # include <stdlib.h> // malloc, free
 # include <unistd.h> // write
+# include <signal.h> // signal
 #endif

@@ -24,6 +24,7 @@ make
 
 ## Questions 
 - [ ] Use a libft ? I think no for easier review
+- [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -31,9 +32,9 @@ make
 - [ ] valgrind
 
 ## Functions
-rl_clear_history rl_on_new_line rl_replace_line rl_redisplay
+rl_clear_history
 access open read
-close fork wait waitpid wait3 wait4 signal
+close fork wait waitpid wait3 wait4
 sigaction sigemptyset sigaddset kill exit
 getcwd chdir stat lstat fstat unlink execve
 dup dup2 pipe opendir readdir closedir
