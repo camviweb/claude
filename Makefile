@@ -25,7 +25,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	@echo "[CREATING] $(NAME)"
-	@cc $(RLFLAG) $^ -o $@
+	@cc $^ $(RLFLAG) -o $@
 
 $(OBJD)/%.o: $(SRCD)%.c | $(OBJD)
 	@echo "[COMPILING] $(notdir $<)"
