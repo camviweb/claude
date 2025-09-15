@@ -29,10 +29,11 @@ int	main(void)
 	while (1)
 	{
 		line = readline("claude$ ");
-		if (!line){
-            printf("exit");
-            break ;
-        }
+		if (!line)
+		{
+			printf("exit");
+			break ;
+		}
 		printf("Line given: %s\n", line);
 		if (!*line)
 		{
