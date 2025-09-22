@@ -31,15 +31,15 @@ int	main(void)
 		line = readline("claude$ ");
 		if (!line)
 		{
-			printf("exit");
+			printf("exit\n");
 			break ;
 		}
-		printf("Line given: %s\n", line);
 		if (!*line)
 		{
 			free(line);
 			continue ;
 		}
+		printf("Line given: %s\n", line);
 		add_history(line);
 		free(line);
 	}
