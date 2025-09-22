@@ -11,15 +11,21 @@ make
 ```
 
 ### Execution
+```bash
+./minishell
+```
 
 ## Tasks
 - [x] Initialise a private git repo with a readme
 - [x] Create a makefile with the required rules
+- [ ] Create a list of tokens and identify the type of each
 - [ ] Read all the subject
 - [ ] (bonus)
 
 ## Questions 
 - [ ] Use a libft ? I think no for easier review
+- [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
+- [ ] "\n" dans bash
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -27,15 +33,24 @@ make
 - [ ] valgrind
 
 ## Functions
-readline rl_clear_history rl_on_new_line
-rl_replace_line rl_redisplay add_history
+close fork waitpid kill exit chdir execve dup dup2 pipe
+microshell: strcmp, strncmp
+-- 
+rl_clear_history
 access open read
-close fork wait waitpid wait3 wait4 signal
-sigaction sigemptyset sigaddset kill exit
-getcwd chdir stat lstat fstat unlink execve
-dup dup2 pipe opendir readdir closedir
+wait wait3 wait4
+sigaction sigemptyset sigaddset
+getcwd stat lstat fstat unlink
+opendir readdir closedir
 strerror perror isatty ttyname ttyslot ioctl
 getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
+
+## Tests
+| Command | Ouput | No leaks | Status | 
+|---------|-------|----------|--------|
+|$ [Enter]|$<br>$ |✅|✅|
+|$ [Ctrl+C]|$ ^C<br>$ |✅|✅|
+|$ [Ctrl+D]|$<br>exit<br>[parent shell]% |✅|✅|
