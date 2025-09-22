@@ -25,6 +25,7 @@ make
 ## Questions 
 - [ ] Use a libft ? I think no for easier review
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
+- [ ] "\n" dans bash
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -46,3 +47,9 @@ getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
+
+## Tests
+| Command | Ouput | No leak | Status | 
+|---------|-------|---------|--------|
+|$ [Enter]|$<br>$|✅|✅|
+|$ [Ctrl+C]|$ |✅|✅|
