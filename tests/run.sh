@@ -37,7 +37,10 @@ fi
 filtered_cmds="$(mktemp)"
 trap 'rm -f "$filtered_cmds"' EXIT
 # Remove blank lines and comments starting with '#'
-grep -Ev '^[[:space:]]*(#|$)' "$cmds_file" > "$filtered_cmds"
+awk 'BEGIN{printed=0} !/^[[:space:]]*(#|$)/ {print; printed=1} END{ if (printed==0) exit 0 }' "$cmds_file" > "$filtered_cmds"
+if [ ! -s "$filtered_cmds" ]; then
+  echo "exit" > "$filtered_cmds"
+fi
 
 echo "[RUN] valgrind memory checks (readline reachable leaks suppressed)"
 set +e
@@ -49,7 +52,7 @@ $timeout_cmd valgrind \
   --error-exitcode=42 \
   --suppressions="$supp_file" \
   --track-origins=yes \
-  "$bin_path" < "$filtered_cmds"
+  "$bin_path" < "$filtered_cmds" 2>valgrind.log
 status=$?
 set -e
 
@@ -59,7 +62,8 @@ if [ $status -eq 124 ] || [ $status -eq 137 ]; then
 fi
 
 if [ $status -eq 42 ]; then
-  echo "[ERROR] valgrind reported memory errors." >&2
+  echo "[ERROR] valgrind reported memory errors. Output:" >&2
+  sed -n '1,200p' valgrind.log >&2 || true
   exit 1
 fi
 
