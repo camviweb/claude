@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/.." && pwd)"
+cd "$repo_root"
+
+if ! command -v valgrind >/dev/null 2>&1; then
+  echo "[ERROR] valgrind is not installed" >&2
+  exit 1
+fi
+
+timeout_cmd=""
+if command -v timeout >/dev/null 2>&1; then
+  timeout_cmd="timeout 15s"
+fi
+
+bin_path="./minishell"
+if [ ! -x "$bin_path" ]; then
+  echo "[INFO] building project"
+  make -j >/dev/null
+fi
+
+supp_file="tests/valgrind-readline.supp"
+if [ ! -f "$supp_file" ]; then
+  echo "[ERROR] suppression file not found at $supp_file" >&2
+  exit 1
+fi
+
+cmds_file="tests/commands.txt"
+if [ ! -f "$cmds_file" ]; then
+  echo "[ERROR] commands file not found at $cmds_file" >&2
+  exit 1
+fi
+
+filtered_cmds="$(mktemp)"
+trap 'rm -f "$filtered_cmds"' EXIT
+# Remove blank lines and comments starting with '#'
+grep -Ev '^[[:space:]]*(#|$)' "$cmds_file" > "$filtered_cmds"
+
+echo "[RUN] valgrind memory checks (readline reachable leaks suppressed)"
+set +e
+$timeout_cmd valgrind \
+  --quiet \
+  --leak-check=full \
+  --show-leak-kinds=all \
+  --errors-for-leak-kinds=definite,indirect,possible \
+  --error-exitcode=42 \
+  --suppressions="$supp_file" \
+  --track-origins=yes \
+  "$bin_path" < "$filtered_cmds"
+status=$?
+set -e
+
+if [ $status -eq 124 ] || [ $status -eq 137 ]; then
+  echo "[ERROR] test timed out (process may be stuck)." >&2
+  exit $status
+fi
+
+if [ $status -eq 42 ]; then
+  echo "[ERROR] valgrind reported memory errors." >&2
+  exit 1
+fi
+
+if [ $status -ne 0 ]; then
+  echo "[ERROR] minishell exited with non-zero status: $status" >&2
+  exit $status
+fi
+
+echo "[OK] valgrind passed (no unsuppressed leaks)"
+
+# Run interactive signal tests if expect is available
+if command -v expect >/dev/null 2>&1; then
+  echo "[RUN] Ctrl-C interactive test"
+  chmod +x tests/ctrl_c.exp
+  tests/ctrl_c.exp
+  echo "[RUN] Ctrl-D interactive test"
+  chmod +x tests/ctrl_d.exp
+  tests/ctrl_d.exp
+  echo "[OK] interactive signal tests passed"
+else
+  echo "[INFO] 'expect' not found; skipping interactive Ctrl-C/Ctrl-D tests"
+fi
+

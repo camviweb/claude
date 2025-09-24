@@ -20,3 +20,31 @@ jobs:
         project_path: '.'
         makefile_target: 'all'
         strict_mode: 'true'
+
+name: Valgrind CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential valgrind libreadline-dev expect
+
+      - name: Build
+        run: make -j
+
+      - name: Run valgrind tests
+        run: |
+          chmod +x tests/run.sh
+          make test
