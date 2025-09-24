@@ -12,7 +12,55 @@
 
 #include "minishell.h"
 
-static	int	ft_count_parts(char const *s, char c)
+int	ft_strlen(char *str)
+{
+	int	len;
+
+	len = 0;
+	while (str[len] != '\0')
+		len++;
+	return (len);
+}
+
+char	*ft_strdup(char *src)
+{
+	char	*dup;
+	int		j;
+
+	j = 0;
+	dup = malloc(sizeof(char *) * (ft_strlen(src) + 1));
+	if (!dup)
+		return (NULL);
+	while (src[j] != '\0')
+	{
+		dup[j] = src[j];
+		j++;
+	}
+	dup[j] = '\0';
+	return (dup);
+}
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*substr;
+	size_t	i;
+
+	i = 0;
+	if (start >= (unsigned int)ft_strlen((char *)s))
+		return (ft_strdup(""));
+	substr = malloc(sizeof(char *) * (len + 1));
+	if (!substr)
+		return (NULL);
+	while (s[start + i] && i < len)
+	{
+		substr[i] = s[start + i];
+		i++;
+	}
+	substr[i] = '\0';
+	return (substr);
+}
+
+int	ft_count_parts(char const *s, char c)
 {
 	int	count;
 	int	i;
@@ -31,7 +79,7 @@ static	int	ft_count_parts(char const *s, char c)
 	return (count);
 }
 
-static	int	get_lil_len(const char *s, char c)
+int	get_lil_len(const char *s, char c)
 {
 	int	lil_len;
 
@@ -44,27 +92,15 @@ static	int	get_lil_len(const char *s, char c)
 	return (lil_len);
 }
 
-static	char	**ft_free(char **new)
+char	**ft_free(char **new)
 {
-	char	**temp;
-
-	temp = new;
 	while (*new)
 	{
 		free(*new);
 		new++;
 	}
-	free(temp);
+	free(new);
 	return (NULL);
-}
-
-static	char	**ft_null(void)
-{
-	char	**new;
-
-	new = (char **)malloc(sizeof * new);
-	new[0] = NULL;
-	return (new);
 }
 
 char	**ft_split(char const *s, char c)
@@ -73,9 +109,9 @@ char	**ft_split(char const *s, char c)
 	char	**new;
 	int		count;
 
-	if (s[0] == '\0')
-		return (ft_null());
-	new = (char **)malloc(sizeof * new * (ft_count_parts(s, c) + 1));
+	if (!s || !*s)
+		return (NULL);
+	new = malloc(sizeof(char *) * (ft_count_parts(s, c) + 1));
 	if (!new)
 		return (NULL);
 	i = 0;
