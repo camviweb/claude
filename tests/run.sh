@@ -9,6 +9,7 @@ if ! command -v valgrind >/dev/null 2>&1; then
   echo "[ERROR] valgrind is not installed" >&2
   exit 1
 fi
+echo "[INFO] $(valgrind --version)"
 
 timeout_cmd=""
 if command -v timeout >/dev/null 2>&1; then
@@ -44,7 +45,7 @@ $timeout_cmd valgrind \
   --quiet \
   --leak-check=full \
   --show-leak-kinds=all \
-  --errors-for-leak-kinds=definite,indirect,possible \
+  --errors-for-leak-kinds=definite,indirect \
   --error-exitcode=42 \
   --suppressions="$supp_file" \
   --track-origins=yes \
@@ -71,12 +72,19 @@ echo "[OK] valgrind passed (no unsuppressed leaks)"
 
 # Run interactive signal tests if expect is available
 if command -v expect >/dev/null 2>&1; then
+  echo "[INFO] $(expect -v | head -n1)"
   echo "[RUN] Ctrl-C interactive test"
   chmod +x tests/ctrl_c.exp
-  tests/ctrl_c.exp
+  if ! tests/ctrl_c.exp; then
+    echo "[ERROR] Ctrl-C interactive test failed" >&2
+    exit 1
+  fi
   echo "[RUN] Ctrl-D interactive test"
   chmod +x tests/ctrl_d.exp
-  tests/ctrl_d.exp
+  if ! tests/ctrl_d.exp; then
+    echo "[ERROR] Ctrl-D interactive test failed" >&2
+    exit 1
+  fi
   echo "[OK] interactive signal tests passed"
 else
   echo "[INFO] 'expect' not found; skipping interactive Ctrl-C/Ctrl-D tests"

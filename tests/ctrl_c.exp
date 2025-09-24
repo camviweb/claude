@@ -26,10 +26,10 @@ expect {
   timeout { exit 1 }
 }
 
-# Exit cleanly
-send -- "exit\r"
+# Exit cleanly via Ctrl-D (EOF)
+send \004
 expect {
-  -re {exit\r\n} {}
+  -re {exit\r?\n} {}
   timeout {}
 }
 
