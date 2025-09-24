@@ -34,3 +34,21 @@
    ...
 }
 
+{
+   readline_pselect6_sig_param
+   Memcheck:Param
+   pselect6(sig)
+   ...
+   obj:*/libreadline.so*
+   ...
+}
+
+{
+   readline_pselect64_sig_param
+   Memcheck:Param
+   pselect64(sig)
+   ...
+   obj:*/libreadline.so*
+   ...
+}
+
