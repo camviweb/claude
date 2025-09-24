@@ -21,9 +21,15 @@ void	handle_signint(int signum)
 	rl_redisplay();
 }
 
+t_token *lexer(char *line)
+{
+	
+}
+
 int	main(void)
 {
 	char	*line;
+	t_token* tokens;
 
 	signal(SIGINT, handle_signint);
 	while (1)
@@ -41,6 +47,7 @@ int	main(void)
 		}
 		printf("Line given: %s\n", line);
 		add_history(line);
+		tokens = lexer(line);
 		free(line);
 	}
 	return (0);

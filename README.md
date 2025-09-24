@@ -25,7 +25,6 @@ make
 ## Questions 
 - [ ] Use a libft ? I think no for easier review
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
-- [ ] "\n" dans bash
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -33,9 +32,8 @@ make
 - [ ] valgrind
 
 ## Functions
-close fork waitpid kill exit chdir execve dup dup2 pipe
-microshell: strcmp, strncmp
--- 
+microshell: close fork waitpid kill exit chdir execve dup dup2 pipe + strcmp + strncmp
+
 rl_clear_history
 access open read
 wait wait3 wait4
