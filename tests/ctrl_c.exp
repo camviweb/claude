@@ -1,0 +1,39 @@
+#!/usr/bin/expect -f
+set timeout 10
+
+# Build valgrind command
+set supp "tests/valgrind-readline.supp"
+set cmd [list valgrind --quiet --leak-check=full --show-leak-kinds=all \
+  --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=42 \
+  --suppressions=$supp --track-origins=yes ./minishell]
+
+# Start minishell under a pty
+spawn -noecho {*}$cmd
+
+# Wait for prompt
+expect {
+  -re {claude\$ $} {}
+  timeout { exit 1 }
+}
+
+# Send Ctrl-C (SIGINT)
+send \003
+
+# After SIGINT, handler should print a newline and redisplay prompt
+expect {
+  -re {\r\n.*claude\$ $} {}
+  -re {claude\$ $} {}
+  timeout { exit 1 }
+}
+
+# Exit cleanly via Ctrl-D (EOF)
+send \004
+expect {
+  -re {exit\r?\n} {}
+  timeout {}
+}
+
+# Propagate child's exit code
+set result [wait]
+exit [lindex $result 3]
+

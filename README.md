@@ -54,3 +54,13 @@ Last session: page 5/10 done
 |$ [Enter]|$<br>$ |✅|✅|
 |$ [Ctrl+C]|$ ^C<br>$ |✅|✅|
 |$ [Ctrl+D]|$<br>exit<br>[parent shell]% |✅|✅|
+
+### Automated tests & CI
+
+- Put your commands in `tests/commands.txt` (one per line). Lines starting with `#` or blank lines are ignored.
+- Run locally:
+
+```
+make
+make test
+```
