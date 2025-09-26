@@ -45,10 +45,3 @@ getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
-
-## Tests
-| Command | Ouput | No leaks | Status | 
-|---------|-------|----------|--------|
-|$ [Enter]|$<br>$ |✅|✅|
-|$ [Ctrl+C]|$ ^C<br>$ |✅|✅|
-|$ [Ctrl+D]|$<br>exit<br>[parent shell]% |✅|✅|
