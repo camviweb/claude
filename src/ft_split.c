@@ -12,34 +12,6 @@
 
 #include "minishell.h"
 
-int	ft_strlen(char *str)
-{
-	int	len;
-
-	len = 0;
-	while (str[len] != '\0')
-		len++;
-	return (len);
-}
-
-char	*ft_strdup(char *src)
-{
-	char	*dup;
-	int		j;
-
-	j = 0;
-	dup = malloc(sizeof(char *) * (ft_strlen(src) + 1));
-	if (!dup)
-		return (NULL);
-	while (src[j] != '\0')
-	{
-		dup[j] = src[j];
-		j++;
-	}
-	dup[j] = '\0';
-	return (dup);
-}
-
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*substr;
@@ -97,7 +69,7 @@ char	**ft_free(char **new)
 	while (*new)
 	{
 		free(*new);
-		new++;
+		new ++;
 	}
 	free(new);
 	return (NULL);
@@ -105,8 +77,8 @@ char	**ft_free(char **new)
 
 char	**ft_split(char const *s, char c)
 {
-	int		i;
 	char	**new;
+	int		i;
 	int		count;
 
 	if (!s || !*s)

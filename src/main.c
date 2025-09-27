@@ -21,15 +21,14 @@ void	handle_signint(int signum)
 	rl_redisplay();
 }
 
-t_token *lexer(char *line)
+t_token	*lexer(char *line)
 {
-	
 }
 
 int	main(void)
 {
 	char	*line;
-	t_token* tokens;
+	t_token	*tokens;
 
 	signal(SIGINT, handle_signint);
 	while (1)
