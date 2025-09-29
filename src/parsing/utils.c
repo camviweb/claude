@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 00:01:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/09/30 00:43:59 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ int	is_operator(char c)
 {
 	return (c == '|' || c == '<' || c == '>');
 }
-
 
 void	print_tokens(t_token *head)
 {
