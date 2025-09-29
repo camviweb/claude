@@ -15,5 +15,6 @@ int	process_input(char *line)
         return (0);
     }
 	print_tokens(tokens);
+	free_tokens(tokens);
 	return (1);
 }
