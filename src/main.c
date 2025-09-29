@@ -48,7 +48,7 @@ int	main(void)
 		}
 		printf("Line given: %s\n", line);
 		add_history(line);
-		if (!lexer(claude.tokens, &line))
+		if (!lexer(claude.tokens, line))
 		{
 			free(line); // wrap
 			exit(1);

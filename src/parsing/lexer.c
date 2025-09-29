@@ -53,67 +53,73 @@ int	add_word(t_token *head, char **line)
 		return (0);
 	add_token(head, new);
 	(*line) += len;
-	return (1);
+	return (len);
 }
 
 int	add_special(t_token *head, char **line)
 {
 	t_token	*new;
+	int		len;
 
+	len = 0;
 	if (!ft_strncmp(*line, "<<", 2))
 	{
 		new = create_token(is_special(*line), "<<");
-		(*line) += 2;
+		len += 2;
 	}
 	else if (!ft_strncmp(*line, ">>", 2))
 	{
 		new = create_token(is_special(*line), "<<");
-		(*line) += 2;
+		len += 2;
 	}
 	else if (!ft_strncmp(*line, "<", 1))
 	{
 		new = create_token(is_special(*line), "<");
-		(*line) += 1;
+		len += 1;
 	}
 	else if (!ft_strncmp(*line, ">", 1))
 	{
 		new = create_token(is_special(*line), ">");
-		(*line) += 1;
+		len += 1;
 	}
 	else if (!ft_strncmp(*line, "|", 1))
 	{
 		new = create_token(is_special(*line), "|");
-		(*line) += 1;
+		len += 1;
 	}
 	else
         return (0);
 	if (!new)
 		return (0);
 	add_token(head, new);
-	return (1);
+	return (len);
 }
 
-int	lexer(t_token *head, char **line)
+int	lexer(t_token *head, char *line)
 {
-	while (**line)
+	int	i;
+
+	i = 0;
+	while (line[i])
 	{
-		printf("in while with %c\n", **line);
-		while (*line && (**line == ' ' || **line == '\t'))
+		printf("in while with %c\nis special: %i\n", line[i], is_special(line));
+
+		if (line[i] && (line[i] == ' ' || line[i] == '\t'))
 		{
 			printf("space increment\n");
-			(*line)++;
+			i++;
 		}
-		if (*line && is_special(*line) && !add_special(head, line))
+		else if (is_special(line))
 		{
+			i += add_special(head, &line);
 			printf("special increment");
 			free_tokens(head);
-			return (0);
 		}
-		else if (*line && !add_word(head, line))
+		else
 		{
+			i += add_word(head, &line);
 			printf("word increment");
 			free_tokens(head);
-			return (0);
 		}
 	}
 	return (1);

@@ -48,7 +48,7 @@ t_token				*create_token(t_token_type type, char *val);
 void				add_token(t_token *head, t_token *new);
 int					add_special(t_token *head, char **line);
 int					add_word(t_token *head, char **line);
-int					lexer(t_token *head, char **line);
+int					lexer(t_token *head, char *line);
 
 // utils.c
 int					is_special(char *str);
