@@ -58,4 +58,7 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+test: $(NAME)
+	@bash tests/run.sh
+
+.PHONY: all clean fclean re test

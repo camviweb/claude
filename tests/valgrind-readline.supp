@@ -1,0 +1,54 @@
+{
+   readline_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libreadline.so*
+   ...
+}
+
+{
+   history_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libhistory.so*
+   ...
+}
+
+{
+   tinfo_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libtinfo.so*
+   ...
+}
+
+{
+   ncursesw_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libncursesw.so*
+   ...
+}
+
+{
+   readline_pselect6_sig_param
+   Memcheck:Param
+   pselect6(sig)
+   ...
+   obj:*/libreadline.so*
+   ...
+}
+
+{
+   readline_pselect64_sig_param
+   Memcheck:Param
+   pselect64(sig)
+   ...
+   obj:*/libreadline.so*
+   ...
+}
+

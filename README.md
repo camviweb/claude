@@ -40,3 +40,13 @@ getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
+
+### Automated tests & CI
+
+- Put your commands in `tests/commands.txt` (one per line). Lines starting with `#` or blank lines are ignored.
+- Run locally:
+
+```
+make
+make test
+```
