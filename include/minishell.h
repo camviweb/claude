@@ -17,30 +17,58 @@
 # include <readline/readline.h>
 # include <signal.h> // signal
 # include <stdio.h>  // printf, readline
-# include <stdlib.h> // malloc, free
+# include <stdlib.h> // malloc, free, exit
 # include <unistd.h> // write
 
 typedef enum e_token
 {
-	WORD,
+	INPUT,   // "<"
+	HEREDOC, // "<<"
+	OUTPUT,  // ">"
+	APPEND,  // ">>"
 	PIPE,
-	REDIRECT_IN,
-	REDIRECT_OUT,
-	APPEND,
-	HEREDOC,
-	QUOTE,
+	CMD,
+	ARG,
 }					t_token_type;
 
 typedef struct s_token
 {
 	t_token_type	type;
 	char			*val;
+	struct s_token	*next;
 }					t_token;
 
-// ft_split.c
+typedef struct s_claude
+{
+	t_token			*tokens;
+}					t_claude;
+
+// lexer.c
+t_token				*create_token(t_token_type type, char *val);
+void				add_token(t_token *head, t_token *new);
+int					add_special(t_token *head, char **line);
+int					add_word(t_token *head, char **line);
+int					lexer(t_token *head, char **line);
 
 // utils.c
-int					ft_strlen(char *str);
+int					is_special(char *str);
+void				print_tokens(t_token *head);
+void				free_tokens(t_token *head);
+
+// ft_split.c
+char				**ft_free(char **new);
+char				**ft_split(char const *s, char c);
+
+// ft_strdup.c
 char				*ft_strdup(char *src);
+
+// ft_strlen.c
+int					ft_strlen(char *str);
+
+// ft_strncmp.c
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
+// ft_substr.c
+char				*ft_substr(char const *s, unsigned int start, size_t len);
 
 #endif

@@ -1,41 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 16:28:55 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/12 16:28:58 by canguyen         ###   ########.fr       */
+/*   Created: 2024/11/16 12:20:32 by canguyen          #+#    #+#             */
+/*   Updated: 2024/12/06 13:20:31 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../include/minishell.h"
 
-int	ft_strlen(char *str)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	int	len;
+	size_t	i;
 
-	len = 0;
-	while (str[len] != '\0')
-		len++;
-	return (len);
-}
-
-char	*ft_strdup(char *src)
-{
-	char	*dup;
-	int		j;
-
-	j = 0;
-	dup = malloc(sizeof(char *) * (ft_strlen(src) + 1));
-	if (!dup)
-		return (NULL);
-	while (src[j] != '\0')
+	i = 0;
+	while (i < n)
 	{
-		dup[j] = src[j];
-		j++;
+		if (s1[i] < s2[i])
+			return (-1);
+		else if (s1[i] > s2[i])
+			return (1);
+		else
+			i++;
 	}
-	dup[j] = '\0';
-	return (dup);
+	return (0);
 }

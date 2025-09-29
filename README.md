@@ -16,15 +16,11 @@ make
 ```
 
 ## Tasks
-- [x] Initialise a private git repo with a readme
-- [x] Create a makefile with the required rules
-- [ ] Create a list of tokens and identify the type of each
 - [ ] Read all the subject
-- [ ] (bonus)
 
 ## Questions 
-- [ ] Use a libft ? I think no for easier review
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
+- [ ] `cat|ls`
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -32,8 +28,7 @@ make
 - [ ] valgrind
 
 ## Functions
-microshell: close fork waitpid kill exit chdir execve dup dup2 pipe + strcmp + strncmp
-
+microshell: close fork waitpid kill chdir execve dup dup2 pipe + strcmp + strncmp
 rl_clear_history
 access open read
 wait wait3 wait4

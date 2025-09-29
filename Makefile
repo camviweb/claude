@@ -2,7 +2,7 @@ NAME	=minishell
 
 INCD	=include
 SRCD	=src/
-OBJD	=obj
+OBJD	=obj/
 
 CFLAGS	=-Wall -Wextra -Werror
 
@@ -16,10 +16,16 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
-								utils.c \
+								parsing/lexer.c \
+								parsing/utils.c \
+								utils/ft_split.c \
+								utils/ft_strdup.c \
+								utils/ft_strlen.c \
+								utils/ft_strncmp.c \
+								utils/ft_substr.c \
 								)
 
-OBJ		= $(patsubst $(SRCD)%.c, $(OBJD)/%.o, $(SRC))
+OBJ		= $(patsubst $(SRCD)%.c, $(OBJD)%.o, $(SRC))
 
 all: $(NAME)
 
@@ -27,12 +33,10 @@ $(NAME): $(OBJ)
 	@echo "[CREATING] $(NAME)"
 	@cc $^ $(RLFLAG) -o $@
 
-$(OBJD)/%.o: $(SRCD)%.c | $(OBJD)
+$(OBJD)%.o: $(SRCD)%.c
+	@mkdir -p $(@D)
 	@echo "[COMPILING] $(notdir $<)"
 	@cc $(CFLAGS) -I$(INCD) $(if $(findstring Darwin,$(UNAME_S)),-I/opt/homebrew/opt/readline/include,) -c $< -o $@
-
-$(OBJD):
-	mkdir -p $(OBJD)
 
 clean:
 	@if [ -d $(OBJD) ]; then \

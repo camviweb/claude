@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../include/minishell.h"
 
 void	handle_signint(int signum)
 {
@@ -21,22 +21,24 @@ void	handle_signint(int signum)
 	rl_redisplay();
 }
 
-t_token	*lexer(char *line)
+void init(t_claude *claude)
 {
+	claude->tokens = NULL;
 }
 
 int	main(void)
 {
-	char	*line;
-	t_token	*tokens;
+	char		*line;
+	t_claude	claude;
 
 	signal(SIGINT, handle_signint);
+	init(&claude);
 	while (1)
 	{
 		line = readline("claude$ ");
 		if (!line)
 		{
-			printf("exit\n");
+			printf("exit\n"); // wrap
 			break ;
 		}
 		if (!*line)
@@ -46,7 +48,13 @@ int	main(void)
 		}
 		printf("Line given: %s\n", line);
 		add_history(line);
-		tokens = lexer(line);
+		if (!lexer(claude.tokens, &line))
+		{
+			free(line); // wrap
+			exit(1);
+		}
+		printf("lexer ok\n");
+		print_tokens(claude.tokens);
 		free(line);
 	}
 	return (0);
