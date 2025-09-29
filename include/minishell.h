@@ -22,10 +22,10 @@
 
 typedef enum e_token_type
 {
-	INPUT,   // "<"
-	HEREDOC, // "<<"
-	OUTPUT,  // ">"
-	APPEND,  // ">>"
+	INPUT,
+	HEREDOC,
+	OUTPUT,
+	APPEND,
 	PIPE,
 	CMD,
 	ARG,

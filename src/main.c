@@ -21,24 +21,17 @@ void	handle_signint(int signum)
 	rl_redisplay();
 }
 
-// void init(t_claude *claude)
-// {
-// 	claude->tokens = NULL;
-// }
-
 int	main(void)
 {
 	char		*line;
-	// t_claude	claude;
 
 	signal(SIGINT, handle_signint);
-	// init(&claude);
 	while (1)
 	{
 		line = readline("claude$ ");
 		if (!line)
 		{
-			printf("exit\n"); // wrap
+			printf("exit\n");
 			break ;
 		}
 		if (!process_input(line))

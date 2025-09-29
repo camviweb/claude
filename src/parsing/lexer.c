@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lexer.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
+/*   Updated: 2025/09/30 00:02:25 by canguyen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/minishell.h"
 
 t_token	*create_token(t_token_type type, char *val)
@@ -40,12 +52,13 @@ int	add_word(t_token **head, char *line, int i)
 	t_token	*new;
 
 	len = 0;
-	while (line[i + len] && !is_whitespace(line[i + len]) && !is_operator(line[i + len]))
+	while (line[i + len] && !is_whitespace(line[i + len]) && \
+!is_operator(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)
-		return(-1);
-	new = create_token(CMD, word); // to adapt
+		return (-1);
+	new = create_token(CMD, word);
 	free(word);
 	if (!new)
 		return (-1);
