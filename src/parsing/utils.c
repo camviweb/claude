@@ -23,21 +23,6 @@ int	is_operator(char c)
 	return (c == '|' || c == '<' || c == '>');
 }
 
-// update
-int	is_special(char *str)
-{
-	if (!ft_strncmp(str, "<<", 2))
-		return (HEREDOC);
-	else if (!ft_strncmp(str, ">>", 2))
-		return (APPEND);
-	else if (!ft_strncmp(str, "<", 1))
-		return (INPUT);
-	else if (!ft_strncmp(str, ">", 1))
-		return (OUTPUT);
-	else if (!ft_strncmp(str, "|", 1))
-		return (PIPE);
-	return (0);
-}
 
 void	print_tokens(t_token *head)
 {
