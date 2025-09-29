@@ -1,5 +1,17 @@
 #include "../../include/minishell.h"
 
+int	is_whitespace(char c)
+{
+	return (c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f'
+		|| c == '\r');
+}
+
+int	is_operator(char c)
+{
+	return (c == '|' || c == '<' || c == '>');
+}
+
+// update
 int is_special(char *str)
 {
     if (!ft_strncmp(str, "<<", 2))
@@ -24,18 +36,5 @@ void print_tokens(t_token *head)
     {
         printf("val = %s, type = %d\n", tmp->val, tmp->type);
         tmp = tmp->next;
-    }
-}
-
-void free_tokens(t_token *head)
-{
-    t_token *tmp;
-
-    while (head)
-    {
-        tmp = head->next;
-        free(head->val);
-        free(head);
-        head = tmp;
     }
 }

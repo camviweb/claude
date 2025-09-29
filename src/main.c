@@ -21,18 +21,18 @@ void	handle_signint(int signum)
 	rl_redisplay();
 }
 
-void init(t_claude *claude)
-{
-	claude->tokens = NULL;
-}
+// void init(t_claude *claude)
+// {
+// 	claude->tokens = NULL;
+// }
 
 int	main(void)
 {
 	char		*line;
-	t_claude	claude;
+	// t_claude	claude;
 
 	signal(SIGINT, handle_signint);
-	init(&claude);
+	// init(&claude);
 	while (1)
 	{
 		line = readline("claude$ ");
@@ -41,20 +41,11 @@ int	main(void)
 			printf("exit\n"); // wrap
 			break ;
 		}
-		if (!*line)
+		if (!process_input(line))
 		{
 			free(line);
-			continue ;
+			break ;
 		}
-		printf("Line given: %s\n", line);
-		add_history(line);
-		if (!lexer(claude.tokens, line))
-		{
-			free(line); // wrap
-			exit(1);
-		}
-		printf("lexer ok\n");
-		print_tokens(claude.tokens);
 		free(line);
 	}
 	return (0);

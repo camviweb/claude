@@ -18,109 +18,89 @@ t_token	*create_token(t_token_type type, char *val)
 	return (new);
 }
 
-void	add_token(t_token *head, t_token *new)
+void	add_token(t_token **head, t_token *new)
 {
 	t_token	*current;
 
-	if (!head)
+	if (!*head)
 	{
-		head = new;
+		*head = new;
 		return ;
 	}
-	current = head;
+	current = *head;
 	while (current->next)
 		current = current->next;
 	current->next = new;
 }
 
-int	add_word(t_token *head, char **line)
+int	add_word(t_token **head, char *line, int i)
 {
 	char	*word;
 	int		len;
 	t_token	*new;
 
 	len = 0;
-	while (*line && **line != ' ' && **line != '\t' && !is_special(*line))
-	{
-		(*line)++;
+	while (line[i + len] && !is_whitespace(line[i + len]) && !is_operator(line[i + len]))
 		len++;
-	}
-	(*line) -= len;
-	word = ft_substr(*line, 0, len);
+	word = ft_substr(line, i, len);
+	if (!word)
+		return(-1);
 	new = create_token(CMD, word); // to adapt
 	free(word);
 	if (!new)
-		return (0);
+		return (-1);
 	add_token(head, new);
-	(*line) += len;
-	return (len);
+	return (i + len);
 }
 
-int	add_special(t_token *head, char **line)
+int	add_special(t_token **head, char *line, int i)
 {
 	t_token	*new;
 	int		len;
 
-	len = 0;
-	if (!ft_strncmp(*line, "<<", 2))
-	{
-		new = create_token(is_special(*line), "<<");
-		len += 2;
-	}
-	else if (!ft_strncmp(*line, ">>", 2))
-	{
-		new = create_token(is_special(*line), "<<");
-		len += 2;
-	}
-	else if (!ft_strncmp(*line, "<", 1))
-	{
-		new = create_token(is_special(*line), "<");
-		len += 1;
-	}
-	else if (!ft_strncmp(*line, ">", 1))
-	{
-		new = create_token(is_special(*line), ">");
-		len += 1;
-	}
-	else if (!ft_strncmp(*line, "|", 1))
-	{
-		new = create_token(is_special(*line), "|");
-		len += 1;
-	}
+	len = 1;
+	if (line[i] == '>' && line[i + 1] && line[i + 1] == '>')
+		new = create_token(APPEND, ">>");
+	else if (line[i] == '>')
+		new = create_token(OUTPUT, ">");
+	else if (line[i] == '<' && line[i + 1] && line[i + 1] == '<')
+		new = create_token(HEREDOC, "<<");
+	else if (line[i] == '<')
+		new = create_token(INPUT, "<");
 	else
-        return (0);
+		new = create_token(PIPE, "|");
 	if (!new)
-		return (0);
+		return (-1);
+	if (ft_strlen(new->val) == 2)
+		len++;
 	add_token(head, new);
-	return (len);
+	return (i + len);
 }
 
-int	lexer(t_token *head, char *line)
+t_token	*lexer(char *line)
 {
-	int	i;
+	int		i;
+	t_token	*head;
 
 	i = 0;
+	head = NULL;
 	while (line[i])
 	{
-		printf("in while with %c\nis special: %i\n", line[i], is_special(line));
-
-		if (line[i] && (line[i] == ' ' || line[i] == '\t'))
-		{
-			printf("space increment\n");
+		printf("in while with %c\n", line[i]);
+		if (is_whitespace(line[i]))
 			i++;
-		}
-		else if (is_special(line))
+		else if (is_operator(line[i]))
 		{
-			i += add_special(head, &line);
-			printf("special increment");
-			free_tokens(head);
+			i = add_special(&head, line, i);
+			if (i == -1)
+				return (free_tokens(head));
 		}
 		else
 		{
-			i += add_word(head, &line);
-			printf("word increment");
-			free_tokens(head);
+			i = add_word(&head, line, i);
+			if (i == -1)
+				return (free_tokens(head));
 		}
 	}
-	return (1);
+	return (head);
 }

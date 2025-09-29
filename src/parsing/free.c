@@ -1,6 +1,6 @@
 #include "../../include/minishell.h"
 
-void free_tokens(t_token *head)
+t_token *free_tokens(t_token *head)
 {
     t_token *tmp;
 
@@ -11,4 +11,5 @@ void free_tokens(t_token *head)
         free(head);
         head = tmp;
     }
+    return (NULL);
 }

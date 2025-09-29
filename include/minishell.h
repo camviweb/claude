@@ -20,7 +20,7 @@
 # include <stdlib.h> // malloc, free, exit
 # include <unistd.h> // write
 
-typedef enum e_token
+typedef enum e_token_type
 {
 	INPUT,   // "<"
 	HEREDOC, // "<<"
@@ -38,22 +38,29 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
-typedef struct s_claude
-{
-	t_token			*tokens;
-}					t_claude;
+// typedef struct s_claude
+// {
+// 	t_token			*tokens;
+// }					t_claude;
+
+// free.c
+t_token				*free_tokens(t_token *head);
+
+// input.c
+int					process_input(char *line);
 
 // lexer.c
 t_token				*create_token(t_token_type type, char *val);
-void				add_token(t_token *head, t_token *new);
-int					add_special(t_token *head, char **line);
-int					add_word(t_token *head, char **line);
-int					lexer(t_token *head, char *line);
+void				add_token(t_token **head, t_token *new);
+int					add_special(t_token **head, char *line, int i);
+int					add_word(t_token **head, char *line, int i);
+t_token				*lexer(char *line);
 
 // utils.c
+int					is_whitespace(char c);
+int					is_operator(char c);
 int					is_special(char *str);
 void				print_tokens(t_token *head);
-void				free_tokens(t_token *head);
 
 // ft_split.c
 char				**ft_free(char **new);
