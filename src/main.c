@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../include/minishell.h"
 
 void	handle_signint(int signum)
 {
@@ -23,7 +23,7 @@ void	handle_signint(int signum)
 
 int	main(void)
 {
-	char	*line;
+	char		*line;
 
 	signal(SIGINT, handle_signint);
 	while (1)
@@ -34,13 +34,11 @@ int	main(void)
 			printf("exit\n");
 			break ;
 		}
-		if (!*line)
+		if (!process_input(line))
 		{
 			free(line);
-			continue ;
+			break ;
 		}
-		printf("Line given: %s\n", line);
-		add_history(line);
 		free(line);
 	}
 	return (0);

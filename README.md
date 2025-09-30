@@ -16,16 +16,11 @@ make
 ```
 
 ## Tasks
-- [x] Initialise a private git repo with a readme
-- [x] Create a makefile with the required rules
-- [ ] Create a list of tokens and identify the type of each
 - [ ] Read all the subject
-- [ ] (bonus)
 
 ## Questions 
-- [ ] Use a libft ? I think no for easier review
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
-- [ ] "\n" dans bash
+- [ ] `cat|ls`
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -33,9 +28,7 @@ make
 - [ ] valgrind
 
 ## Functions
-close fork waitpid kill exit chdir execve dup dup2 pipe
-microshell: strcmp, strncmp
--- 
+microshell: close fork waitpid kill chdir execve dup dup2 pipe + strcmp + strncmp
 rl_clear_history
 access open read
 wait wait3 wait4
@@ -47,13 +40,6 @@ getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
-
-## Tests
-| Command | Ouput | No leaks | Status | 
-|---------|-------|----------|--------|
-|$ [Enter]|$<br>$ |✅|✅|
-|$ [Ctrl+C]|$ ^C<br>$ |✅|✅|
-|$ [Ctrl+D]|$<br>exit<br>[parent shell]% |✅|✅|
 
 ### Automated tests & CI
 

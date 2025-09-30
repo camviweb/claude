@@ -12,10 +12,70 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-# include <stdio.h>  // printf, readline
-# include <stdlib.h> // malloc, free
-# include <unistd.h> // write
-# include <signal.h> // signal
+
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <signal.h> // signal
+# include <stdio.h>  // printf, readline
+# include <stdlib.h> // malloc, free, exit
+# include <unistd.h> // write
+
+typedef enum e_token_type
+{
+	INPUT,
+	HEREDOC,
+	OUTPUT,
+	APPEND,
+	PIPE,
+	CMD,
+	ARG,
+}					t_token_type;
+
+typedef struct s_token
+{
+	t_token_type	type;
+	char			*val;
+	struct s_token	*next;
+}					t_token;
+
+// typedef struct s_claude
+// {
+// 	t_token			*tokens;
+// }					t_claude;
+
+// free.c
+t_token				*free_tokens(t_token *head);
+
+// input.c
+int					process_input(char *line);
+
+// lexer.c
+t_token				*create_token(t_token_type type, char *val);
+void				add_token(t_token **head, t_token *new);
+int					add_special(t_token **head, char *line, int i);
+int					add_word(t_token **head, char *line, int i);
+t_token				*lexer(char *line);
+
+// utils.c
+int					is_whitespace(char c);
+int					is_operator(char c);
+int					is_special(char *str);
+void				print_tokens(t_token *head);
+
+// ft_split.c
+char				**ft_free(char **new);
+char				**ft_split(char const *s, char c);
+
+// ft_strdup.c
+char				*ft_strdup(char *src);
+
+// ft_strlen.c
+int					ft_strlen(char *str);
+
+// ft_strncmp.c
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
+// ft_substr.c
+char				*ft_substr(char const *s, unsigned int start, size_t len);
+
 #endif
