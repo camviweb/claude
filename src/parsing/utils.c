@@ -23,6 +23,11 @@ int	is_operator(char c)
 	return (c == '|' || c == '<' || c == '>');
 }
 
+int	is_quote(char c)
+{
+	return (c == '\'' || c == '\"');
+}
+
 void	print_tokens(t_token *head)
 {
 	t_token	*tmp;

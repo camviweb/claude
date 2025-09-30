@@ -6,43 +6,14 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 00:02:25 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/09/30 18:18:44 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-t_token	*create_token(t_token_type type, char *val)
+int	add_quote(t_token **head, char *line, int i)
 {
-	t_token	*new;
-
-	new = malloc(sizeof(t_token));
-	if (!new)
-		return (NULL);
-	new->type = type;
-	new->val = ft_strdup(val);
-	if (!new->val)
-	{
-		free(new);
-		return (NULL);
-	}
-	new->next = NULL;
-	return (new);
-}
-
-void	add_token(t_token **head, t_token *new)
-{
-	t_token	*current;
-
-	if (!*head)
-	{
-		*head = new;
-		return ;
-	}
-	current = *head;
-	while (current->next)
-		current = current->next;
-	current->next = new;
 }
 
 int	add_word(t_token **head, char *line, int i)
@@ -103,17 +74,13 @@ t_token	*lexer(char *line)
 		if (is_whitespace(line[i]))
 			i++;
 		else if (is_operator(line[i]))
-		{
 			i = add_special(&head, line, i);
-			if (i == -1)
-				return (free_tokens(head));
-		}
+		else if (is_quote(line[i]))
+			i = add_quote(&head, line, i);
 		else
-		{
 			i = add_word(&head, line, i);
-			if (i == -1)
-				return (free_tokens(head));
-		}
+		if (i == -1)
+			return (free_tokens(head));
 	}
 	return (head);
 }
