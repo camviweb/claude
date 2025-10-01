@@ -44,7 +44,7 @@ int	add_word(t_token **head, char *line, int i)
 
 	len = 0;
 	while (line[i + len] && !is_whitespace(line[i + len]) && \
-!is_operator(line[i + len]))
+!is_operator(line[i + len]) && !is_quote(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)
