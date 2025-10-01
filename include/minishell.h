@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/12 16:28:36 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/01 18:06:15 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,12 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
+typedef struct s_cmd
+{
+	char			**argv;
+	struct s_cmd	*next;
+}					t_cmd;
+
 // typedef struct s_claude
 // {
 // 	t_token			*tokens;
@@ -60,6 +66,9 @@ t_token				*lexer(char *line);
 t_token				*create_token(t_token_type type, char *val,
 						int was_single_quote);
 void				add_token(t_token **head, t_token *new);
+
+// parser.c
+t_cmd				*parser(t_token *tokens);
 
 // utils.c
 int					is_whitespace(char c);
