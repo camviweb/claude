@@ -35,7 +35,8 @@ void	print_tokens(t_token *head)
 	tmp = head;
 	while (tmp)
 	{
-		printf("val = %s, type = %d\n", tmp->val, tmp->type);
+		printf("type = %d, val = %s, was_single_quote = %d\n", tmp->type,
+			tmp->val, tmp->was_single_quote);
 		tmp = tmp->next;
 	}
 }

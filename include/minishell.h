@@ -35,6 +35,7 @@ typedef struct s_token
 {
 	t_token_type	type;
 	char			*val;
+	int				was_single_quote;
 	struct s_token	*next;
 }					t_token;
 
@@ -50,16 +51,21 @@ t_token				*free_tokens(t_token *head);
 int					process_input(char *line);
 
 // lexer.c
-t_token				*create_token(t_token_type type, char *val);
-void				add_token(t_token **head, t_token *new);
+int					add_quote(t_token **head, char *line, int i);
 int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
 t_token				*lexer(char *line);
+
+// list.c
+t_token				*create_token(t_token_type type, char *val,
+						int was_single_quote);
+void				add_token(t_token **head, t_token *new);
 
 // utils.c
 int					is_whitespace(char c);
 int					is_operator(char c);
 int					is_special(char *str);
+int					is_quote(char c);
 void				print_tokens(t_token *head);
 
 // ft_split.c

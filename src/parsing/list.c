@@ -12,20 +12,21 @@
 
 #include "../../include/minishell.h"
 
-t_token	*create_token(t_token_type type, char *val)
+t_token	*create_token(t_token_type type, char *val, int was_single_quote)
 {
 	t_token	*new;
 
 	new = malloc(sizeof(t_token));
 	if (!new)
 		return (NULL);
-	new->type = type;
 	new->val = ft_strdup(val);
 	if (!new->val)
 	{
 		free(new);
 		return (NULL);
 	}
+	new->type = type;
+	new->was_single_quote = was_single_quote;
 	new->next = NULL;
 	return (new);
 }

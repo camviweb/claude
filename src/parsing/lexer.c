@@ -14,6 +14,26 @@
 
 int	add_quote(t_token **head, char *line, int i)
 {
+	int		start;
+	char	*in_quote;
+	int		len;
+	t_token	*new;
+	int		is_single_quote;
+
+	start = i + 1;
+	len = 0;
+	is_single_quote = (line[i] == '\'');
+	while (line[start + len] && line[start + len] != line[i])
+		len++;
+	in_quote = ft_substr(line, start, len);
+	if (!in_quote)
+		return (-1);
+	new = create_token(CMD, in_quote, is_single_quote);
+	free(in_quote);
+	if (!new)
+		return (-1);
+	add_token(head, new);
+	return (start + len + 1);
 }
 
 int	add_word(t_token **head, char *line, int i)
@@ -29,7 +49,7 @@ int	add_word(t_token **head, char *line, int i)
 	word = ft_substr(line, i, len);
 	if (!word)
 		return (-1);
-	new = create_token(CMD, word);
+	new = create_token(CMD, word, 0);
 	free(word);
 	if (!new)
 		return (-1);
@@ -44,15 +64,15 @@ int	add_special(t_token **head, char *line, int i)
 
 	len = 1;
 	if (line[i] == '>' && line[i + 1] && line[i + 1] == '>')
-		new = create_token(APPEND, ">>");
+		new = create_token(APPEND, ">>", 0);
 	else if (line[i] == '>')
-		new = create_token(OUTPUT, ">");
+		new = create_token(OUTPUT, ">", 0);
 	else if (line[i] == '<' && line[i + 1] && line[i + 1] == '<')
-		new = create_token(HEREDOC, "<<");
+		new = create_token(HEREDOC, "<<", 0);
 	else if (line[i] == '<')
-		new = create_token(INPUT, "<");
+		new = create_token(INPUT, "<", 0);
 	else
-		new = create_token(PIPE, "|");
+		new = create_token(PIPE, "|", 0);
 	if (!new)
 		return (-1);
 	if (ft_strlen(new->val) == 2)
@@ -73,10 +93,10 @@ t_token	*lexer(char *line)
 		printf("in while with %c\n", line[i]);
 		if (is_whitespace(line[i]))
 			i++;
-		else if (is_operator(line[i]))
-			i = add_special(&head, line, i);
 		else if (is_quote(line[i]))
 			i = add_quote(&head, line, i);
+		else if (is_operator(line[i]))
+			i = add_special(&head, line, i);
 		else
 			i = add_word(&head, line, i);
 		if (i == -1)

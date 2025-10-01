@@ -14,19 +14,19 @@
 
 void	count_quotes(int *sq, int *dq, int c)
 {
-	if (c == '\'')
+	if (c == '\'' && *dq == 0)
 	{
 		if (*sq == 1)
 			*sq = 0;
 		else
-			(*sq)++;
+			*sq = 1;
 	}
-	else if (c == '\"')
+	else if (c == '\"' && *sq == 0)
 	{
 		if (*dq == 1)
 			*dq = 0;
 		else
-			(*dq)++;
+			*dq = 1;
 	}
 }
 
@@ -52,6 +52,7 @@ int	open_quote(char *line)
 	return (0);
 }
 
+// check expected exit after open quote
 int	process_input(char *line)
 {
 	t_token	*tokens;
@@ -59,9 +60,9 @@ int	process_input(char *line)
 	if (!*line)
 		return (1);
 	printf("Line given: %s\n", line);
-	add_history(line);
 	if (open_quote(line))
-		return (1); // check expected exit
+		return (1);
+	add_history(line);
 	tokens = lexer(line);
 	if (!tokens)
 	{
