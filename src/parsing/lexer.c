@@ -6,43 +6,34 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 00:02:25 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/09/30 18:18:44 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-t_token	*create_token(t_token_type type, char *val)
+int	add_quote(t_token **head, char *line, int i)
 {
+	int		start;
+	char	*in_quote;
+	int		len;
 	t_token	*new;
+	int		is_single_quote;
 
-	new = malloc(sizeof(t_token));
+	start = i + 1;
+	len = 0;
+	is_single_quote = (line[i] == '\'');
+	while (line[start + len] && line[start + len] != line[i])
+		len++;
+	in_quote = ft_substr(line, start, len);
+	if (!in_quote)
+		return (-1);
+	new = create_token(CMD, in_quote, is_single_quote);
+	free(in_quote);
 	if (!new)
-		return (NULL);
-	new->type = type;
-	new->val = ft_strdup(val);
-	if (!new->val)
-	{
-		free(new);
-		return (NULL);
-	}
-	new->next = NULL;
-	return (new);
-}
-
-void	add_token(t_token **head, t_token *new)
-{
-	t_token	*current;
-
-	if (!*head)
-	{
-		*head = new;
-		return ;
-	}
-	current = *head;
-	while (current->next)
-		current = current->next;
-	current->next = new;
+		return (-1);
+	add_token(head, new);
+	return (start + len + 1);
 }
 
 int	add_word(t_token **head, char *line, int i)
@@ -53,12 +44,12 @@ int	add_word(t_token **head, char *line, int i)
 
 	len = 0;
 	while (line[i + len] && !is_whitespace(line[i + len]) && \
-!is_operator(line[i + len]))
+!is_operator(line[i + len]) && !is_quote(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)
 		return (-1);
-	new = create_token(CMD, word);
+	new = create_token(CMD, word, 0);
 	free(word);
 	if (!new)
 		return (-1);
@@ -73,15 +64,15 @@ int	add_special(t_token **head, char *line, int i)
 
 	len = 1;
 	if (line[i] == '>' && line[i + 1] && line[i + 1] == '>')
-		new = create_token(APPEND, ">>");
+		new = create_token(APPEND, ">>", 0);
 	else if (line[i] == '>')
-		new = create_token(OUTPUT, ">");
+		new = create_token(OUTPUT, ">", 0);
 	else if (line[i] == '<' && line[i + 1] && line[i + 1] == '<')
-		new = create_token(HEREDOC, "<<");
+		new = create_token(HEREDOC, "<<", 0);
 	else if (line[i] == '<')
-		new = create_token(INPUT, "<");
+		new = create_token(INPUT, "<", 0);
 	else
-		new = create_token(PIPE, "|");
+		new = create_token(PIPE, "|", 0);
 	if (!new)
 		return (-1);
 	if (ft_strlen(new->val) == 2)
@@ -99,21 +90,16 @@ t_token	*lexer(char *line)
 	head = NULL;
 	while (line[i])
 	{
-		printf("in while with %c\n", line[i]);
 		if (is_whitespace(line[i]))
 			i++;
+		else if (is_quote(line[i]))
+			i = add_quote(&head, line, i);
 		else if (is_operator(line[i]))
-		{
 			i = add_special(&head, line, i);
-			if (i == -1)
-				return (free_tokens(head));
-		}
 		else
-		{
 			i = add_word(&head, line, i);
-			if (i == -1)
-				return (free_tokens(head));
-		}
+		if (i == -1)
+			return (free_tokens(head));
 	}
 	return (head);
 }
