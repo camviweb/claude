@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/01 18:06:15 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 13:44:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,7 @@ typedef enum e_token_type
 	OUTPUT,
 	APPEND,
 	PIPE,
-	CMD,
-	ARG,
+	WORD,
 }					t_token_type;
 
 typedef struct s_token
@@ -50,6 +49,10 @@ typedef struct s_cmd
 // 	t_token			*tokens;
 // }					t_claude;
 
+// command.c
+t_cmd				*create_cmd(void);
+void				add_cmd(t_cmd **cmd, t_cmd *new);
+
 // free.c
 t_token				*free_tokens(t_token *head);
 
@@ -62,13 +65,13 @@ int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
 t_token				*lexer(char *line);
 
-// list.c
+// parser.c
+t_cmd				*parser(t_token *tokens);
+
+// token.c
 t_token				*create_token(t_token_type type, char *val,
 						int was_single_quote);
 void				add_token(t_token **head, t_token *new);
-
-// parser.c
-t_cmd				*parser(t_token *tokens);
 
 // utils.c
 int					is_whitespace(char c);

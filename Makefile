@@ -16,11 +16,12 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								parsing/command.c \
 								parsing/free.c \
 								parsing/input.c \
 								parsing/lexer.c \
 								parsing/parser.c \
-								parsing/list.c \
+								parsing/token.c \
 								parsing/utils.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \

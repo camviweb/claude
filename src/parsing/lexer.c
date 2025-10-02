@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 18:18:44 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 13:27:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	add_quote(t_token **head, char *line, int i)
 	in_quote = ft_substr(line, start, len);
 	if (!in_quote)
 		return (-1);
-	new = create_token(CMD, in_quote, is_single_quote);
+	new = create_token(WORD, in_quote, is_single_quote);
 	free(in_quote);
 	if (!new)
 		return (-1);
@@ -49,7 +49,7 @@ int	add_word(t_token **head, char *line, int i)
 	word = ft_substr(line, i, len);
 	if (!word)
 		return (-1);
-	new = create_token(CMD, word, 0);
+	new = create_token(WORD, word, 0);
 	free(word);
 	if (!new)
 		return (-1);

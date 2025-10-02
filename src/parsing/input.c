@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/01 18:06:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 13:39:25 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,10 @@ int	process_input(char *line)
 	print_tokens(tokens);
 	cmds = parser(tokens);
 	free_tokens(tokens);
+	if (!cmds)
+	{
+		printf("cmds undefined\n");
+		return (0);
+	}
 	return (1);
 }
