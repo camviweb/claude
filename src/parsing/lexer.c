@@ -90,7 +90,6 @@ t_token	*lexer(char *line)
 	head = NULL;
 	while (line[i])
 	{
-		printf("in while with %c\n", line[i]);
 		if (is_whitespace(line[i]))
 			i++;
 		else if (is_quote(line[i]))
