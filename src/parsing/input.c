@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 13:39:25 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:35:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ int	open_quote(char *line)
 	return (0);
 }
 
-// check expected exit after open quote
 int	process_input(char *line)
 {
 	t_token	*tokens;

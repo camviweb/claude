@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 14:01:16 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 18:29:36 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,13 @@ t_token *populate_cmd(t_token *tokens, t_cmd *cmd)
 {
     while (tokens && tokens->type != PIPE)
     {
-        tokens = tokens->next;   
+        if (tokens->type == INPUT || tokens->type == OUTPUT || tokens->type == APPEND || tokens->type == HEREDOC)
+            tokens = handle_redirection(cmd); // to see
+        else
+        {
+            add_arg(cmd);
+            tokens = tokens->next;   
+        }
     }
     return (tokens);
 }
@@ -34,7 +40,9 @@ t_cmd   *parser(t_token *tokens)
             return (NULL);
         tokens = populate_cmd(tokens, cmd);
         add_command(&cmds, cmd);
-        tokens = tokens->next;
+        if (tokens)
+            tokens = tokens->next;
     }
+    
     return (cmds);
 }

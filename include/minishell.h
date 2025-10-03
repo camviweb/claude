@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 13:44:52 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:34:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,10 @@ typedef struct s_token
 typedef struct s_cmd
 {
 	char			**argv;
+	char			*infile;
+	int				input_fd;
+	char			*outfile;
+	int				output_fd;
 	struct s_cmd	*next;
 }					t_cmd;
 
@@ -52,9 +56,6 @@ typedef struct s_cmd
 // command.c
 t_cmd				*create_cmd(void);
 void				add_cmd(t_cmd **cmd, t_cmd *new);
-
-// free.c
-t_token				*free_tokens(t_token *head);
 
 // input.c
 int					process_input(char *line);
@@ -72,6 +73,7 @@ t_cmd				*parser(t_token *tokens);
 t_token				*create_token(t_token_type type, char *val,
 						int was_single_quote);
 void				add_token(t_token **head, t_token *new);
+t_token				*free_tokens(t_token *head);
 
 // utils.c
 int					is_whitespace(char c);

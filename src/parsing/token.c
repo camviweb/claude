@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   list.c                                             :+:      :+:    :+:   */
+/*   token.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:17:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 18:17:12 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/02 16:34:07 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,18 @@ void	add_token(t_token **head, t_token *new)
 	while (current->next)
 		current = current->next;
 	current->next = new;
+}
+
+t_token	*free_tokens(t_token *head)
+{
+	t_token	*tmp;
+
+	while (head)
+	{
+		tmp = head->next;
+		free(head->val);
+		free(head);
+		head = tmp;
+	}
+	return (NULL);
 }
