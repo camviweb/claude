@@ -17,8 +17,8 @@ make
 
 ## Tasks
 - [ ] Read all the subject
-- [ ] Exit message when open quotes, malloc error
-- [ ] Error when token after redirection is not a word
+- [ ] (Exit message: ft_putendl_fd("minishell: syntax error: unclosed quotes", 2);)
+- [ ] gestion de |||
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 

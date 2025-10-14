@@ -6,58 +6,60 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 17:57:02 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/14 22:55:21 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-int	handle_redirection(t_token **tokens, t_cmd *cmd)
+t_token	*handle_redirection(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
-	if ((*tokens)->type == INPUT)
-		return (process_input_redirection(tokens, cmd));
-	// else if (tokens->type == HEREDOC)
-	// 	process_heredoc();
-	// else if (tokens->type == OUTPUT)
-	// 	process_output_redirection();
-	// else
-	// 	process_append();
-	return (0);
+	if (tokens->type == INPUT)
+		return (process_input_redirection(tokens, cmd, claude));
+	else if (tokens->type == HEREDOC)
+		return (process_heredoc(tokens, cmd, claude));
+	else if (tokens->type == OUTPUT)
+		return (process_output_redirection(tokens, cmd, claude));
+	else
+		return (process_append(tokens, cmd, claude));
 }
 
-t_token	*populate_cmd(t_token **tokens, t_cmd *cmd, int *error)
+t_token	*populate_cmd(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
-	while (*tokens && (*tokens)->type != PIPE)
+	while (tokens && tokens->type != PIPE)
 	{
-		if ((*tokens)->type == INPUT || (*tokens)->type == HEREDOC
-			|| (*tokens)->type == OUTPUT || (*tokens)->type == APPEND)
-			*error = handle_redirection(tokens, cmd);
-		// else
-		// 	add_arg(cmd);
-		// *tokens = (*tokens)->next;
+		if (tokens->type == INPUT || tokens->type == HEREDOC
+			|| tokens->type == OUTPUT || tokens->type == APPEND)
+			tokens = handle_redirection(tokens, cmd, claude);
+		else
+		{
+			// add_arg(cmd);
+			tokens = tokens->next;
+		}
 	}
-	return (*tokens);
+	return (tokens);
 }
 
-t_cmd	*parser(t_token **tokens)
+t_cmd	*parser(t_token *tokens, t_claude *claude)
 {
-	t_cmd *cmds;
-	t_cmd *new;
-	int error;
+	t_cmd	*cmds;
+	t_cmd	*new;
 
-	error = 0;
 	cmds = NULL;
-	while (*tokens)
+	while (tokens && tokens->type != PIPE)
 	{
 		new = create_cmd();
 		if (!new)
-			return (NULL);
-		*tokens = populate_cmd(tokens, cmds, &error);
-		if (error)
+		{
+			claude->exit_status = MALLOC_ERR;
+			return (free_cmds(cmds));
+		}
+		tokens = populate_cmd(tokens, cmds, claude);
+		if (!tokens)
 			return (free_cmds(cmds));
 		add_cmd(&cmds, new);
-		if ((*tokens) && (*tokens)->type == PIPE)
-			*tokens = (*tokens)->next;
+		if (tokens && tokens->type == PIPE)
+			tokens = tokens->next;
 	}
 	return (cmds);
 }

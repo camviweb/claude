@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 15:49:36 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/14 22:52:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	count_quotes(int *sq, int *dq, int c)
 	}
 }
 
-int	open_quote(char *line)
+int	open_quote(char *line, t_claude *claude)
 {
 	int	sq;
 	int	dq;
@@ -47,35 +47,36 @@ int	open_quote(char *line)
 	if (sq == 1 || dq == 1)
 	{
 		printf("open quote\n");
+		claude->exit_status = SYNTAX_ERR;
 		return (1);
 	}
 	return (0);
 }
 
-int	process_input(char *line)
+int	process_input(char *line, t_claude *claude)
 {
 	t_token	*tokens;
-	t_cmd	*cmds;
 
 	if (!*line)
 		return (1);
-	printf("Line given: %s\n", line);
-	if (open_quote(line))
+	if (open_quote(line, claude))
 		return (1);
 	add_history(line);
 	tokens = lexer(line);
 	if (!tokens)
 	{
-		printf("tokens undefined\n");
-		return (0);
+		printf("error during lexical analyser (malloc)\n");
+		return (-1);
 	}
 	print_tokens(tokens);
-	cmds = parser(&tokens);
+	claude->cmds = parser(tokens, claude);
 	free_tokens(tokens);
-	if (!cmds)
+	if (!claude->cmds && claude->exit_status == MALLOC_ERR)
 	{
-		printf("cmds undefined\n");
-		return (0);
+		printf("error during parsing (malloc)\n");
+		return (-1);
 	}
+	// if (claude->cmds)
+	// 	handle_cmds(claude):
 	return (1);
 }
