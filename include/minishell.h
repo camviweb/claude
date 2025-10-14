@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 16:34:27 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/14 17:54:16 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,15 @@ typedef struct s_cmd
 // }					t_claude;
 
 // command.c
+void				init_cmd(t_cmd *cmd);
 t_cmd				*create_cmd(void);
 void				add_cmd(t_cmd **cmd, t_cmd *new);
+void				free_cmd_argv(t_cmd *cmd);
+t_cmd				*free_cmds(t_cmd *cmds);
 
 // input.c
+void				count_quotes(int *sq, int *dq, int c);
+int					open_quote(char *line);
 int					process_input(char *line);
 
 // lexer.c
@@ -66,8 +71,13 @@ int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
 t_token				*lexer(char *line);
 
+// redirection.c
+int					process_input_redirection(t_token **tokens, t_cmd *cmd);
+
 // parser.c
-t_cmd				*parser(t_token *tokens);
+int					handle_redirection(t_token **tokens, t_cmd *cmd);
+t_token				*populate_cmd(t_token **tokens, t_cmd *cmd, int *error);
+t_cmd				*parser(t_token **tokens);
 
 // token.c
 t_token				*create_token(t_token_type type, char *val,
@@ -78,7 +88,6 @@ t_token				*free_tokens(t_token *head);
 // utils.c
 int					is_whitespace(char c);
 int					is_operator(char c);
-int					is_special(char *str);
 int					is_quote(char c);
 void				print_tokens(t_token *head);
 

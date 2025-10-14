@@ -20,6 +20,7 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/input.c \
 								parsing/lexer.c \
 								parsing/parser.c \
+								parsing/redirection.c \
 								parsing/token.c \
 								parsing/utils.c \
 								utils/ft_split.c \

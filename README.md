@@ -18,10 +18,12 @@ make
 ## Tasks
 - [ ] Read all the subject
 - [ ] Exit message when open quotes, malloc error
+- [ ] Error when token after redirection is not a word
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
 - [ ] `cat|ls`
+- [ ] how exit work ?
 
 ## Last checks
 - [ ] git push to real repo and double check
