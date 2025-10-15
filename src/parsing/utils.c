@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 17:24:28 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:33:10 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	print_cmds(t_cmd *cmds)
 {
 	t_cmd	*tmp;
 	int		i;
-	int count;
+	int		count;
 
 	count = 0;
 	tmp = cmds;
