@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/12 16:28:36 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 12:44:45 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,12 @@
 # include <stdlib.h> // malloc, free, exit
 # include <unistd.h> // write
 
+# define SUCCESS 0
+# define GENERAL_ERR 1
+# define SYNTAX_ERR 2
+# define MALLOC_ERR 3
+# define NOTFOUND_ERR 127
+
 typedef enum e_token_type
 {
 	INPUT,
@@ -27,8 +33,7 @@ typedef enum e_token_type
 	OUTPUT,
 	APPEND,
 	PIPE,
-	CMD,
-	ARG,
+	WORD,
 }					t_token_type;
 
 typedef struct s_token
@@ -39,16 +44,39 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
-// typedef struct s_claude
-// {
-// 	t_token			*tokens;
-// }					t_claude;
+typedef struct s_cmd
+{
+	char			**argv;
+	char			*infile;
+	int				input_fd;
+	char			*outfile;
+	int				output_fd;
+	char			*heredoc_delim;
+	struct s_cmd	*next;
+}					t_cmd;
 
-// free.c
-t_token				*free_tokens(t_token *head);
+typedef struct s_claude
+{
+	t_cmd			*cmds;
+	int				exit_status;
+}					t_claude;
+
+// argv.c
+void				copy_argv(char **new_argv, t_cmd *cmd, int count);
+int					reallocate_argv(int count, char ***new_argv);
+void				free_argv(char **argv);
+
+// command.c
+void				init_cmd(t_cmd *cmd);
+t_cmd				*create_cmd(void);
+void				add_cmd(t_cmd **cmd, t_cmd *new);
+void				free_cmd_argv(t_cmd *cmd);
+t_cmd				*free_cmds(t_cmd *cmds);
 
 // input.c
-int					process_input(char *line);
+void				count_quotes(int *sq, int *dq, int c);
+int					open_quote(char *line, t_claude *claude);
+int					process_input(char *line, t_claude *claude);
 
 // lexer.c
 int					add_quote(t_token **head, char *line, int i);
@@ -56,17 +84,35 @@ int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
 t_token				*lexer(char *line);
 
-// list.c
+// redirection.c
+t_token				*process_input_redirection(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+t_token				*process_heredoc(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+t_token				*process_output_redirection(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+t_token				*process_append(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+
+// parser.c
+t_token				*handle_redirection(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+t_token				*populate_cmd(t_token *tokens, t_cmd *cmd,
+						t_claude *claude);
+t_cmd				*parser(t_token *tokens, t_claude *claude);
+
+// token.c
 t_token				*create_token(t_token_type type, char *val,
 						int was_single_quote);
 void				add_token(t_token **head, t_token *new);
+t_token				*free_tokens(t_token *head);
 
 // utils.c
 int					is_whitespace(char c);
 int					is_operator(char c);
-int					is_special(char *str);
 int					is_quote(char c);
 void				print_tokens(t_token *head);
+void				print_cmds(t_cmd *cmds);
 
 // ft_split.c
 char				**ft_free(char **new);
@@ -83,5 +129,9 @@ int					ft_strncmp(const char *s1, const char *s2, size_t n);
 
 // ft_substr.c
 char				*ft_substr(char const *s, unsigned int start, size_t len);
+
+// main.c
+void				handle_signint(int signum);
+void				init_claude(t_claude *claude);
 
 #endif

@@ -1,0 +1,89 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   command.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
+/*   Updated: 2025/10/15 17:23:21 by canguyen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/minishell.h"
+
+void	init_cmd(t_cmd *cmd)
+{
+	cmd->infile = NULL;
+	cmd->input_fd = 0;
+	cmd->outfile = NULL;
+	cmd->output_fd = 1;
+	cmd->heredoc_delim = NULL;
+	cmd->next = NULL;
+}
+
+t_cmd	*create_cmd(void)
+{
+	t_cmd	*new;
+
+	new = malloc(sizeof(t_cmd));
+	if (!new)
+		return (NULL);
+	new->argv = malloc(sizeof(char *));
+	if (!new->argv)
+	{
+		free(new);
+		return (NULL);
+	}
+	new->argv[0] = NULL;
+	init_cmd(new);
+	return (new);
+}
+
+void	add_cmd(t_cmd **cmd, t_cmd *new)
+{
+	t_cmd	*current;
+
+	if (!*cmd)
+	{
+		*cmd = new;
+		return ;
+	}
+	current = *cmd;
+	while (current->next)
+		current = current->next;
+	current->next = new;
+}
+
+void	free_cmd_argv(t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->argv[i])
+	{
+		free(cmd->argv[i]);
+		i++;
+	}
+	free(cmd->argv);
+}
+
+t_cmd	*free_cmds(t_cmd *cmds)
+{
+	t_cmd	*tmp;
+
+	while (cmds)
+	{
+		tmp = cmds->next;
+		free_cmd_argv(cmds);
+		if (cmds->infile)
+			free(cmds->infile);
+		if (cmds->outfile)
+			free(cmds->outfile);
+		if (cmds->heredoc_delim)
+			free(cmds->heredoc_delim);
+		free(cmds);
+		cmds = tmp;
+	}
+	return (NULL);
+}

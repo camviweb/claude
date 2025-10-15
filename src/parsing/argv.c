@@ -1,27 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free.c                                             :+:      :+:    :+:   */
+/*   argv.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/30 00:02:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/09/30 00:02:02 by canguyen         ###   ########.fr       */
+/*   Created: 2025/10/15 12:09:22 by canguyen          #+#    #+#             */
+/*   Updated: 2025/10/15 17:20:43 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-t_token	*free_tokens(t_token *head)
+void	copy_argv(char **new_argv, t_cmd *cmd, int count)
 {
-	t_token	*tmp;
+	int	i;
 
-	while (head)
+	i = 0;
+	while (i < count)
 	{
-		tmp = head->next;
-		free(head->val);
-		free(head);
-		head = tmp;
+		new_argv[i] = cmd->argv[i];
+		i++;
 	}
-	return (NULL);
+}
+
+int	reallocate_argv(int count, char ***new_argv)
+{
+	*new_argv = malloc(sizeof(char *) * (count + 2));
+	if (!*new_argv)
+		return (0);
+	return (1);
+}
+
+void	free_argv(char **argv)
+{
+	int	i;
+
+	i = 0;
+	while (argv && argv[i])
+	{
+		free(argv[i]);
+		i++;
+	}
+	free(argv);
 }
