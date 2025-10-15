@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 12:44:45 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 20:00:41 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,11 @@
 
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <signal.h> // signal
-# include <stdio.h>  // printf, readline
-# include <stdlib.h> // malloc, free, exit
-# include <unistd.h> // write
+# include <signal.h>   // signal
+# include <stdio.h>    // printf, readline
+# include <stdlib.h>   // malloc, free, exit
+# include <sys/wait.h> // waitpid
+# include <unistd.h>   // execve, fork, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
@@ -57,9 +58,18 @@ typedef struct s_cmd
 
 typedef struct s_claude
 {
+	char			**env;
 	t_cmd			*cmds;
 	int				exit_status;
 }					t_claude;
+
+// utils.c
+void				free_env(char **env);
+int					count_env(char **env);
+char				**copy_env(char **env, t_claude *claude);
+
+// exec.c
+int					execute_cmds(t_claude *claude);
 
 // argv.c
 void				copy_argv(char **new_argv, t_cmd *cmd, int count);
@@ -76,6 +86,7 @@ t_cmd				*free_cmds(t_cmd *cmds);
 // input.c
 void				count_quotes(int *sq, int *dq, int c);
 int					open_quote(char *line, t_claude *claude);
+void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
 
 // lexer.c
@@ -132,6 +143,6 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 
 // main.c
 void				handle_signint(int signum);
-void				init_claude(t_claude *claude);
+int					init_claude(t_claude *claude, char **env);
 
 #endif

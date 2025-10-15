@@ -16,6 +16,8 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								env/utils.c \
+								execution/exec.c \
 								parsing/argv.c \
 								parsing/command.c \
 								parsing/input.c \
