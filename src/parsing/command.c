@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 17:33:34 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 11:56:07 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	init_cmd(t_cmd *cmd)
 	cmd->input_fd = 0;
 	cmd->outfile = NULL;
 	cmd->output_fd = 1;
+	cmd->heredoc_delim = NULL;
 	cmd->next = NULL;
 }
 

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 22:55:21 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 12:54:12 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,34 @@ t_token	*handle_redirection(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		return (process_append(tokens, cmd, claude));
 }
 
+t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
+{
+	char	**new_argv;
+	int		count;
+
+	count = 0;
+	while (cmd->argv[count])
+		count++;
+	if (!reallocate_argv(count, &new_argv))
+	{
+		claude->exit_status = MALLOC_ERR;
+		return (NULL);
+	}
+	copy_argv(new_argv, cmd, count);
+	new_argv[count] = ft_strdup(tokens->val);
+	if (!new_argv[count])
+	{
+		claude->exit_status = MALLOC_ERR;
+		free(new_argv);
+		return (NULL);
+	}
+	new_argv[count + 1] = NULL;
+	free(cmd->argv);
+	cmd->argv = new_argv;
+	tokens = tokens->next;
+	return (tokens);
+}
+
 t_token	*populate_cmd(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
 	while (tokens && tokens->type != PIPE)
@@ -32,10 +60,7 @@ t_token	*populate_cmd(t_token *tokens, t_cmd *cmd, t_claude *claude)
 			|| tokens->type == OUTPUT || tokens->type == APPEND)
 			tokens = handle_redirection(tokens, cmd, claude);
 		else
-		{
-			// add_arg(cmd);
-			tokens = tokens->next;
-		}
+			tokens = handle_word(tokens, cmd, claude);
 	}
 	return (tokens);
 }
@@ -46,7 +71,7 @@ t_cmd	*parser(t_token *tokens, t_claude *claude)
 	t_cmd	*new;
 
 	cmds = NULL;
-	while (tokens && tokens->type != PIPE)
+	while (tokens)
 	{
 		new = create_cmd();
 		if (!new)
@@ -54,8 +79,8 @@ t_cmd	*parser(t_token *tokens, t_claude *claude)
 			claude->exit_status = MALLOC_ERR;
 			return (free_cmds(cmds));
 		}
-		tokens = populate_cmd(tokens, cmds, claude);
-		if (!tokens)
+		tokens = populate_cmd(tokens, new, claude);
+		if (!tokens && claude->exit_status == MALLOC_ERR)
 			return (free_cmds(cmds));
 		add_cmd(&cmds, new);
 		if (tokens && tokens->type == PIPE)

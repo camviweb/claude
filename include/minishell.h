@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 22:54:57 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 12:44:45 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_cmd
 	int				input_fd;
 	char			*outfile;
 	int				output_fd;
+	char			*heredoc_delim;
 	struct s_cmd	*next;
 }					t_cmd;
 
@@ -59,6 +60,11 @@ typedef struct s_claude
 	t_cmd			*cmds;
 	int				exit_status;
 }					t_claude;
+
+// argv.c
+void				copy_argv(char **new_argv, t_cmd *cmd, int count);
+int					reallocate_argv(int count, char ***new_argv);
+void				free_argv(char **argv);
 
 // command.c
 void				init_cmd(t_cmd *cmd);
@@ -106,6 +112,7 @@ int					is_whitespace(char c);
 int					is_operator(char c);
 int					is_quote(char c);
 void				print_tokens(t_token *head);
+void				print_cmds(t_cmd *cmds);
 
 // ft_split.c
 char				**ft_free(char **new);

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/14 22:52:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 11:31:14 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int	process_input(char *line, t_claude *claude)
 	}
 	print_tokens(tokens);
 	claude->cmds = parser(tokens, claude);
+	print_cmds(claude->cmds);
 	free_tokens(tokens);
 	if (!claude->cmds && claude->exit_status == MALLOC_ERR)
 	{
