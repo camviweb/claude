@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:17:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 16:34:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:07:13 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,8 @@ t_token	*free_tokens(t_token *head)
 	while (head)
 	{
 		tmp = head->next;
-		free(head->val);
+		if (head->val)
+			free(head->val);
 		free(head);
 		head = tmp;
 	}

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 12:58:19 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:24:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,17 +45,23 @@ void	print_cmds(t_cmd *cmds)
 {
 	t_cmd	*tmp;
 	int		i;
+	int count;
 
+	count = 0;
 	tmp = cmds;
 	while (tmp)
 	{
+		printf("command %d\n--\n", count + 1);
 		i = 0;
 		while (tmp->argv && tmp->argv[i])
 		{
 			printf("argv[%d] = %s\n", i, tmp->argv[i]);
 			i++;
 		}
-		printf("infile = %s, input_fd = %d, outfile = %s, output_fd = %d, heredoc_delim = %s\n", tmp->infile, tmp->input_fd, tmp->outfile, tmp->output_fd, tmp->heredoc_delim);
+		printf("infile = %s, input_fd = %d\n", tmp->infile, tmp->input_fd);
+		printf("outfile = %s, output_fd = %d\n", tmp->outfile, tmp->output_fd);
+		printf("heredoc_delim = %s\n", tmp->heredoc_delim);
 		tmp = tmp->next;
+		count++;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 11:56:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:23:21 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	add_cmd(t_cmd **cmd, t_cmd *new)
 
 void	free_cmd_argv(t_cmd *cmd)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (cmd->argv[i])
@@ -80,6 +80,8 @@ t_cmd	*free_cmds(t_cmd *cmds)
 			free(cmds->infile);
 		if (cmds->outfile)
 			free(cmds->outfile);
+		if (cmds->heredoc_delim)
+			free(cmds->heredoc_delim);
 		free(cmds);
 		cmds = tmp;
 	}

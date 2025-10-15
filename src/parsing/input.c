@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 11:31:14 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:26:26 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,6 @@ int	process_input(char *line, t_claude *claude)
 		printf("error during parsing (malloc)\n");
 		return (-1);
 	}
-	// if (claude->cmds)
-	// 	handle_cmds(claude):
+	free_cmds(claude->cmds);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 11:59:35 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/15 17:20:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		return (NULL);
 	}
 	cmd->outfile = ft_strdup(tokens->val);
-	if (!cmd->infile)
+	if (!cmd->outfile)
 	{
 		claude->exit_status = MALLOC_ERR;
 		return (NULL);
