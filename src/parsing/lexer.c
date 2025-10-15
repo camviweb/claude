@@ -44,7 +44,7 @@ int	add_word(t_token **head, char *line, int i)
 
 	len = 0;
 	while (line[i + len] && !is_whitespace(line[i + len]) && \
-!is_operator(line[i + len]))
+!is_operator(line[i + len]) && !is_quote(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)
@@ -90,7 +90,6 @@ t_token	*lexer(char *line)
 	head = NULL;
 	while (line[i])
 	{
-		printf("in while with %c\n", line[i]);
 		if (is_whitespace(line[i]))
 			i++;
 		else if (is_quote(line[i]))
