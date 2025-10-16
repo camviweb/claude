@@ -31,7 +31,7 @@ make
 - [ ] valgrind
 
 ## Functions
-microshell: close kill chdir dup dup2 pipe + strcmp + strncmp
+microshell: close kill chdir dup + strcmp + strncmp
 rl_clear_history
 access open read
 wait wait3 wait4

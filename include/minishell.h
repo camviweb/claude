@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 20:00:41 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 13:17:55 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <stdio.h>    // printf, readline
 # include <stdlib.h>   // malloc, free, exit
 # include <sys/wait.h> // waitpid
-# include <unistd.h>   // execve, fork, write
+# include <unistd.h>   // execve, dup2, fork, pipe, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
@@ -63,13 +63,32 @@ typedef struct s_claude
 	int				exit_status;
 }					t_claude;
 
+typedef struct s_pipeline
+{
+	int				prev_fd_in;
+	int				cur_fd[2];
+	int				cmd_count;
+	pid_t			*pids;
+}					t_pipeline;
+
 // utils.c
 void				free_env(char **env);
 int					count_env(char **env);
 char				**copy_env(char **env, t_claude *claude);
 
-// exec.c
-int					execute_cmds(t_claude *claude);
+// child.c
+void				exec_child(t_cmd *cmd, int i, t_claude *claude);
+int					wait_for_children(t_pipeline *ctx);
+
+// pipeline.c
+void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+						t_claude *claude);
+int					execute_pipeline(t_claude *claude);
+
+// utils.c
+int					count_cmds(t_cmd *cmds);
+int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
+void				setup_child(t_pipeline *ctx, int i);
 
 // argv.c
 void				copy_argv(char **new_argv, t_cmd *cmd, int count);

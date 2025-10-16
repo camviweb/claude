@@ -1,33 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec.c                                             :+:      :+:    :+:   */
+/*   child.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/15 18:21:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 20:02:35 by canguyen         ###   ########.fr       */
+/*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
+/*   Updated: 2025/10/16 13:11:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-int	execute_cmds(t_claude *claude)
+void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 {
-	t_cmd	*current;
-	pid_t	pid;
-	int		status;
+	(void)i;
+	execve(cmd->argv[0], cmd->argv, claude->env);
+}
 
-	current = claude->cmds;
-	pid = fork();
-	if (pid < 0)
+int	wait_for_children(t_pipeline *ctx)
+{
+	int	status;
+	int	i;
+
+	i = 0;
+	while (i < ctx->cmd_count)
 	{
-		return (GENERAL_ERR);
+		waitpid(ctx->pids[i], &status, 0);
+		i++;
 	}
-	if (pid == 0)
-	{
-		execve(current->argv[0], current->argv, claude->env);
-	}
-	waitpid(pid, &status, 0);
-	return (0);
+    return (status);
 }

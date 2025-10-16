@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 20:02:31 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 13:14:26 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	open_quote(char *line, t_claude *claude)
 
 void	handle_cmds(t_claude *claude)
 {
-	claude->exit_status = execute_cmds(claude);
+	claude->exit_status = execute_pipeline(claude);
 	free_cmds(claude->cmds);
 	claude->cmds = NULL;
 }
@@ -85,6 +85,10 @@ int	process_input(char *line, t_claude *claude)
 		return (-1);
 	}
 	if (claude->cmds)
+	{
 		handle_cmds(claude);
+		if (claude->exit_status == MALLOC_ERR)
+			return (-1);
+	}
 	return (1);
 }
