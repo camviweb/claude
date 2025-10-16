@@ -33,7 +33,7 @@ make
 ## Functions
 microshell: close kill chdir dup + strcmp + strncmp
 rl_clear_history
-access open read
+open read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink

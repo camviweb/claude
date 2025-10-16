@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 13:17:55 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:59:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <stdio.h>    // printf, readline
 # include <stdlib.h>   // malloc, free, exit
 # include <sys/wait.h> // waitpid
-# include <unistd.h>   // execve, dup2, fork, pipe, write
+# include <unistd.h>   // access, execve, dup2, fork, pipe, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
@@ -79,6 +79,10 @@ char				**copy_env(char **env, t_claude *claude);
 // child.c
 void				exec_child(t_cmd *cmd, int i, t_claude *claude);
 int					wait_for_children(t_pipeline *ctx);
+
+// executable.c
+char				*is_direct_executable(char *cmd);
+char				*find_executable(char *cmd, char **env);
 
 // pipeline.c
 void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,

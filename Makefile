@@ -18,6 +18,7 @@ endif
 SRC		=$(addprefix $(SRCD), main.c \
 								env/utils.c \
 								execution/child.c \
+								execution/executable.c \
 								execution/pipeline.c \
 								execution/utils.c \
 								parsing/argv.c \
