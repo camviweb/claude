@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 13:14:26 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:28:05 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ int	process_input(char *line, t_claude *claude)
 		printf("error during lexical analyser (malloc)\n");
 		return (-1);
 	}
-	print_tokens(tokens);
 	claude->cmds = parser(tokens, claude);
 	print_cmds(claude->cmds);
 	free_tokens(tokens);

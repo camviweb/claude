@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 14:01:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:04:47 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,13 @@ void	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 int	clean_fd(t_pipeline *ctx, int i)
 {
 	if (i > 0)
-	{
 		close(ctx->prev_fd_in);
-	}
 	if (i < ctx->cmd_count - 1)
 	{
 		close(ctx->cur_fd[1]);
 		return (ctx->cur_fd[0]);
 	}
+	return (-1);
 }
 
 int	execute_pipeline(t_claude *claude)
@@ -57,11 +56,7 @@ int	execute_pipeline(t_claude *claude)
 	while (current)
 	{
 		execute_pipeline_command(&ctx, current, i, claude);
-		// if (!is_last)
-		// {
-		// 	prev_fd[0] = cur_fd[0];
-		// 	prev_fd[1] = cur_fd[1];
-		// }
+		ctx.prev_fd_in = clean_fd(&ctx, i);
 		current = current->next;
 		i++;
 	}

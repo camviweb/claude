@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 13:11:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:30:23 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,5 @@ int	wait_for_children(t_pipeline *ctx)
 		waitpid(ctx->pids[i], &status, 0);
 		i++;
 	}
-    return (status);
+	return (status);
 }
