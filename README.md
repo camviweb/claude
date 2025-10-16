@@ -39,7 +39,7 @@ sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
 opendir readdir closedir
 strerror perror isatty ttyname ttyslot ioctl
-getenv tcsetattr tcgetattr tgetent tgetflag
+tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done

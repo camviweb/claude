@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 16:59:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 19:40:41 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <readline/readline.h>
 # include <signal.h>   // signal
 # include <stdio.h>    // printf, readline
-# include <stdlib.h>   // malloc, free, exit
+# include <stdlib.h>   // exit, free, getenv, malloc
 # include <sys/wait.h> // waitpid
 # include <unistd.h>   // access, execve, dup2, fork, pipe, write
 
@@ -82,7 +82,7 @@ int					wait_for_children(t_pipeline *ctx);
 
 // executable.c
 char				*is_direct_executable(char *cmd);
-char				*find_executable(char *cmd, char **env);
+char				*find_executable(char *cmd);
 
 // pipeline.c
 void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
@@ -154,6 +154,9 @@ char				**ft_split(char const *s, char c);
 
 // ft_strdup.c
 char				*ft_strdup(char *src);
+
+// ft_strjoin.c
+char				*ft_strjoin(char const *s1, char const *s2);
 
 // ft_strlen.c
 int					ft_strlen(char *str);

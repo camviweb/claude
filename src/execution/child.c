@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 17:24:10 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/16 19:41:00 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 {
 	char	*executable;
 
-	executable = find_executable(cmd->argv[0], claude->env);
+	executable = find_executable(cmd->argv[0]);
 	if (!executable)
 		printf("command not found");
 	(void)i;
