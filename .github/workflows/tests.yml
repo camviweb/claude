@@ -54,37 +54,138 @@ jobs:
         with:
           script: |
             const fs = require('fs');
+            
+            // Read test results
+            let functionalReport = null;
+            let memoryReport = null;
+            
             try {
-              const report = JSON.parse(fs.readFileSync('test_results/functional_report.json', 'utf8'));
-              const summary = report.summary;
+              functionalReport = JSON.parse(fs.readFileSync('test_results/functional_report.json', 'utf8'));
+            } catch (error) {
+              console.log('Could not read functional test report:', error.message);
+            }
+            
+            try {
+              const valgrindLog = fs.readFileSync('valgrind.log', 'utf8');
+              memoryReport = {
+                hasLeaks: valgrindLog.includes('ERROR SUMMARY') && !valgrindLog.includes('ERROR SUMMARY: 0 errors'),
+                summary: valgrindLog.split('\n').filter(line => line.includes('ERROR SUMMARY')).slice(0, 5)
+              };
+            } catch (error) {
+              console.log('Could not read memory check report:', error.message);
+            }
+            
+            // Build the comment
+            let commentParts = [];
+            
+            // Header with overall status
+            if (functionalReport) {
+              const summary = functionalReport.summary;
+              const allPassed = summary.failed === 0 && (!memoryReport || !memoryReport.hasLeaks);
+              const statusEmoji = allPassed ? '✅' : '❌';
+              const statusText = allPassed ? 'All Checks Passed' : 'Issues Detected';
               
-              const passed = summary.passed;
-              const failed = summary.failed;
-              const total = summary.total;
-              const passRate = summary.pass_rate;
+              commentParts.push(`# ${statusEmoji} Test Results: ${statusText}`);
+              commentParts.push('');
               
-              const emoji = failed === 0 ? '✅' : '⚠️';
+              // Summary badges
+              const passRateNum = parseFloat(summary.pass_rate);
+              const badgeColor = passRateNum === 100 ? '🟢' : passRateNum >= 80 ? '🟡' : '🔴';
               
-              const comment = [
-                `# ${emoji} **Test Results** - ${passRate}`,
-                '',
-                '| Metric | Value |',
-                '|--------|-------|',
-                `| Total Tests | ${total} |`,
-                `| Passed ✅ | ${passed} |`,
-                `| Failed ❌ | ${failed} |`,
-                `| Pass Rate | ${passRate} |`,
-                '',
-                `[View detailed HTML test report](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`
-              ].join('\n');
+              commentParts.push(`### 📊 Functional Tests ${badgeColor}`);
+              commentParts.push('');
+              commentParts.push('```diff');
+              if (summary.failed === 0) {
+                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${summary.pass_rate})`);
+              } else {
+                commentParts.push(`- ${summary.failed}/${summary.total} tests failed (${100 - passRateNum}%)`);
+                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${summary.pass_rate})`);
+              }
+              commentParts.push('```');
+              commentParts.push('');
               
-              github.rest.issues.createComment({
+              // Test categories breakdown
+              if (functionalReport.test_categories && Object.keys(functionalReport.test_categories).length > 0) {
+                commentParts.push('<details>');
+                commentParts.push('<summary><b>📋 Test Categories Breakdown</b></summary>');
+                commentParts.push('');
+                commentParts.push('| Category | Passed | Failed | Total | Status |');
+                commentParts.push('|----------|--------|--------|-------|--------|');
+                
+                for (const [category, stats] of Object.entries(functionalReport.test_categories)) {
+                  const categoryEmoji = stats.failed === 0 ? '✅' : '❌';
+                  commentParts.push(`| ${category} | ${stats.passed} | ${stats.failed} | ${stats.total} | ${categoryEmoji} |`);
+                }
+                commentParts.push('');
+                commentParts.push('</details>');
+                commentParts.push('');
+              }
+              
+              // Failed tests details
+              if (summary.failed > 0 && functionalReport.test_results) {
+                const failedTests = functionalReport.test_results.filter(t => t.status === 'failed');
+                
+                commentParts.push('<details>');
+                commentParts.push('<summary><b>❌ Failed Tests Details</b></summary>');
+                commentParts.push('');
+                
+                failedTests.slice(0, 10).forEach(test => {
+                  commentParts.push(`**${test.test_id}**: ${test.description || 'No description'}`);
+                  if (test.error_message) {
+                    commentParts.push('```');
+                    commentParts.push(test.error_message.substring(0, 500));
+                    commentParts.push('```');
+                  }
+                  commentParts.push('');
+                });
+                
+                if (failedTests.length > 10) {
+                  commentParts.push(`*... and ${failedTests.length - 10} more failed tests*`);
+                  commentParts.push('');
+                }
+                
+                commentParts.push('</details>');
+                commentParts.push('');
+              }
+            }
+            
+            // Memory check results
+            if (memoryReport) {
+              const memEmoji = memoryReport.hasLeaks ? '🔴' : '🟢';
+              const memStatus = memoryReport.hasLeaks ? 'Memory Issues Detected' : 'No Memory Leaks';
+              
+              commentParts.push(`### 🔍 Memory Check ${memEmoji}`);
+              commentParts.push('');
+              commentParts.push(`**Status**: ${memStatus}`);
+              commentParts.push('');
+              
+              if (memoryReport.hasLeaks && memoryReport.summary.length > 0) {
+                commentParts.push('<details>');
+                commentParts.push('<summary><b>View Memory Check Summary</b></summary>');
+                commentParts.push('');
+                commentParts.push('```');
+                memoryReport.summary.forEach(line => commentParts.push(line));
+                commentParts.push('```');
+                commentParts.push('</details>');
+                commentParts.push('');
+              }
+            }
+            
+            // Footer with links
+            commentParts.push('---');
+            commentParts.push(`📁 [View Full Workflow Run](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}) | 📦 [Download Artifacts](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}#artifacts)`);
+            
+            const comment = commentParts.join('\n');
+            
+            // Post comment
+            try {
+              await github.rest.issues.createComment({
                 issue_number: context.issue.number,
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 body: comment
               });
             } catch (error) {
-              console.log('Could not read test report:', error.message);
+              console.error('Failed to post comment:', error);
             }
 
