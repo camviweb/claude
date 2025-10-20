@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 11:06:32 by canguyen          #+#    #+#             */
-/*   Updated: 2024/12/11 14:40:13 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 10:00:13 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,13 @@ int	get_lil_len(const char *s, char c)
 
 char	**ft_free(char **new)
 {
-	while (*new)
+	int	i;
+
+	i = 0;
+	while (new[i])
 	{
-		free(*new);
-		new ++;
+		free(new[i]);
+		i++;
 	}
 	free(new);
 	return (NULL);

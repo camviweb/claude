@@ -31,15 +31,15 @@ make
 - [ ] valgrind
 
 ## Functions
-microshell: close fork waitpid kill chdir execve dup dup2 pipe + strcmp + strncmp
+microshell: close kill chdir dup + strcmp + strncmp
 rl_clear_history
-access open read
+open read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
 opendir readdir closedir
 strerror perror isatty ttyname ttyslot ioctl
-getenv tcsetattr tcgetattr tgetent tgetflag
+tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done

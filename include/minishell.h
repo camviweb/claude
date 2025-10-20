@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 12:44:45 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 11:15:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,11 @@
 
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <signal.h> // signal
-# include <stdio.h>  // printf, readline
-# include <stdlib.h> // malloc, free, exit
-# include <unistd.h> // write
+# include <signal.h>   // signal
+# include <stdio.h>    // printf, readline
+# include <stdlib.h>   // exit, free, getenv, malloc
+# include <sys/wait.h> // waitpid
+# include <unistd.h>   // access, execve, dup2, fork, pipe, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
@@ -57,9 +58,45 @@ typedef struct s_cmd
 
 typedef struct s_claude
 {
+	char			**env;
 	t_cmd			*cmds;
 	int				exit_status;
 }					t_claude;
+
+typedef struct s_pipeline
+{
+	int				prev_fd_in;
+	int				cur_fd[2];
+	int				cmd_count;
+	pid_t			*pids;
+}					t_pipeline;
+
+// utils.c
+void				free_env(char **env);
+int					count_env(char **env);
+char				**copy_env(char **env, t_claude *claude);
+
+// child.c
+void				exec_child(t_cmd *cmd, int i, t_claude *claude);
+int					wait_for_children(t_pipeline *ctx);
+
+// executable.c
+char				*is_direct_executable(char *cmd);
+char				*free_paths(char **paths);
+char				*create_full_path(char *cmd, char *path);
+char				*search_exec_in_paths(char *cmd, char **paths,
+						t_claude *claude);
+char				*find_executable(char *cmd, t_claude *claude);
+
+// pipeline.c
+void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+						t_claude *claude);
+int					execute_pipeline(t_claude *claude);
+
+// utils.c
+int					count_cmds(t_cmd *cmds);
+int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
+void				setup_child(t_pipeline *ctx, int i);
 
 // argv.c
 void				copy_argv(char **new_argv, t_cmd *cmd, int count);
@@ -76,6 +113,7 @@ t_cmd				*free_cmds(t_cmd *cmds);
 // input.c
 void				count_quotes(int *sq, int *dq, int c);
 int					open_quote(char *line, t_claude *claude);
+void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
 
 // lexer.c
@@ -121,6 +159,9 @@ char				**ft_split(char const *s, char c);
 // ft_strdup.c
 char				*ft_strdup(char *src);
 
+// ft_strjoin.c
+char				*ft_strjoin(char const *s1, char const *s2);
+
 // ft_strlen.c
 int					ft_strlen(char *str);
 
@@ -132,6 +173,7 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 
 // main.c
 void				handle_signint(int signum);
-void				init_claude(t_claude *claude);
+int					init_claude(t_claude *claude, char **env);
+void				free_claude(t_claude *claude);
 
 #endif
