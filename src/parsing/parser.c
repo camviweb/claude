@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 10:58:14 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:15:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!reallocate_argv(count, &new_argv))
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	copy_argv(new_argv, cmd, count);
@@ -42,8 +43,8 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!new_argv[count])
 	{
 		claude->exit_status = MALLOC_ERR;
-		free(new_argv);
-		return (NULL);
+		print_error("malloc", "memory exhausted");
+		return (free(new_argv), NULL);
 	}
 	new_argv[count + 1] = NULL;
 	free(cmd->argv);
@@ -77,6 +78,7 @@ t_cmd	*parser(t_token *tokens, t_claude *claude)
 		if (!new)
 		{
 			claude->exit_status = MALLOC_ERR;
+			print_error("malloc", "memory exhausted");
 			return (free_cmds(cmds));
 		}
 		tokens = populate_cmd(tokens, new, claude);

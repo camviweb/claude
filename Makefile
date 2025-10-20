@@ -29,6 +29,7 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/redirection.c \
 								parsing/token.c \
 								parsing/utils.c \
+								utils/error.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \
 								utils/ft_strjoin.c \

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 11:15:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:22:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>   // signal
-# include <stdio.h>    // printf, readline
+# include <stdio.h>    // perror, printf, readline
 # include <stdlib.h>   // exit, free, getenv, malloc
 # include <sys/wait.h> // waitpid
-# include <unistd.h>   // access, execve, dup2, fork, pipe, write
+# include <unistd.h>   // access, close, execve, dup2, fork, pipe, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
@@ -120,7 +120,8 @@ int					process_input(char *line, t_claude *claude);
 int					add_quote(t_token **head, char *line, int i);
 int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
-t_token				*lexer(char *line);
+int					check_syntax(char *line, t_claude *claude);
+t_token				*lexer(char *line, t_claude *claude);
 
 // redirection.c
 t_token				*process_input_redirection(t_token *tokens, t_cmd *cmd,
@@ -152,6 +153,10 @@ int					is_quote(char c);
 void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
 
+// error.c
+void				print_error(char *cmd, char *msg);
+void				get_error(char *cmd);
+
 // ft_split.c
 char				**ft_free(char **new);
 char				**ft_split(char const *s, char c);
@@ -175,5 +180,6 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
 void				free_claude(t_claude *claude);
+int					convert_exit_status(t_claude *claude);
 
 #endif

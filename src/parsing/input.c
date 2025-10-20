@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 11:00:40 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:16:38 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,9 @@ void	handle_cmds(t_claude *claude)
 	claude->cmds = NULL;
 }
 
+// for debug 
+// print_tokens(tokens);
+// print_cmds(claude->cmds);
 int	process_input(char *line, t_claude *claude)
 {
 	t_token	*tokens;
@@ -69,20 +72,15 @@ int	process_input(char *line, t_claude *claude)
 	if (open_quote(line, claude))
 		return (1);
 	add_history(line);
-	tokens = lexer(line);
-	if (!tokens)
-	{
-		printf("error during lexical analyser (malloc)\n");
+	tokens = lexer(line, claude);
+	if (!tokens && claude->exit_status == MALLOC_ERR)
 		return (-1);
-	}
+	if (!tokens)
+		return (1);
 	claude->cmds = parser(tokens, claude);
-	// print_cmds(claude->cmds);
 	free_tokens(tokens);
 	if (!claude->cmds && claude->exit_status == MALLOC_ERR)
-	{
-		printf("error during parsing (malloc)\n");
 		return (-1);
-	}
 	if (claude->cmds)
 	{
 		handle_cmds(claude);

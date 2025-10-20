@@ -6,24 +6,25 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 16:04:47 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:14:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
+// add pipe and fork error handling
+// if (pipe(ctx->cur_fd) == -1)
+// return (GENERAL_ERR);
+// if (ctx->pids[i] < 0)
+// 	return (GENERAL_ERR);
 void	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 		t_claude *claude)
 {
 	if (i < ctx->cmd_count - 1)
 	{
 		pipe(ctx->cur_fd);
-		// if (pipe(ctx->cur_fd) == -1)
-		// 	return (GENERAL_ERR);
 	}
 	ctx->pids[i] = fork();
-	// if (ctx->pids[i] < 0)
-	// 	return (GENERAL_ERR);
 	if (ctx->pids[i] == 0)
 	{
 		setup_child(ctx, i);

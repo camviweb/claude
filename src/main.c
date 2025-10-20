@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 11:16:11 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:09:24 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,14 @@ void	free_claude(t_claude *claude)
 		free_env(claude->env);
 }
 
+int	convert_exit_status(t_claude *claude)
+{
+	if (claude->exit_status == MALLOC_ERR)
+		return (GENERAL_ERR);
+	else
+		return (claude->exit_status);
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	char		*line;
@@ -46,7 +54,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	signal(SIGINT, handle_signint);
 	if (!init_claude(&claude, env))
-		return (claude.exit_status);
+		return (convert_exit_status(&claude));
 	while (1)
 	{
 		line = readline("claude$ ");
@@ -63,5 +71,5 @@ int	main(int argc, char **argv, char **env)
 		free(line);
 	}
 	free_claude(&claude);
-	return (claude.exit_status);
+	return (convert_exit_status(&claude));
 }

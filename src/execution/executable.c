@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 16:42:03 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 10:27:31 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 14:21:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ char	*search_exec_in_paths(char *cmd, char **paths, t_claude *claude)
 		if (!full_path)
 		{
 			claude->exit_status = MALLOC_ERR;
+			print_error("malloc", "memory exhausted");
 			return (free_paths(paths));
 		}
 		if (access(full_path, X_OK) == 0)
@@ -96,6 +97,7 @@ char	*find_executable(char *cmd, t_claude *claude)
 	if (!paths)
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	return (search_exec_in_paths(cmd, paths, claude));

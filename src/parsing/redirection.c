@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 17:20:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 14:22:48 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ t_token	*process_input_redirection(t_token *tokens, t_cmd *cmd,
 	if (!cmd->infile)
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	tokens = tokens->next;
@@ -43,6 +44,7 @@ t_token	*process_heredoc(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!cmd->heredoc_delim)
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	tokens = tokens->next;
@@ -62,6 +64,7 @@ t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 	if (!cmd->outfile)
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	tokens = tokens->next;
@@ -80,6 +83,7 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!cmd->outfile)
 	{
 		claude->exit_status = MALLOC_ERR;
+		print_error("malloc", "memory exhausted");
 		return (NULL);
 	}
 	tokens = tokens->next;
