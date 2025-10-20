@@ -18,12 +18,23 @@ make
 ## Tasks
 - [ ] Read all the subject
 - [ ] (Exit message: ft_putendl_fd("minishell: syntax error: unclosed quotes", 2);)
-- [ ] gestion de |||
+- [ ] PR for checking exit status
+- [ ] fix signals when copy pasting
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
 - [ ] `cat|ls`
-- [ ] how exit work ?
+- [ ] testing without PATH variable ? with malloc failure ?
+
+## Manual tests
+| Command | Ouput | No leaks | Exit status | 
+|---------|-------|----------|-------------|
+|$ [multiple spaces]|$ |✅|0|
+|$ [multiple tabs]|$ |✅|0|
+|$ :|$ |✅|0|
+|$ [up arrow]|$ [last non empty command]|✅||
+|$ -|$ claude: -: command not found|✅|127|
+|$ +|$ claude: -: command not found|✅|127|
 
 ## Last checks
 - [ ] git push to real repo and double check
