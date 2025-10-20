@@ -1,1 +1,10 @@
 # Lines starting with '#' are ignored.
+# PIPES
+ls -l | wc
+echo oui | cat -e
+echo oui | echo non | echo hola | grep oui
+echo oui | echo non | echo hola | grep non
+echo oui | echo non | echo hola | grep hola
+echo hola | cat -e | cat -e | cat -e
+ls -la | grep "."
+ls -la | grep "'.'"
