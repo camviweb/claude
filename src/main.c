@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 19:58:20 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 11:16:11 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,12 @@ int	init_claude(t_claude *claude, char **env)
 	if (!claude->env)
 		return (0);
 	return (1);
+}
+
+void	free_claude(t_claude *claude)
+{
+	if (claude->env)
+		free_env(claude->env);
 }
 
 int	main(int argc, char **argv, char **env)
@@ -56,5 +62,6 @@ int	main(int argc, char **argv, char **env)
 		}
 		free(line);
 	}
+	free_claude(&claude);
 	return (claude.exit_status);
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 18:27:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 11:18:14 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,4 +61,3 @@ char	**copy_env(char **env, t_claude *claude)
 	new[i] = NULL;
 	return (new);
 }
-

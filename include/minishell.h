@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 10:41:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 11:15:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,5 +174,6 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 // main.c
 void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
+void				free_claude(t_claude *claude);
 
 #endif
