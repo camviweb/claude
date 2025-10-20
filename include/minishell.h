@@ -81,7 +81,7 @@ void				exec_child(t_cmd *cmd, int i, t_claude *claude);
 int					wait_for_children(t_pipeline *ctx);
 
 // executable.c
-char				*is_direct_executable(char *cmd);
+char				*is_direct_executable(char *cmd, t_claude *claude);
 char				*free_paths(char **paths);
 char				*create_full_path(char *cmd, char *path);
 char				*search_exec_in_paths(char *cmd, char **paths,

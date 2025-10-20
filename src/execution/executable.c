@@ -12,12 +12,23 @@
 
 #include "../../include/minishell.h"
 
-char	*is_direct_executable(char *cmd)
+char	*is_direct_executable(char *cmd, t_claude *claude)
 {
+	char	*return_cmd;
+
 	if (cmd[0] == '/' || cmd[0] == '.')
 	{
 		if (access(cmd, X_OK) == 0)
-			return (cmd);
+		{
+			return_cmd = ft_strdup(cmd);
+			if (!return_cmd)
+			{
+				claude->exit_status = MALLOC_ERR;
+				print_error("malloc", "memory exhausted");
+				return (NULL);
+			}
+			return (return_cmd);
+		}
 		return (NULL);
 	}
 	return (NULL);
@@ -87,9 +98,11 @@ char	*find_executable(char *cmd, t_claude *claude)
 
 	if (!cmd || !cmd[0])
 		return (NULL);
-	direct_executable = is_direct_executable(cmd);
+	direct_executable = is_direct_executable(cmd, claude);
 	if (direct_executable)
 		return (direct_executable);
+	if (!direct_executable && claude->exit_status == MALLOC_ERR)
+		return (NULL);
 	path_val = getenv("PATH");
 	if (!path_val || !path_val[0])
 		return (NULL);
