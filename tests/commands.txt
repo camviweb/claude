@@ -3,13 +3,11 @@
 # SYNTAX
 # handle space, tab and # (exit status of past command) manually 
 # tab  
--
 _
 @
 °
 ]
 =
-+
 £
 $
 ?
@@ -51,9 +49,6 @@ echo $
 EechoE
 .echo.
 ech|o hola | cat
-
-# ENV
-env
 
 # PIPES
 ls -l | wc

@@ -109,8 +109,10 @@ run_test() {
   # Clean minishell output
   # Remove lines containing "claude$ " (prompt with command)
   # Remove standalone "exit" line at the end
+  # Remove prompt+exit that appears on same line (when echo -n doesn't add newline)
   mini_out=$(echo "$mini_out" | grep -v "^claude\$ " | grep -v "^exit$" | \
-             grep -v "^type = " | grep -v "^command [0-9]" | grep -v "^--$")
+             grep -v "^type = " | grep -v "^command [0-9]" | grep -v "^--$" | \
+             sed 's/claude\$ exit$//')
   
   # Compare results
   local stdout_match=true
