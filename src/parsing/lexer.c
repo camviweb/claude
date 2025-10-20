@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:12:19 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ int	add_word(t_token **head, char *line, int i)
 	t_token	*new;
 
 	len = 0;
-	while (line[i + len] && !is_whitespace(line[i + len]) && \
-!is_operator(line[i + len]) && !is_quote(line[i + len]))
+	while (line[i + len] && !is_whitespace(line[i + len]) && !is_operator(line[i
+			+ len]) && !is_quote(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)
@@ -90,7 +90,7 @@ int	check_syntax(char *line, t_claude *claude)
 	i = 0;
 	if (ft_strlen(line) == 1 && line[i] == '!')
 	{
-		claude->exit_status = GENERAL_ERR;
+		claude->exit_code = GENERAL_ERR;
 		return (i + 1);
 	}
 	while (line[i] && (line[i] == '#' || line[i] == ':'))
@@ -117,8 +117,8 @@ t_token	*lexer(char *line, t_claude *claude)
 			i = add_word(&head, line, i);
 		if (i == -1)
 		{
-			claude->exit_status = MALLOC_ERR;
-			print_error("malloc", "memory exhausted");
+			claude->exit_code = MALLOC_ERR;
+			print_err("malloc", "memory exhausted");
 			return (free_tokens(head));
 		}
 	}

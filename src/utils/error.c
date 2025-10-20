@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 13:42:33 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:09:45 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_putstr_fd(char *s, int fd)
 	}
 }
 
-void	print_error(char *cmd, char *msg)
+void	print_err(char *cmd, char *msg)
 {
 	ft_putstr_fd("claude: ", 2);
 	if (cmd)

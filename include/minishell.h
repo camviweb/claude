@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:22:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,16 @@ typedef struct s_token
 typedef struct s_cmd
 {
 	char			**argv;
+	int				*argv_s_quoted;
 	char			*infile;
+	int				infile_s_quoted;
 	int				input_fd;
 	char			*outfile;
+	int				outfile_s_quoted;
 	int				output_fd;
 	char			*heredoc_delim;
+	int				heredoc_s_quoted;
+	int				append;
 	struct s_cmd	*next;
 }					t_cmd;
 
@@ -60,7 +65,7 @@ typedef struct s_claude
 {
 	char			**env;
 	t_cmd			*cmds;
-	int				exit_status;
+	int				exit_code;
 }					t_claude;
 
 typedef struct s_pipeline
@@ -70,6 +75,8 @@ typedef struct s_pipeline
 	int				cmd_count;
 	pid_t			*pids;
 }					t_pipeline;
+
+// expand.c
 
 // utils.c
 void				free_env(char **env);
@@ -154,7 +161,7 @@ void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
 
 // error.c
-void				print_error(char *cmd, char *msg);
+void				print_err(char *cmd, char *msg);
 void				get_error(char *cmd);
 
 // ft_split.c
@@ -180,6 +187,6 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
 void				free_claude(t_claude *claude);
-int					convert_exit_status(t_claude *claude);
+int					convert_exit_code(t_claude *claude);
 
 #endif

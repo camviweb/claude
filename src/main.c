@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:39:11 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:34:32 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	handle_signint(int signum)
 int	init_claude(t_claude *claude, char **env)
 {
 	claude->cmds = NULL;
-	claude->exit_status = 0;
+	claude->exit_code = 0;
 	claude->env = copy_env(env, claude);
 	if (!claude->env)
 		return (0);
@@ -37,15 +37,15 @@ void	free_claude(t_claude *claude)
 		free_env(claude->env);
 }
 
-int	convert_exit_status(t_claude *claude)
+int	convert_exit_code(t_claude *claude)
 {
-	if (claude->exit_status == MALLOC_ERR)
+	if (claude->exit_code == MALLOC_ERR)
 		return (GENERAL_ERR);
 	else
-		return (claude->exit_status);
+		return (claude->exit_code);
 }
 
-// for manual test : printf("(exit status = %d)", claude.exit_status);
+// for manual test : printf("(exit status = %d)", claude.exit_code);
 int	main(int argc, char **argv, char **env)
 {
 	char		*line;
@@ -55,7 +55,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	signal(SIGINT, handle_signint);
 	if (!init_claude(&claude, env))
-		return (convert_exit_status(&claude));
+		return (convert_exit_code(&claude));
 	while (1)
 	{
 		line = readline("claude$ ");
@@ -71,5 +71,5 @@ int	main(int argc, char **argv, char **env)
 		}
 		free(line);
 	}
-	return (free_claude(&claude), convert_exit_status(&claude));
+	return (free_claude(&claude), convert_exit_code(&claude));
 }

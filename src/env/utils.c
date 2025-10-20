@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 14:20:41 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:36:07 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ char	**copy_env(char **env, t_claude *claude)
 	new = malloc(sizeof(char *) * (count_env(env) + 1));
 	if (!new)
 	{
-		claude->exit_status = MALLOC_ERR;
-		print_error("malloc", "memory exhausted");
+		claude->exit_code = MALLOC_ERR;
+		print_err("malloc", "memory exhausted");
 		return (NULL);
 	}
 	while (env[i])
@@ -53,8 +53,8 @@ char	**copy_env(char **env, t_claude *claude)
 		new[i] = ft_strdup(env[i]);
 		if (!new[i])
 		{
-			claude->exit_status = MALLOC_ERR;
-			print_error("malloc", "memory exhausted");
+			claude->exit_code = MALLOC_ERR;
+			print_err("malloc", "memory exhausted");
 			free_env(new);
 			return (NULL);
 		}

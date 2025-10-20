@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 17:23:21 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:20:00 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,14 @@
 void	init_cmd(t_cmd *cmd)
 {
 	cmd->infile = NULL;
+	cmd->infile_s_quoted = 0;
 	cmd->input_fd = 0;
 	cmd->outfile = NULL;
+	cmd->outfile_s_quoted = 0;
 	cmd->output_fd = 1;
 	cmd->heredoc_delim = NULL;
+	cmd->heredoc_s_quoted = 0;
+	cmd->append = 0;
 	cmd->next = NULL;
 }
 
@@ -36,6 +40,14 @@ t_cmd	*create_cmd(void)
 		return (NULL);
 	}
 	new->argv[0] = NULL;
+	new->argv_s_quoted = malloc(sizeof(int));
+	if (!new->argv_s_quoted)
+	{
+		free(new->argv);
+		free(new);
+		return (NULL);
+	}
+	new->argv_s_quoted[0] = 0;
 	init_cmd(new);
 	return (new);
 }

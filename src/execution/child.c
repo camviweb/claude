@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:30:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	char	*executable;
 
 	executable = find_executable(cmd->argv[0], claude);
-	if (!executable && claude->exit_status == MALLOC_ERR)
+	if (!executable && claude->exit_code == MALLOC_ERR)
 		exit(MALLOC_ERR);
 	if (!executable)
 	{
-		print_error(cmd->argv[0], "command not found");
+		print_err(cmd->argv[0], "command not found");
 		exit(NOTFOUND_ERR);
 	}
 	(void)i;
