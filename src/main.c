@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:06:37 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 20:08:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	signal(SIGINT, handle_signint);
 	if (!init_claude(&claude, env))
-		return (convert_exit_status(&claude));
+		return (0);
 	while (1)
 	{
 		line = readline("claude$ ");
@@ -72,5 +72,5 @@ int	main(int argc, char **argv, char **env)
 		free(line);
 	}
 	free_claude(&claude);
-	return (convert_exit_status(&claude));
+	return (0);
 }
