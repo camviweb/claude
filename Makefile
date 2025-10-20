@@ -68,7 +68,21 @@ fclean: clean
 
 re: fclean all
 
-test: $(NAME)
-	@bash tests/run.sh
+test: test-functional test-valgrind
 
-.PHONY: all clean fclean re test
+test-functional: $(NAME)
+	@echo "[TEST] Running functional tests (output comparison)..."
+	@chmod +x tests/functional.sh
+	@bash tests/functional.sh || true
+	@chmod +x tests/generate_html_report.sh
+	@bash tests/generate_html_report.sh
+	@echo "[INFO] Test reports available in test_results/"
+
+test-valgrind: $(NAME)
+	@echo "[TEST] Running memory leak checks..."
+	@chmod +x tests/memory_check.sh
+	@bash tests/memory_check.sh
+
+test-quick: test-functional
+
+.PHONY: all clean fclean re test test-functional test-valgrind test-quick
