@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 19:40:41 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 10:41:49 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,11 @@ int					wait_for_children(t_pipeline *ctx);
 
 // executable.c
 char				*is_direct_executable(char *cmd);
-char				*find_executable(char *cmd);
+char				*free_paths(char **paths);
+char				*create_full_path(char *cmd, char *path);
+char				*search_exec_in_paths(char *cmd, char **paths,
+						t_claude *claude);
+char				*find_executable(char *cmd, t_claude *claude);
 
 // pipeline.c
 void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,

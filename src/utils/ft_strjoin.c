@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 19:04:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 19:33:36 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 09:22:31 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	char	*strjoin;
+	char	*str;
 	int		i;
 	int		j;
 
@@ -22,21 +22,21 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	j = 0;
 	if(!s1 || !s2)
 		return (NULL);
-	strjoin = malloc(sizeof(char) * \
+	str = malloc(sizeof(char) * \
 			(ft_strlen((char *)s1) + ft_strlen((char *)s2) + 1));
-	if (strjoin == NULL)
+	if (str == NULL)
 		return (NULL);
 	while (s1[i])
 	{
-		strjoin[i] = s1[i];
+		str[i] = s1[i];
 		i++;
 	}
 	while (s2[j])
 	{
-		strjoin[i] = s2[j];
+		str[i] = s2[j];
 		i++;
 		j++;
 	}
-	strjoin[i] = '\0';
-	return (strjoin);
+	str[i] = '\0';
+	return (str);
 }

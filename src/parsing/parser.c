@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/15 12:54:12 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 10:36:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!new_argv[count])
 	{
 		claude->exit_status = MALLOC_ERR;
-		free(new_argv);
+		free_argv(new_argv);
 		return (NULL);
 	}
 	new_argv[count + 1] = NULL;
-	free(cmd->argv);
+	free_argv(cmd->argv);
 	cmd->argv = new_argv;
 	tokens = tokens->next;
 	return (tokens);
