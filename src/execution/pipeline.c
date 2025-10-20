@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:14:17 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 20:32:32 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// add pipe and fork error handling
+// TODO: add pipe and fork error handling
 // if (pipe(ctx->cur_fd) == -1)
 // return (GENERAL_ERR);
 // if (ctx->pids[i] < 0)

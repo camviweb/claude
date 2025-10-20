@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:08:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 20:39:11 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	convert_exit_status(t_claude *claude)
 		return (claude->exit_status);
 }
 
-// for test : printf("(exit status = %d)", claude.exit_status);
+// for manual test : printf("(exit status = %d)", claude.exit_status);
 int	main(int argc, char **argv, char **env)
 {
 	char		*line;
@@ -71,6 +71,5 @@ int	main(int argc, char **argv, char **env)
 		}
 		free(line);
 	}
-	free_claude(&claude);
-	return (convert_exit_status(&claude));
+	return (free_claude(&claude), convert_exit_status(&claude));
 }

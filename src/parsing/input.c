@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:16:38 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 20:33:58 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	open_quote(char *line, t_claude *claude)
 	}
 	if (sq == 1 || dq == 1)
 	{
-		printf("open quote\n");
+		print_error("syntax error", "unclosed quotes");
 		claude->exit_status = SYNTAX_ERR;
 		return (1);
 	}

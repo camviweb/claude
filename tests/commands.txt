@@ -1,8 +1,6 @@
 # Lines starting with '#' are ignored.
 
 # SYNTAX
-# handle space, tab and # (exit status of past command) manually 
-# tab  
 _
 @
 °

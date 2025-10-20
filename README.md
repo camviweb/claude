@@ -18,7 +18,7 @@ make
 ## Tasks
 - [ ] Read all the subject
 - [ ] (Exit message: ft_putendl_fd("minishell: syntax error: unclosed quotes", 2);)
-- [ ] PR for checking exit status
+- [ ] change tests for checking exit status with $?
 - [ ] fix signals when copy pasting
 
 ## Questions 
@@ -34,11 +34,13 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |---------|-------|----------|-------------|
 |$ [multiple spaces]|$ |✅|0|
 |$ [multiple tabs]|$ |✅|0|
-|$ :|$ |✅|0|
+|$ :|$ |✅|[last command exit status]|
+|$ #|$ |✅|[last command exit status]|
 |$ [up arrow]|$ [last non empty command]|✅||
 |$ -|claude: -: command not found|✅|127|
 |$ +|claude: +: command not found|✅|127|
 |$ env|PATH=...<br>[other variables]|✅|0|
+|$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
 
 ## Last checks
 - [ ] git push to real repo and double check
