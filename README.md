@@ -27,14 +27,18 @@ make
 - [ ] testing without PATH variable ? with malloc failure ?
 
 ## Manual tests
+```
+valgrind --leak-check=full --show-leak-kinds=all ./minishell
+```
 | Command | Ouput | No leaks | Exit status | 
 |---------|-------|----------|-------------|
 |$ [multiple spaces]|$ |✅|0|
 |$ [multiple tabs]|$ |✅|0|
 |$ :|$ |✅|0|
 |$ [up arrow]|$ [last non empty command]|✅||
-|$ -|$ claude: -: command not found|✅|127|
-|$ +|$ claude: -: command not found|✅|127|
+|$ -|claude: -: command not found|✅|127|
+|$ +|claude: +: command not found|✅|127|
+|$ env|PATH=...<br>[other variables]|✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check
