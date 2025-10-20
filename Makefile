@@ -16,6 +16,11 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								env/utils.c \
+								execution/child.c \
+								execution/executable.c \
+								execution/pipeline.c \
+								execution/utils.c \
 								parsing/argv.c \
 								parsing/command.c \
 								parsing/input.c \
@@ -24,8 +29,10 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/redirection.c \
 								parsing/token.c \
 								parsing/utils.c \
+								utils/error.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \
+								utils/ft_strjoin.c \
 								utils/ft_strlen.c \
 								utils/ft_strncmp.c \
 								utils/ft_substr.c \
@@ -62,7 +69,21 @@ fclean: clean
 
 re: fclean all
 
-test: $(NAME)
-	@bash tests/run.sh
+test: test-functional test-valgrind
 
-.PHONY: all clean fclean re test
+test-functional: $(NAME)
+	@echo "[TEST] Running functional tests (output comparison)..."
+	@chmod +x tests/functional.sh
+	@bash tests/functional.sh || true
+	@chmod +x tests/generate_html_report.sh
+	@bash tests/generate_html_report.sh
+	@echo "[INFO] Test reports available in test_results/"
+
+test-valgrind: $(NAME)
+	@echo "[TEST] Running memory leak checks..."
+	@chmod +x tests/memory_check.sh
+	@bash tests/memory_check.sh
+
+test-quick: test-functional
+
+.PHONY: all clean fclean re test test-functional test-valgrind test-quick

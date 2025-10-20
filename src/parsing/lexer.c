@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/02 13:27:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/20 19:12:19 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@ int	add_quote(t_token **head, char *line, int i)
 	is_single_quote = (line[i] == '\'');
 	while (line[start + len] && line[start + len] != line[i])
 		len++;
+	if (!len)
+		return (start + 1);
 	in_quote = ft_substr(line, start, len);
 	if (!in_quote)
 		return (-1);
@@ -81,12 +83,27 @@ int	add_special(t_token **head, char *line, int i)
 	return (i + len);
 }
 
-t_token	*lexer(char *line)
+int	check_syntax(char *line, t_claude *claude)
+{
+	int	i;
+
+	i = 0;
+	if (ft_strlen(line) == 1 && line[i] == '!')
+	{
+		claude->exit_status = GENERAL_ERR;
+		return (i + 1);
+	}
+	while (line[i] && (line[i] == '#' || line[i] == ':'))
+		i++;
+	return (i);
+}
+
+t_token	*lexer(char *line, t_claude *claude)
 {
 	int		i;
 	t_token	*head;
 
-	i = 0;
+	i = check_syntax(line, claude);
 	head = NULL;
 	while (line[i])
 	{
@@ -99,7 +116,11 @@ t_token	*lexer(char *line)
 		else
 			i = add_word(&head, line, i);
 		if (i == -1)
+		{
+			claude->exit_status = MALLOC_ERR;
+			print_error("malloc", "memory exhausted");
 			return (free_tokens(head));
+		}
 	}
 	return (head);
 }

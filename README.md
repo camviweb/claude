@@ -18,12 +18,27 @@ make
 ## Tasks
 - [ ] Read all the subject
 - [ ] (Exit message: ft_putendl_fd("minishell: syntax error: unclosed quotes", 2);)
-- [ ] gestion de |||
+- [ ] PR for checking exit status
+- [ ] fix signals when copy pasting
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
 - [ ] `cat|ls`
-- [ ] how exit work ?
+- [ ] testing without PATH variable ? with malloc failure ?
+
+## Manual tests
+```
+valgrind --leak-check=full --show-leak-kinds=all ./minishell
+```
+| Command | Ouput | No leaks | Exit status | 
+|---------|-------|----------|-------------|
+|$ [multiple spaces]|$ |✅|0|
+|$ [multiple tabs]|$ |✅|0|
+|$ :|$ |✅|0|
+|$ [up arrow]|$ [last non empty command]|✅||
+|$ -|claude: -: command not found|✅|127|
+|$ +|claude: +: command not found|✅|127|
+|$ env|PATH=...<br>[other variables]|✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -31,15 +46,15 @@ make
 - [ ] valgrind
 
 ## Functions
-microshell: close fork waitpid kill chdir execve dup dup2 pipe + strcmp + strncmp
+microshell: kill chdir dup + strcmp + strncmp
 rl_clear_history
-access open read
+open read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
 opendir readdir closedir
-strerror perror isatty ttyname ttyslot ioctl
-getenv tcsetattr tcgetattr tgetent tgetflag
+strerror isatty ttyname ttyslot ioctl
+tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done
