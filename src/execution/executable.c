@@ -6,14 +6,17 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 16:42:03 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 19:37:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:46:18 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
 char	*is_direct_executable(char *cmd, t_claude *claude)
+char	*is_direct_executable(char *cmd, t_claude *claude)
 {
+	char	*return_cmd;
+
 	char	*return_cmd;
 
 	if (cmd[0] == '/' || cmd[0] == '.')
@@ -23,8 +26,8 @@ char	*is_direct_executable(char *cmd, t_claude *claude)
 			return_cmd = ft_strdup(cmd);
 			if (!return_cmd)
 			{
-				claude->exit_code = MALLOC_ERR;
-				print_err("malloc", "memory exhausted");
+				claude->exit_status = MALLOC_ERR;
+				print_error("malloc", "memory exhausted");
 				return (NULL);
 			}
 			return (return_cmd);
@@ -99,12 +102,13 @@ char	*find_executable(char *cmd, t_claude *claude)
 	if (!cmd || !cmd[0])
 		return (NULL);
 	direct_executable = is_direct_executable(cmd, claude);
+	direct_executable = is_direct_executable(cmd, claude);
 	if (direct_executable)
 		return (direct_executable);
-	if (!direct_executable && claude->exit_code == MALLOC_ERR)
+	if (!direct_executable && claude->exit_status == MALLOC_ERR)
 		return (NULL);
-	path_val = get_env_val("PATH", claude);
-	if (!path_val)
+	path_val = getenv("PATH");
+	if (!path_val || !path_val[0])
 		return (NULL);
 	if (!path_val[0])
 		return (free(path_val), NULL);
