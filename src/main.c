@@ -55,7 +55,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	signal(SIGINT, handle_signint);
 	if (!init_claude(&claude, env))
-		return (0);
+		return (convert_exit_status(&claude));
 	while (1)
 	{
 		line = readline("claude$ ");
@@ -72,5 +72,5 @@ int	main(int argc, char **argv, char **env)
 		free(line);
 	}
 	free_claude(&claude);
-	return (0);
+	return (convert_exit_status(&claude));
 }
