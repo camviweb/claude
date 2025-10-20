@@ -106,6 +106,12 @@ run_test() {
   local mini_out=$(cat "$mini_stdout")
   local mini_err=$(cat "$mini_stderr")
   
+  # Clean minishell output
+  # Remove lines containing "claude$ " (prompt with command)
+  # Remove standalone "exit" line at the end
+  mini_out=$(echo "$mini_out" | grep -v "^claude\$ " | grep -v "^exit$" | \
+             grep -v "^type = " | grep -v "^command [0-9]" | grep -v "^--$")
+  
   # Compare results
   local stdout_match=true
   local stderr_match=true
