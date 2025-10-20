@@ -75,7 +75,7 @@ jobs:
                 `- Pass Rate: ${passRate}`,
                 '',
                 `[View detailed HTML test report](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`
-              ].join('\\n');
+              ].join('\n');
               
               github.rest.issues.createComment({
                 issue_number: context.issue.number,
