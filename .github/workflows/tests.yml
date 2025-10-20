@@ -66,7 +66,7 @@ jobs:
               const emoji = failed === 0 ? '✅' : '⚠️';
               
               const comment = [
-                `${emoji} **Test Results**`,
+                `# ${emoji} **Test Results** - ${passRate}`,
                 '',
                 '| Metric | Value |',
                 '|--------|-------|',
