@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 20:08:38 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 21:45:57 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// TODO: catch malloc error
+// TODO: catch malloc error of getter 
 int	calculate_expanded_var_len(char *str, int i, int *len, t_claude *claude)
 {
 	char	*var_name;

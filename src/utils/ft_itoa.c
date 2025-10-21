@@ -6,62 +6,55 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 19:54:45 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 19:56:02 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 21:45:23 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-static int	get_len(int n)
+static int	count_digits(int n)
 {
-	int	len;
+	int		len;
+	long	nbr;
 
-	len = 0;
+	len = 1;
+	nbr = n;
 	if (n < 0)
 	{
 		len++;
-		n = -n;
+		nbr = -nbr;
 	}
-	while (n > 0)
+	while (nbr >= 10)
 	{
-		n = n / 10;
+		nbr /= 10;
 		len++;
 	}
-	if (n == 0)
-		len = 1;
-	len++;
 	return (len);
-}
-
-static char	*ft_start(int n)
-{
-	char	*new;
-
-	new = malloc(sizeof *new *(get_len(n)));
-	if (new == NULL)
-		return (NULL);
-	return (new);
 }
 
 char	*ft_itoa(int n)
 {
 	char	*new;
-	int		ilen;
+	int		i;
+	long	nbr;
 
-	ilen = get_len(n);
-	new = ft_start(n);
-	if (n == 0)
-		new[0] = '0';
+	i = count_digits(n);
+	new = malloc(sizeof(char) * (i + 1));
+	if (!new)
+		return (NULL);
+	nbr = n;
 	if (n < 0)
 	{
 		new[0] = '-';
-		n = -n;
+		nbr = -nbr;
 	}
-	new[--ilen] = '\0';
-	while (n > 0)
+	new[i--] = '\0';
+	while (nbr >= 10)
 	{
-		new[--ilen] = n % 10 + '0';
-		n = n / 10;
+		new[i--] = nbr % 10 + '0';
+		nbr /= 10;
 	}
+	new[i] = nbr + '0';
 	return (new);
 }
+
