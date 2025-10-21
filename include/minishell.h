@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 11:01:58 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ typedef struct s_pipeline
 }					t_pipeline;
 
 // expand.c
+char				*expand_str(char *str, t_claude *claude);
+void				expand(char **str, t_claude *claude);
 
 // utils.c
 void				free_env(char **env);
@@ -106,8 +108,10 @@ int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 void				setup_child(t_pipeline *ctx, int i);
 
 // argv.c
-void				copy_argv(char **new_argv, t_cmd *cmd, int count);
-int					reallocate_argv(int count, char ***new_argv);
+void				copy_argv(char **new_argv, int *new_s_quoted, t_cmd *cmd,
+						int count);
+int					reallocate_argv(int count, char ***new_argv,
+						int **new_s_quoted);
 void				free_argv(char **argv);
 
 // command.c
@@ -120,6 +124,7 @@ t_cmd				*free_cmds(t_cmd *cmds);
 // input.c
 void				count_quotes(int *sq, int *dq, int c);
 int					open_quote(char *line, t_claude *claude);
+int					cmd_expander(t_claude *claude);
 void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
 

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:29:48 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 11:01:26 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,22 +27,27 @@ t_token	*handle_redirection(t_token *tokens, t_cmd *cmd, t_claude *claude)
 t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
 	char	**new_argv;
+	int		*new_s_quoted;
 	int		count;
 
 	count = 0;
 	while (cmd->argv[count])
 		count++;
-	if (!reallocate_argv(count, &new_argv))
+	if (!reallocate_argv(count, &new_argv, &new_s_quoted))
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	copy_argv(new_argv, cmd, count);
+	copy_argv(new_argv, new_s_quoted, cmd, count);
 	new_argv[count] = ft_strdup(tokens->val);
 	if (!new_argv[count])
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
-				"memory exhausted"), free(new_argv), NULL);
+				"memory exhausted"), free(new_argv), free(new_s_quoted), NULL);
+	new_s_quoted[count] = tokens->was_single_quoted;
 	new_argv[count + 1] = NULL;
+	new_s_quoted[count + 1] = 0;
 	free(cmd->argv);
+	free(cmd->argv_s_quoted);
 	cmd->argv = new_argv;
+	cmd->argv_s_quoted = new_s_quoted;
 	return (tokens->next);
 }
 

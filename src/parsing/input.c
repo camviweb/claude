@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:37:19 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 11:01:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,26 @@ int	open_quote(char *line, t_claude *claude)
 	return (0);
 }
 
-void	expand_cmd(t_cmd *cmd, t_claude *claude)
+int	cmd_expander(t_cmd *cmd, t_claude *claude)
 {
 	int	i;
 
 	i = 0;
-	while (cmd->argv[i])
+	while (current->argv[i])
 	{
+		if (!current->argv_s_quoted[i] && expand(&current->argv[i], claude))
+			return (1);
 		i++;
 	}
+	if (current->infile && !current->infile_s_quoted && expand(&current->infile,
+			claude))
+		return (1);
+	if (current->outfile && !current->outfile_s_quoted
+		&& expand(&current->outfile, claude))
+		return (1);
+	if (current->heredoc_delim && !current->heredoc_delim_s_quoted
+		&& expand(&current->heredoc_delim, claude))
+		return (1);
 }
 
 void	handle_cmds(t_claude *claude)
@@ -71,7 +82,12 @@ void	handle_cmds(t_claude *claude)
 	current = claude->cmds;
 	while (current)
 	{
-		expand_cmd(current, claude);
+		if (cmd_expander(current, claude))
+		{
+			free_cmds(claude->cmds);
+			claude->cmds = NULL;
+			return ;
+		}
 		current = current->next;
 	}
 	claude->exit_code = execute_pipeline(claude);
@@ -79,7 +95,7 @@ void	handle_cmds(t_claude *claude)
 	claude->cmds = NULL;
 }
 
-// for debug 
+// for debug
 // print_tokens(tokens);
 // print_cmds(claude->cmds);
 int	process_input(char *line, t_claude *claude)

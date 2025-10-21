@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 12:09:22 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 10:56:20 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 10:10:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-void	copy_argv(char **new_argv, t_cmd *cmd, int count)
+void	copy_argv(char **new_argv, int new_s_quoted, t_cmd *cmd, int count)
 {
 	int	i;
 
@@ -20,15 +20,22 @@ void	copy_argv(char **new_argv, t_cmd *cmd, int count)
 	while (i < count)
 	{
 		new_argv[i] = cmd->argv[i];
+		new_s_quoted[i] = cmd->argv_s_quoted[i];
 		i++;
 	}
 }
 
-int	reallocate_argv(int count, char ***new_argv)
+int	reallocate_argv(int count, char ***new_argv, int **new_s_quoted)
 {
 	*new_argv = malloc(sizeof(char *) * (count + 2));
 	if (!*new_argv)
 		return (0);
+	*new_s_quoted = malloc(sizeof(int) * (count + 2));
+	if (!*new_s_quoted)
+	{
+		free (*new_argv)
+		return (0);
+	}
 	return (1);
 }
 
