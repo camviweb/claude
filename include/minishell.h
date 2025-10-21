@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 11:01:58 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 20:07:35 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,8 +77,16 @@ typedef struct s_pipeline
 }					t_pipeline;
 
 // expand.c
+int					calculate_expanded_var_len(char *str, int i, int *len,
+						t_claude *claude);
+int					calculate_expanded_len(char *str, t_claude *claude);
 char				*expand_str(char *str, t_claude *claude);
-void				expand(char **str, t_claude *claude);
+int					expand(char **str, t_claude *claude);
+
+// getter.c
+char				*get_env_val(char *var_name, t_claude *claude);
+char				*get_var_val(char *var_name, t_claude *claude);
+char				*get_var_name(char *str, int i);
 
 // utils.c
 void				free_env(char **env);
@@ -124,7 +132,7 @@ t_cmd				*free_cmds(t_cmd *cmds);
 // input.c
 void				count_quotes(int *sq, int *dq, int c);
 int					open_quote(char *line, t_claude *claude);
-int					cmd_expander(t_claude *claude);
+int					cmd_expander(t_cmd *cmd, t_claude *claude);
 void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
 
@@ -165,9 +173,16 @@ int					is_quote(char c);
 void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
 
+// cmp.c
+int					ft_strcmp(const char *s1, const char *s2);
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
 // error.c
 void				print_err(char *cmd, char *msg);
 void				get_error(char *cmd);
+
+// ft_itoa.c
+char				*ft_itoa(int n);
 
 // ft_split.c
 char				**ft_free(char **new);
@@ -181,9 +196,6 @@ char				*ft_strjoin(char const *s1, char const *s2);
 
 // ft_strlen.c
 int					ft_strlen(char *str);
-
-// ft_strncmp.c
-int					ft_strncmp(const char *s1, const char *s2, size_t n);
 
 // ft_substr.c
 char				*ft_substr(char const *s, unsigned int start, size_t len);

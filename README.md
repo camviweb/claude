@@ -48,7 +48,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 - [ ] valgrind
 
 ## Functions
-microshell: kill chdir dup + strcmp + strncmp
+microshell: kill chdir dup
 rl_clear_history
 open read
 wait wait3 wait4
@@ -56,7 +56,7 @@ sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
 opendir readdir closedir
 strerror isatty ttyname ttyslot ioctl
-tcsetattr tcgetattr tgetent tgetflag
+getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done

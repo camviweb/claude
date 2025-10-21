@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 16:42:03 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 19:37:49 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,10 +103,13 @@ char	*find_executable(char *cmd, t_claude *claude)
 		return (direct_executable);
 	if (!direct_executable && claude->exit_code == MALLOC_ERR)
 		return (NULL);
-	path_val = getenv("PATH");
-	if (!path_val || !path_val[0])
+	path_val = get_env_val("PATH", claude);
+	if (!path_val)
 		return (NULL);
+	if (!path_val[0])
+		return (free(path_val), NULL);
 	paths = ft_split(path_val, ':');
+	free(path_val);
 	if (!paths)
 	{
 		claude->exit_code = MALLOC_ERR;
