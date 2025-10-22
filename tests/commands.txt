@@ -1,8 +1,6 @@
 # Lines starting with '#' are ignored.
 
 # SYNTAX
-# handle space, tab and # (exit status of past command) manually 
-# tab  
 _
 @
 °
@@ -17,8 +15,34 @@ Makefile
 "hola"
 'hola'
 
+# BINARY
+/bin/echo
+/bin/echo Hola Que Tal
+
+# ENV
+$?
+$?$?
+"$HOMEdskjhfkdshfsd"
+'$HOMEdskjhfkdshfsd'
+
 # ECHO
 echo
+echo $?
+echo $?$
+echo $? | echo $? | echo $?
+echo $HOME
+echo $:$= | cat -e
+echo " $ " | cat -e
+echo ' $ ' | cat -e
+echo my shit terminal is [$TERM4
+echo my shit terminal is [$TERM4]
+echo $HOME9
+echo $HOME%
+echo Le path de mon HOME est $HOME
+echo $batu
+echo -nnnn $batu
+echo "'hola'"
+echo $=HOME
 echo -n
 echo Hola
 echoHola
@@ -49,6 +73,16 @@ echo $
 EechoE
 .echo.
 ech|o hola | cat
+echo ""hola
+echo "hola"
+echo 'hola'
+echo '*'
+echo hola""""""""""""
+echo hola''''''''''''
+
+# CD AND PWD
+pwd
+pwd pwd pwd
 
 # PIPES
 ls -l | wc
@@ -62,3 +96,17 @@ ls -la | grep "'.'"
 cat Makefile | grep pr | head -n 5 | hello
 ls | hola
 ls | ls | hola
+whoami | grep $USER
+echo hola | cat
+echo hola|cat
+echo hola| cat
+echo hola |cat
+sleep 3 | sleep 3
+cat Makefile | cat -e | cat -e
+echo | echo
+echo hola | echo que tal
+pwd | echo hola
+env | echo hola
+ls | hola | ls
+ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls
+echo hola | cat | cat | cat | cat | cat | grep hola

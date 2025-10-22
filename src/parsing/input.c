@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:16:38 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:16:30 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,21 +46,59 @@ int	open_quote(char *line, t_claude *claude)
 	}
 	if (sq == 1 || dq == 1)
 	{
-		printf("open quote\n");
-		claude->exit_status = SYNTAX_ERR;
+		print_err("syntax error", "unclosed quotes");
+		claude->exit_code = SYNTAX_ERR;
 		return (1);
 	}
 	return (0);
 }
 
+// NOTE: has to return 1 when malloc error
+// subfunctions will print the message AND set exit_code
+int	cmd_expander(t_cmd *cmd, t_claude *claude)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->argv[i])
+	{
+		if (!cmd->argv_s_quoted[i] && expand(&cmd->argv[i], claude))
+			return (1);
+		i++;
+	}
+	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
+		return (1);
+	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
+		return (1);
+	if (cmd->heredoc_delim && !cmd->heredoc_s_quoted
+		&& expand(&cmd->heredoc_delim, claude))
+		return (1);
+	return (0);
+}
+
+// NOTE: just has to return if malloc error
+// subfunctions will print the message AND set exit_code
 void	handle_cmds(t_claude *claude)
 {
-	claude->exit_status = execute_pipeline(claude);
+	t_cmd	*current;
+
+	current = claude->cmds;
+	while (current)
+	{
+		if (cmd_expander(current, claude))
+		{
+			free_cmds(claude->cmds);
+			claude->cmds = NULL;
+			return ;
+		}
+		current = current->next;
+	}
+	claude->exit_code = execute_pipeline(claude);
 	free_cmds(claude->cmds);
 	claude->cmds = NULL;
 }
 
-// for debug 
+// for debug
 // print_tokens(tokens);
 // print_cmds(claude->cmds);
 int	process_input(char *line, t_claude *claude)
@@ -73,18 +111,18 @@ int	process_input(char *line, t_claude *claude)
 		return (1);
 	add_history(line);
 	tokens = lexer(line, claude);
-	if (!tokens && claude->exit_status == MALLOC_ERR)
+	if (!tokens && claude->exit_code == MALLOC_ERR)
 		return (-1);
 	if (!tokens)
 		return (1);
 	claude->cmds = parser(tokens, claude);
 	free_tokens(tokens);
-	if (!claude->cmds && claude->exit_status == MALLOC_ERR)
+	if (!claude->cmds && claude->exit_code == MALLOC_ERR)
 		return (-1);
 	if (claude->cmds)
 	{
 		handle_cmds(claude);
-		if (claude->exit_status == MALLOC_ERR)
+		if (claude->exit_code == MALLOC_ERR)
 			return (-1);
 	}
 	return (1);

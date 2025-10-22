@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 19:15:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 11:54:45 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,30 +27,28 @@ t_token	*handle_redirection(t_token *tokens, t_cmd *cmd, t_claude *claude)
 t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
 	char	**new_argv;
+	int		*new_s_quoted;
 	int		count;
 
 	count = 0;
 	while (cmd->argv[count])
 		count++;
-	if (!reallocate_argv(count, &new_argv))
-	{
-		claude->exit_status = MALLOC_ERR;
-		print_error("malloc", "memory exhausted");
-		return (NULL);
-	}
-	copy_argv(new_argv, cmd, count);
+	if (!reallocate_argv(count, &new_argv, &new_s_quoted))
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
+	copy_argv(new_argv, new_s_quoted, cmd, count);
 	new_argv[count] = ft_strdup(tokens->val);
 	if (!new_argv[count])
-	{
-		claude->exit_status = MALLOC_ERR;
-		print_error("malloc", "memory exhausted");
-		return (free(new_argv), NULL);
-	}
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), free(new_argv), free(new_s_quoted), NULL);
+	new_s_quoted[count] = tokens->was_single_quote;
 	new_argv[count + 1] = NULL;
+	new_s_quoted[count + 1] = 0;
 	free(cmd->argv);
+	free(cmd->argv_s_quoted);
 	cmd->argv = new_argv;
-	tokens = tokens->next;
-	return (tokens);
+	cmd->argv_s_quoted = new_s_quoted;
+	return (tokens->next);
 }
 
 t_token	*populate_cmd(t_token *tokens, t_cmd *cmd, t_claude *claude)
@@ -77,12 +75,12 @@ t_cmd	*parser(t_token *tokens, t_claude *claude)
 		new = create_cmd();
 		if (!new)
 		{
-			claude->exit_status = MALLOC_ERR;
-			print_error("malloc", "memory exhausted");
+			claude->exit_code = MALLOC_ERR;
+			print_err("malloc", "memory exhausted");
 			return (free_cmds(cmds));
 		}
 		tokens = populate_cmd(tokens, new, claude);
-		if (!tokens && claude->exit_status == MALLOC_ERR)
+		if (!tokens && claude->exit_code == MALLOC_ERR)
 			return (free_cmds(cmds));
 		add_cmd(&cmds, new);
 		if (tokens && tokens->type == PIPE)

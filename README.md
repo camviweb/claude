@@ -17,8 +17,7 @@ make
 
 ## Tasks
 - [ ] Read all the subject
-- [ ] (Exit message: ft_putendl_fd("minishell: syntax error: unclosed quotes", 2);)
-- [ ] PR for checking exit status
+- [ ] change tests for checking exit status with $?
 - [ ] fix signals when copy pasting
 
 ## Questions 
@@ -34,11 +33,16 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |---------|-------|----------|-------------|
 |$ [multiple spaces]|$ |✅|0|
 |$ [multiple tabs]|$ |✅|0|
-|$ :|$ |✅|0|
+|$ [enter]|$ |✅|[last command exit status]|
+|$ :|$ |✅|[last command exit status]|
+|$ #|$ |✅|[last command exit status]|
 |$ [up arrow]|$ [last non empty command]|✅||
 |$ -|claude: -: command not found|✅|127|
 |$ +|claude: +: command not found|✅|127|
 |$ env|PATH=...<br>[other variables]|✅|0|
+|$ /bin/env|PATH=...<br>[other variables]|✅|0|
+|$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
+|$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -46,7 +50,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 - [ ] valgrind
 
 ## Functions
-microshell: kill chdir dup + strcmp + strncmp
+microshell: kill chdir dup
 rl_clear_history
 open read
 wait wait3 wait4
@@ -54,7 +58,7 @@ sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
 opendir readdir closedir
 strerror isatty ttyname ttyslot ioctl
-tcsetattr tcgetattr tgetent tgetflag
+getenv tcsetattr tcgetattr tgetent tgetflag
 tgetnum tgetstr tgoto tputs
 
 Last session: page 5/10 done

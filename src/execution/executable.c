@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 16:42:03 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 14:21:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:57:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ char	*is_direct_executable(char *cmd, t_claude *claude)
 			return_cmd = ft_strdup(cmd);
 			if (!return_cmd)
 			{
-				claude->exit_status = MALLOC_ERR;
-				print_error("malloc", "memory exhausted");
+				claude->exit_code = MALLOC_ERR;
+				print_err("malloc", "memory exhausted");
 				return (NULL);
 			}
 			return (return_cmd);
@@ -74,8 +74,8 @@ char	*search_exec_in_paths(char *cmd, char **paths, t_claude *claude)
 		full_path = create_full_path(cmd, paths[i]);
 		if (!full_path)
 		{
-			claude->exit_status = MALLOC_ERR;
-			print_error("malloc", "memory exhausted");
+			claude->exit_code = MALLOC_ERR;
+			print_err("malloc", "memory exhausted");
 			return (free_paths(paths));
 		}
 		if (access(full_path, X_OK) == 0)
@@ -101,16 +101,19 @@ char	*find_executable(char *cmd, t_claude *claude)
 	direct_executable = is_direct_executable(cmd, claude);
 	if (direct_executable)
 		return (direct_executable);
-	if (!direct_executable && claude->exit_status == MALLOC_ERR)
+	if (!direct_executable && claude->exit_code == MALLOC_ERR)
 		return (NULL);
-	path_val = getenv("PATH");
-	if (!path_val || !path_val[0])
+	path_val = get_env_val("PATH", claude);
+	if (!path_val)
 		return (NULL);
+	if (!path_val[0])
+		return (free(path_val), NULL);
 	paths = ft_split(path_val, ':');
+	free(path_val);
 	if (!paths)
 	{
-		claude->exit_status = MALLOC_ERR;
-		print_error("malloc", "memory exhausted");
+		claude->exit_code = MALLOC_ERR;
+		print_err("malloc", "memory exhausted");
 		return (NULL);
 	}
 	return (search_exec_in_paths(cmd, paths, claude));

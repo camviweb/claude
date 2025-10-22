@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 11:06:32 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 10:00:13 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 19:54:15 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ int	get_lil_len(const char *s, char c)
 	return (lil_len);
 }
 
+// NOTE: use more ?
 char	**ft_free(char **new)
 {
 	int	i;
