@@ -78,7 +78,7 @@ test: test-functional test-valgrind
 test-functional: $(NAME)
 	@echo "[TEST] Running functional tests (output comparison)..."
 	@chmod +x tests/functional.sh
-	@bash tests/functional.sh || true
+	@bash tests/functional.sh
 	@chmod +x tests/generate_html_report.sh
 	@bash tests/generate_html_report.sh
 	@echo "[INFO] Test reports available in test_results/"
