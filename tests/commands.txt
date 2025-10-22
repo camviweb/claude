@@ -22,7 +22,6 @@ Makefile
 # ENV
 $?
 $?$?
-$HOME
 "$HOMEdskjhfkdshfsd"
 '$HOMEdskjhfkdshfsd'
 
