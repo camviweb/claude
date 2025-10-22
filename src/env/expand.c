@@ -6,36 +6,53 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 21:45:57 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:43:13 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// TODO: catch malloc error of getter 
-int	calculate_expanded_var_len(char *str, int i, int *len, t_claude *claude)
+// NOTE: has to return "-1" when malloc error
+// subfunctions will print the message
+int	replace_var(char *str, int i, t_expansion *ctx, t_claude *claude)
 {
 	char	*var_name;
 	char	*var_val;
 
-	var_name = get_var_name(str, i);
+	var_name = get_var_name(str, i, claude);
+	if (!var_name)
+		return (-1);
+	if (!var_name[0])
+	{
+		ctx->expanded[*(ctx->j)] = str[i];
+		(*(ctx->j))++;
+		return (i + 1);
+	}
 	var_val = get_var_val(var_name, claude);
-	*len += ft_strlen(var_val);
+	if (!var_val)
+		return (free(var_name), -1);
+	ft_strlcpy(ctx->expanded + *(ctx->j), var_val, ft_strlen(var_val) + 1);
+	*(ctx->j) += ft_strlen(var_val);
 	i += ft_strlen(var_name) + 1;
 	free(var_name);
 	free(var_val);
 	return (i);
 }
 
-int	calculate_expanded_len(char *str, t_claude *claude)
+// NOTE: has to return 1 when malloc error
+// subfunctions will print the message
+int	populate_expanded_str(char *str, char *expanded, t_claude *claude)
 {
-	int		i;
-	int		len;
-	char	quote;
+	int			i;
+	int			j;
+	char		quote;
+	t_expansion	ctx;
 
 	i = 0;
-	len = 0;
+	j = 0;
 	quote = 0;
+	ctx.expanded = expanded;
+	ctx.j = &j;
 	while (str[i])
 	{
 		if ((str[i] == '\'' || str[i] == '\"') && !quote)
@@ -43,28 +60,36 @@ int	calculate_expanded_len(char *str, t_claude *claude)
 		else if (str[i] == quote)
 			quote = 0;
 		if (str[i] == '$' && quote != '\'')
-			i = calculate_expanded_var_len(str, i, &len, claude);
+			i = replace_var(str, i, &ctx, claude);
 		else
-		{
-			i++;
-			len++;
-		}
+			expanded[j++] = str[i++];
+		if (i < 0)
+			return (1);
 	}
-	return (len);
+	expanded[j] = '\0';
+	return (0);
 }
 
+// NOTE: has to return NULL when malloc error
+// subfunctions will print the message
 char	*expand_str(char *str, t_claude *claude)
 {
 	char	*expanded;
 	int		new_len;
 
-	new_len = calculate_expanded_len(str, shell);
+	new_len = calculate_expanded_len(str, claude);
+	if (new_len < 0)
+		return (NULL);
 	expanded = malloc(sizeof(char) * (new_len + 1));
 	if (!expanded)
+		return (NULL);
+	if (populate_expanded_str(str, expanded, claude))
 		return (NULL);
 	return (expanded);
 }
 
+// NOTE: has to return 1 when malloc error
+// subfunctions will print the message
 int	expand(char **str, t_claude *claude)
 {
 	char	*expanded;

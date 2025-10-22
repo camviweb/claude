@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 11:01:27 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:16:30 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,28 +53,31 @@ int	open_quote(char *line, t_claude *claude)
 	return (0);
 }
 
+// NOTE: has to return 1 when malloc error
+// subfunctions will print the message AND set exit_code
 int	cmd_expander(t_cmd *cmd, t_claude *claude)
 {
 	int	i;
 
 	i = 0;
-	while (current->argv[i])
+	while (cmd->argv[i])
 	{
-		if (!current->argv_s_quoted[i] && expand(&current->argv[i], claude))
+		if (!cmd->argv_s_quoted[i] && expand(&cmd->argv[i], claude))
 			return (1);
 		i++;
 	}
-	if (current->infile && !current->infile_s_quoted && expand(&current->infile,
-			claude))
+	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
 		return (1);
-	if (current->outfile && !current->outfile_s_quoted
-		&& expand(&current->outfile, claude))
+	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
 		return (1);
-	if (current->heredoc_delim && !current->heredoc_delim_s_quoted
-		&& expand(&current->heredoc_delim, claude))
+	if (cmd->heredoc_delim && !cmd->heredoc_s_quoted
+		&& expand(&cmd->heredoc_delim, claude))
 		return (1);
+	return (0);
 }
 
+// NOTE: just has to return if malloc error
+// subfunctions will print the message AND set exit_code
 void	handle_cmds(t_claude *claude)
 {
 	t_cmd	*current;

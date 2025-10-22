@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 20:07:35 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:40:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,22 +76,33 @@ typedef struct s_pipeline
 	pid_t			*pids;
 }					t_pipeline;
 
+typedef struct s_expansion
+{
+	char			*expanded;
+	int				*j;
+}					t_expansion;
+
 // expand.c
-int					calculate_expanded_var_len(char *str, int i, int *len,
+int					replace_var(char *str, int i, t_expansion *ctx,
 						t_claude *claude);
-int					calculate_expanded_len(char *str, t_claude *claude);
+int					populate_expanded_str(char *str, char *expanded,
+						t_claude *claude);
 char				*expand_str(char *str, t_claude *claude);
 int					expand(char **str, t_claude *claude);
 
 // getter.c
 char				*get_env_val(char *var_name, t_claude *claude);
 char				*get_var_val(char *var_name, t_claude *claude);
-char				*get_var_name(char *str, int i);
+int					ft_isalnum(int c);
+char				*get_var_name(char *str, int i, t_claude *claude);
 
 // utils.c
 void				free_env(char **env);
 int					count_env(char **env);
 char				**copy_env(char **env, t_claude *claude);
+int					calculate_expanded_var_len(char *str, int i, int *len,
+						t_claude *claude);
+int					calculate_expanded_len(char *str, t_claude *claude);
 
 // child.c
 void				exec_child(t_cmd *cmd, int i, t_claude *claude);
@@ -176,6 +187,9 @@ void				print_cmds(t_cmd *cmds);
 // cmp.c
 int					ft_strcmp(const char *s1, const char *s2);
 int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
+// cpy.c
+size_t				ft_strlcpy(char *dst, const char *src, size_t size);
 
 // error.c
 void				print_err(char *cmd, char *msg);

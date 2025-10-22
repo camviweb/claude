@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 12:16:56 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ int	add_word(t_token **head, char *line, int i)
 	t_token	*new;
 
 	len = 0;
-	while (line[i + len] && !is_whitespace(line[i + len]) && !is_operator(line[i
-			+ len]) && !is_quote(line[i + len]))
+	while (line[i + len] && !is_whitespace(line[i + len]) && \
+!is_operator(line[i + len]) && !is_quote(line[i + len]))
 		len++;
 	word = ft_substr(line, i, len);
 	if (!word)

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 11:02:46 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/21 22:02:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,8 @@ int	convert_exit_code(t_claude *claude)
 		return (claude->exit_code);
 }
 
-// for manual test : printf("(exit status = %d)", claude.exit_code);
+// for manual test: printf("(exit status = %d)", claude.exit_code);
+// NOTE: change return value to 0 after updating tests
 int	main(int argc, char **argv, char **env)
 {
 	char		*line;

@@ -40,6 +40,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ -|claude: -: command not found|✅|127|
 |$ +|claude: +: command not found|✅|127|
 |$ env|PATH=...<br>[other variables]|✅|0|
+|$ /bin/env|PATH=...<br>[other variables]|✅|0|
 |$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
 
 ## Last checks

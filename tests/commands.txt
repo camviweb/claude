@@ -15,8 +15,31 @@ Makefile
 "hola"
 'hola'
 
+# BINARY
+/bin/echo
+/bin/echo Hola Que Tal
+
+# ENV
+?
+
 # ECHO
 echo
+echo $?
+echo $?$
+echo $? | echo $? | echo $?
+echo $HOME
+echo $:$= | cat -e
+echo " $ " | cat -e
+echo my shit terminal is [$TERM]
+echo my shit terminal is [$TERM4
+echo my shit terminal is [$TERM4]
+echo $HOME9
+echo $HOME%
+echo Le path de mon HOME est $HOME
+echo $batu
+echo -nnnn $batu
+echo "'hola'"
+echo $=HOME
 echo -n
 echo Hola
 echoHola
@@ -60,3 +83,11 @@ ls -la | grep "'.'"
 cat Makefile | grep pr | head -n 5 | hello
 ls | hola
 ls | ls | hola
+whoami | grep $USER
+echo hola | cat
+echo hola|cat
+echo hola| cat
+echo hola |cat
+sleep 3 | sleep 3
+cat Makefile | cat -e | cat -e
+echo | echo

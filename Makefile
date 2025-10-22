@@ -32,13 +32,13 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/token.c \
 								parsing/utils.c \
 								utils/cmp.c \
+								utils/cpy.c \
 								utils/error.c \
 								utils/ft_itoa.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \
 								utils/ft_strjoin.c \
 								utils/ft_strlen.c \
-								utils/ft_strncmp.c \
 								utils/ft_substr.c \
 								)
 
