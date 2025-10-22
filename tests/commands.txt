@@ -34,7 +34,6 @@ echo $HOME
 echo $:$= | cat -e
 echo " $ " | cat -e
 echo ' $ ' | cat -e
-echo my shit terminal is [$TERM]
 echo my shit terminal is [$TERM4
 echo my shit terminal is [$TERM4]
 echo $HOME9
