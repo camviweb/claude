@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 13:42:33 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 23:28:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 18:39:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,13 @@ void	print_err(char *cmd, char *msg)
 	}
 	ft_putstr_fd(msg, 2);
 	ft_putstr_fd("\n", 2);
+}
+
+void	print_syntax_err(char *token)
+{
+	ft_putstr_fd("claude: syntax error near unexpected token `", 2);
+	ft_putstr_fd(token, 2);
+	ft_putstr_fd("'\n", 2);
 }
 
 void	get_error(char *cmd)

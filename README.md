@@ -31,11 +31,10 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 ```
 | Command | Ouput | No leaks | Exit status | 
 |---------|-------|----------|-------------|
-|$ [multiple spaces]|$ |✅|0|
-|$ [multiple tabs]|$ |✅|0|
-|$ [enter]|$ |✅|[last command exit status]|
-|$ :|$ |✅|[last command exit status]|
-|$ #|$ |✅|[last command exit status]|
+|$ [multiple spaces]|$ |✅|[last command exit code]|
+|$ [enter]|$ |✅|[last command exit code]|
+|$ :|$ |✅|[last command exit code]|
+|$ #|$ |✅|[last command exit code]|
 |$ [up arrow]|$ [last non empty command]|✅||
 |$ -|claude: -: command not found|✅|127|
 |$ +|claude: +: command not found|✅|127|
@@ -43,6 +42,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ /bin/env|PATH=...<br>[other variables]|✅|0|
 |$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
 |$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
+|$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]|✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check

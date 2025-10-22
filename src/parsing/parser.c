@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 11:54:45 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 20:29:16 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,24 +64,47 @@ t_token	*populate_cmd(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	return (tokens);
 }
 
+int	check_pipe(t_token *tokens)
+{
+	t_token	*tmp;
+
+	tmp = tokens;
+	while (tmp)
+	{
+		if (tmp->type != PIPE)
+			break ;
+		tmp = tmp->next;
+	}
+	if (!tmp)
+	{
+		print_syntax_err("|");
+		return (1);
+	}
+	return (0);
+}
+
 t_cmd	*parser(t_token *tokens, t_claude *claude)
 {
 	t_cmd	*cmds;
 	t_cmd	*new;
 
 	cmds = NULL;
+	if (check_pipe(tokens))
+		return (claude->exit_code = SYNTAX_ERR, NULL);
 	while (tokens)
 	{
+		if (tokens->type == PIPE)
+			return (claude->exit_code = SYNTAX_ERR, print_syntax_err("|"),
+				free_cmds(cmds));
 		new = create_cmd();
 		if (!new)
-		{
-			claude->exit_code = MALLOC_ERR;
-			print_err("malloc", "memory exhausted");
-			return (free_cmds(cmds));
-		}
+			return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+					"memory exhausted"), free_cmds(cmds));
 		tokens = populate_cmd(tokens, new, claude);
 		if (!tokens && claude->exit_code == MALLOC_ERR)
-			return (free_cmds(cmds));
+			return (free_cmds(new), free_cmds(cmds));
+		if (!tokens && claude->stop)
+			return (claude->stop = 0, free_cmds(new), free_cmds(cmds));
 		add_cmd(&cmds, new);
 		if (tokens && tokens->type == PIPE)
 			tokens = tokens->next;

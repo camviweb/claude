@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 14:22:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 19:53:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ typedef struct s_claude
 	char			**env;
 	t_cmd			*cmds;
 	int				exit_code;
+	int				stop;
 }					t_claude;
 
 typedef struct s_pipeline
@@ -168,6 +169,7 @@ t_token				*handle_redirection(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
 t_token				*populate_cmd(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
+int					check_pipe(t_token *tokens);
 t_cmd				*parser(t_token *tokens, t_claude *claude);
 
 // token.c
@@ -192,6 +194,7 @@ size_t				ft_strlcpy(char *dst, const char *src, size_t size);
 
 // error.c
 void				print_err(char *cmd, char *msg);
+void				print_syntax_err(char *token);
 void				get_error(char *cmd);
 
 // ft_itoa.c

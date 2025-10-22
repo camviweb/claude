@@ -14,6 +14,29 @@ hola que tal
 Makefile
 "hola"
 'hola'
+>
+<
+>>
+<<
+>>>>>
+>>>>>>>>>>>>>>>
+<<<<<
+> > > >
+< < < <
+>> >> >> >>
+<< << << <<
+>>>> >> >> >>
+<<<< << << <<
+|
+| | |
+>>|<<
+| hola
+4ABC=hola
+echo > <
+echo | |
+>echo>
+<echo<
+>>echo>>
 
 # BINARY
 /bin/echo

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 17:39:25 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 19:06:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ int	init_claude(t_claude *claude, char **env)
 {
 	claude->cmds = NULL;
 	claude->exit_code = 0;
+	claude->stop = 0;
 	claude->env = copy_env(env, claude);
 	if (!claude->env)
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 19:27:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 22:41:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	exit(1);
 }
 
-// TODO: change return value and catch malloc error ?
+// TO DO: change return value and catch malloc error ?
 int	wait_for_children(t_pipeline *ctx)
 {
 	int	status;
