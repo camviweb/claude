@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 12:09:22 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 11:53:18 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:22:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,17 +37,4 @@ int	reallocate_argv(int count, char ***new_argv, int **new_s_quoted)
 		return (0);
 	}
 	return (1);
-}
-
-void	free_argv(char **argv)
-{
-	int	i;
-
-	i = 0;
-	while (argv && argv[i])
-	{
-		free(argv[i]);
-		i++;
-	}
-	free(argv);
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:43:13 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:36:42 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	replace_var(char *str, int i, t_expansion *ctx, t_claude *claude)
 	{
 		ctx->expanded[*(ctx->j)] = str[i];
 		(*(ctx->j))++;
-		return (i + 1);
+		return (free(var_name), i + 1);
 	}
 	var_val = get_var_val(var_name, claude);
 	if (!var_val)
@@ -84,7 +84,7 @@ char	*expand_str(char *str, t_claude *claude)
 	if (!expanded)
 		return (NULL);
 	if (populate_expanded_str(str, expanded, claude))
-		return (NULL);
+		return (free(expanded), NULL);
 	return (expanded);
 }
 

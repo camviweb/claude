@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:43:52 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:38:47 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	calculate_expanded_var_len(char *str, int i, int *len, t_claude *claude)
 	if (!var_name[0])
 	{
 		(*len)++;
-		return (i + 1);
+		return (free(var_name), i + 1);
 	}
 	var_val = get_var_val(var_name, claude);
 	if (!var_val)

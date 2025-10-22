@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:40:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:22:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,7 +131,6 @@ void				copy_argv(char **new_argv, int *new_s_quoted, t_cmd *cmd,
 						int count);
 int					reallocate_argv(int count, char ***new_argv,
 						int **new_s_quoted);
-void				free_argv(char **argv);
 
 // command.c
 void				init_cmd(t_cmd *cmd);
