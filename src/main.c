@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 22:02:17 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/22 17:39:25 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,10 @@ int	init_claude(t_claude *claude, char **env)
 	return (1);
 }
 
-// NOTE: free_cmds useful ?
 void	free_claude(t_claude *claude)
 {
 	if (claude->env)
 		free_env(claude->env);
-	if (claude->cmds)
-		free_cmds(claude->cmds);
 }
 
 int	convert_exit_code(t_claude *claude)
