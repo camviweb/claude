@@ -6,18 +6,21 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 19:53:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/23 12:50:02 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include <fcntl.h> // open
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <signal.h>   // signal
-# include <stdio.h>    // perror, printf, readline
-# include <stdlib.h>   // exit, free, getenv, malloc
+# include <signal.h> // signal
+# include <stdio.h>  // perror, printf, readline
+# include <stdlib.h> // exit, free, getenv, malloc
+# include <sys/stat.h>
+# include <sys/types.h>
 # include <sys/wait.h> // waitpid
 # include <unistd.h>   // access, close, execve, dup2, fork, pipe, write
 
@@ -108,6 +111,9 @@ int					calculate_expanded_len(char *str, t_claude *claude);
 // child.c
 void				exec_child(t_cmd *cmd, int i, t_claude *claude);
 int					wait_for_children(t_pipeline *ctx);
+int					setup_input_redirection(t_cmd *cmd);
+int					setup_output_redirection(t_cmd *cmd);
+int					setup_child_redirections(t_cmd *cmd);
 
 // executable.c
 char				*is_direct_executable(char *cmd, t_claude *claude);
@@ -118,14 +124,16 @@ char				*search_exec_in_paths(char *cmd, char **paths,
 char				*find_executable(char *cmd, t_claude *claude);
 
 // pipeline.c
-void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 						t_claude *claude);
 int					execute_pipeline(t_claude *claude);
+
+// redirection.c
 
 // utils.c
 int					count_cmds(t_cmd *cmds);
 int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
-void				setup_child(t_pipeline *ctx, int i);
+int					setup_child(t_pipeline *ctx, int i);
 
 // argv.c
 void				copy_argv(char **new_argv, int *new_s_quoted, t_cmd *cmd,
@@ -167,6 +175,7 @@ t_token				*process_append(t_token *tokens, t_cmd *cmd,
 // parser.c
 t_token				*handle_redirection(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
+t_token				*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude);
 t_token				*populate_cmd(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
 int					check_pipe(t_token *tokens);

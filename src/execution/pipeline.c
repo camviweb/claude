@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:32:32 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/23 12:26:10 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 // return (GENERAL_ERR);
 // if (ctx->pids[i] < 0)
 // 	return (GENERAL_ERR);
-void	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 		t_claude *claude)
 {
 	if (i < ctx->cmd_count - 1)
@@ -27,9 +27,11 @@ void	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 	ctx->pids[i] = fork();
 	if (ctx->pids[i] == 0)
 	{
-		setup_child(ctx, i);
+		if (setup_child(ctx, i))
+			return (GENERAL_ERR);
 		exec_child(cmd, i, claude);
 	}
+	return (SUCCESS);
 }
 
 int	clean_fd(t_pipeline *ctx, int i)
@@ -56,7 +58,8 @@ int	execute_pipeline(t_claude *claude)
 	i = 0;
 	while (current)
 	{
-		execute_pipeline_command(&ctx, current, i, claude);
+		if (execute_pipeline_command(&ctx, current, i, claude))
+			return (free(ctx.pids), GENERAL_ERR);
 		ctx.prev_fd_in = clean_fd(&ctx, i);
 		current = current->next;
 		i++;

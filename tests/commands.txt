@@ -103,6 +103,7 @@ echo 'hola'
 echo '*'
 echo hola""""""""""""
 echo hola''''''''''''
+bonjour echo hola
 
 # CD AND PWD
 pwd
@@ -134,3 +135,49 @@ env | echo hola
 ls | hola | ls
 ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls
 echo hola | cat | cat | cat | cat | cat | grep hola
+echo hola ||| cat
+
+# REDIRECTION
+pwd >          bonjour
+cat bonjour
+echo hola > bonjour
+cat bonjour
+rm bonjour
+echo que tal >> bonjour
+cat bonjour
+echo hola que tal > /tmp/bonjour
+cat -e /tmp/bonjour
+rm /tmp/bonjour
+echo hola              >                 bonjour
+cat          <         bonjour
+pwd > bonjour
+cat bonjour
+echo hola > > bonjour
+echo hola < < bonjour
+echo hola >>> bonjour
+cat >>
+echo hola >bonjour
+cat <bonjour
+cat >>>
+echo hola>bonjour
+cat<bonjour
+cat >> <<
+echo hola> bonjour
+cat< bonjour
+cat < ls
+echo hola              >bonjour
+cat<         bonjour
+cat < ls > ls
+echo hola > bonjour
+cat < bonjour
+echo hola > srcs/bonjour
+cat < srcs/bonjour
+rm srcs/bonjour
+echo hola >srcs/bonjour
+cat <srcs/bonjour
+rm srcs/bonjour
+echo hola <<<<< bonjour
+echo "Amour Tu es Horrible" > a
+echo "0123456789" > b
+echo "Prout" > c
+<a cat <b <c

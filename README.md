@@ -36,13 +36,14 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ :|$ |✅|[last command exit code]|
 |$ #|$ |✅|[last command exit code]|
 |$ [up arrow]|$ [last non empty command]|✅||
-|$ -|claude: -: command not found|✅|127|
-|$ +|claude: +: command not found|✅|127|
-|$ env|PATH=...<br>[other variables]|✅|0|
-|$ /bin/env|PATH=...<br>[other variables]|✅|0|
-|$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
+|$ -|claude: -: command not found<br>$ |✅|127|
+|$ +|claude: +: command not found<br>$ |✅|127|
+|$ env|PATH=...<br>[other variables]<br>$ |✅|0|
+|$ /bin/env|PATH=...<br>[other variables]<br>$ |✅|0|
+|$ echo 'hello|claude: syntax error: unclosed quotes<br>$ |✅|2|
 |$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
-|$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]|✅|0|
+|$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]<br>$ |✅|0|
+|$ echo hola > bonjour<br>$ echo que tal >> bonjour<br>$ cat bonjour|hola<br>que tal<br>$ |✅|0<br>0<br>0|
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -52,7 +53,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 ## Functions
 microshell: kill chdir dup
 rl_clear_history
-open read
+read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink
