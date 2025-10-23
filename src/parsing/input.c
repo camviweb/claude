@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:16:30 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/23 18:35:16 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 	return (0);
 }
 
-// NOTE: just has to return if malloc error
+// NOTE: has to return if malloc error AND set exit_code
 // subfunctions will print the message AND set exit_code
 void	handle_cmds(t_claude *claude)
 {

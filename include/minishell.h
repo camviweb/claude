@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 12:50:02 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:38:05 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,9 +111,7 @@ int					calculate_expanded_len(char *str, t_claude *claude);
 // child.c
 void				exec_child(t_cmd *cmd, int i, t_claude *claude);
 int					wait_for_children(t_pipeline *ctx);
-int					setup_input_redirection(t_cmd *cmd);
-int					setup_output_redirection(t_cmd *cmd);
-int					setup_child_redirections(t_cmd *cmd);
+int					setup_child_redirections(t_cmd *cmd, t_claude *claude);
 
 // executable.c
 char				*is_direct_executable(char *cmd, t_claude *claude);
@@ -129,6 +127,8 @@ int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 int					execute_pipeline(t_claude *claude);
 
 // redirection.c
+int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
+int					setup_output_redirection(t_cmd *cmd);
 
 // utils.c
 int					count_cmds(t_cmd *cmds);

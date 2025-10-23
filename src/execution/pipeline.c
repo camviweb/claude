@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 12:26:10 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/23 18:38:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ int	clean_fd(t_pipeline *ctx, int i)
 	return (-1);
 }
 
+// NOTE: has to return exit code of last cmd in child process
 int	execute_pipeline(t_claude *claude)
 {
 	t_cmd		*current;
