@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 12:31:21 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 20:02:19 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 21:15:42 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ int	read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude)
 		line = readline("> ");
 		if (!line)
 		{
-			ft_putstr_fd("claude: warning: here-document delimited by end-of-file (wanted `", 2);
+			ft_putstr_fd("claude: warning: here-document delimited by \
+end-of-file (wanted `", 2);
 			ft_putstr_fd(cmd->heredoc_delim, 2);
 			ft_putstr_fd("')\n", 2);
 			break ;
@@ -53,10 +54,7 @@ int	read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude)
 			break ;
 		}
 		if (process_heredoc_input(line, cmd, in_fd, claude) == MALLOC_ERR)
-		{
-			free(line);
-			return (MALLOC_ERR);
-		}
+			return (free(line), MALLOC_ERR);
 		free(line);
 	}
 	return (SUCCESS);

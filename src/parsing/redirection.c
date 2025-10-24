@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 20:31:28 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 21:14:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,8 @@ t_token	*process_input_redirection(t_token *tokens, t_cmd *cmd,
 		return (NULL);
 	}
 	if (tokens->type != WORD)
-	{
-		claude->exit_code = SYNTAX_ERR;
-		claude->stop = 1;
-		print_syntax_err(tokens->val);
-		return (NULL);
-	}
+		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
+			print_syntax_err(tokens->val), NULL);
 	if (cmd->infile)
 		free(cmd->infile);
 	cmd->infile = ft_strdup(tokens->val);

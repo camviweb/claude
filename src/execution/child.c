@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 19:39:43 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 21:13:19 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	setup_child_redirections(t_cmd *cmd, t_claude *claude)
 
 	in_error = setup_input_redirection(cmd, claude);
 	out_error = setup_output_redirection(cmd);
-	if (in_error)	
+	if (in_error)
 		return (in_error);
 	else if (out_error)
 		return (out_error);
