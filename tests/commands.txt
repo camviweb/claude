@@ -59,7 +59,6 @@ echo $HOME
 echo $:$= | cat -e
 echo " $ " | cat -e
 echo ' $ ' | cat -e
-echo my shit terminal is [$TERM]
 echo my shit terminal is [$TERM4
 echo my shit terminal is [$TERM4]
 echo $HOME9
@@ -110,6 +109,11 @@ echo "$DONTEXIST" "Makefile"
 echo "$"""
 echo '$'''
 echo ""$HOME
+echo ''$HOME
+echo ''hola''
+echo "''h'o'la''"
+echo '"hola"'
+echo "hola     " | cat -e
 
 # CD AND PWD
 pwd
@@ -148,12 +152,12 @@ pwd >          bonjour
 cat bonjour
 echo hola > bonjour
 cat bonjour
-rm bonjour
+# rm -f bonjour
 echo que tal >> bonjour
 cat bonjour
 echo hola que tal > /tmp/bonjour
 cat -e /tmp/bonjour
-rm /tmp/bonjour
+# rm /tmp/bonjour
 echo hola              >                 bonjour
 cat          <         bonjour
 pwd > bonjour
@@ -178,10 +182,10 @@ echo hola > bonjour
 cat < bonjour
 echo hola > srcs/bonjour
 cat < srcs/bonjour
-rm srcs/bonjour
+# rm srcs/bonjour
 echo hola >srcs/bonjour
 cat <srcs/bonjour
-rm srcs/bonjour
+# rm srcs/bonjour
 echo hola <<<<< bonjour
 echo "Amour Tu es Horrible" > a
 echo "0123456789" > b
@@ -194,7 +198,7 @@ cat dir/bonjour
 echo hola > bonjour
 echo hey > hello
 >bonjour >hello < prout
-rm bonjour hello
+# rm bonjour hello
 >bonjour >hello < prout
 echo hola > bonjour
 echo hey > hello
@@ -204,8 +208,8 @@ cat hello
 echo hola > bonjour
 <bonjour cat | wc > bonjour
 cat bonjour
-rm -f bonjour
-rm bonjour > bonjour
+# rm -f bonjour
+# rm bonjour > bonjour
 ls -l bonjour
 echo hola > hello
 echo hey > bonjour
