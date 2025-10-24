@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 13:36:17 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 19:39:43 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,8 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	int		error;
 
 	error = setup_child_redirections(cmd, claude);
-	if (error && claude->exit_code == MALLOC_ERR)
-		exit(MALLOC_ERR);
-	else if (error)
-		exit(GENERAL_ERR);
+	if (error)
+		exit(error);
 	executable = find_executable(cmd->argv[0], claude);
 	if (!executable && claude->exit_code == MALLOC_ERR)
 		exit(MALLOC_ERR);

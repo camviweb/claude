@@ -39,16 +39,20 @@ echo | |
 >>echo>>
 cat <<
 cat >> > >> << >>
+|echo|
 
 # BINARY
 /bin/echo
 /bin/echo Hola Que Tal
+ls hola
 
 # ENV
 $?
 $?$?
 "$HOMEdskjhfkdshfsd"
 '$HOMEdskjhfkdshfsd'
+$DONTEXIST
+$HOMEdskjhfkdshfsd
 
 # ECHO
 echo
@@ -146,6 +150,8 @@ ls | hola | ls
 ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls
 echo hola | cat | cat | cat | cat | cat | grep hola
 echo hola ||| cat
+whoami | cat -e | cat -e > /tmp/bonjour
+cat /tmp/bonjour
 
 # REDIRECTION
 pwd >          bonjour

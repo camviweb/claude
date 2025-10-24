@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 23:12:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 20:31:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,14 +30,15 @@ t_token	*process_input_redirection(t_token *tokens, t_cmd *cmd,
 		print_syntax_err(tokens->val);
 		return (NULL);
 	}
+	if (cmd->infile)
+		free(cmd->infile);
 	cmd->infile = ft_strdup(tokens->val);
 	if (!cmd->infile)
-	{
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
-		return (NULL);
-	}
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	cmd->infile_s_quoted = tokens->was_single_quote;
+	cmd->heredoc_delim = NULL;
+	cmd->heredoc_s_quoted = 0;
 	tokens = tokens->next;
 	return (tokens);
 }
@@ -53,20 +54,17 @@ t_token	*process_heredoc(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		return (NULL);
 	}
 	if (tokens->type != WORD)
-	{
-		claude->exit_code = SYNTAX_ERR;
-		claude->stop = 1;
-		print_syntax_err(tokens->val);
-		return (NULL);
-	}
+		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
+			print_syntax_err(tokens->val), NULL);
+	if (cmd->heredoc_delim)
+		free(cmd->heredoc_delim);
 	cmd->heredoc_delim = ft_strdup(tokens->val);
 	if (!cmd->heredoc_delim)
-	{
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
-		return (NULL);
-	}
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	cmd->heredoc_s_quoted = tokens->was_single_quote;
+	cmd->infile = NULL;
+	cmd->infile_s_quoted = 0;
 	tokens = tokens->next;
 	return (tokens);
 }
@@ -89,14 +87,14 @@ t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 		print_syntax_err(tokens->val);
 		return (NULL);
 	}
+	if (cmd->outfile)
+		free(cmd->outfile);
 	cmd->outfile = ft_strdup(tokens->val);
 	if (!cmd->outfile)
-	{
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
-		return (NULL);
-	}
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	cmd->outfile_s_quoted = tokens->was_single_quote;
+	cmd->append = 0;
 	tokens = tokens->next;
 	return (tokens);
 }
@@ -118,13 +116,12 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		print_syntax_err(tokens->val);
 		return (NULL);
 	}
+	if (cmd->outfile)
+		free(cmd->outfile);
 	cmd->outfile = ft_strdup(tokens->val);
 	if (!cmd->outfile)
-	{
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
-		return (NULL);
-	}
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	cmd->outfile_s_quoted = tokens->was_single_quote;
 	cmd->append = 1;
 	return (tokens->next);

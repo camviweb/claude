@@ -6,15 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 18:38:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 20:46:49 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// TODO: add pipe and fork error handling
-// if (pipe(ctx->cur_fd) == -1)
-// return (GENERAL_ERR);
+// TODO: add fork error handling
 // if (ctx->pids[i] < 0)
 // 	return (GENERAL_ERR);
 int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
@@ -22,13 +20,14 @@ int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 {
 	if (i < ctx->cmd_count - 1)
 	{
-		pipe(ctx->cur_fd);
+		if (pipe(ctx->cur_fd) < 0)
+			return (get_error("cannot create pipe"), GENERAL_ERR);
 	}
 	ctx->pids[i] = fork();
 	if (ctx->pids[i] == 0)
 	{
 		if (setup_child(ctx, i))
-			return (GENERAL_ERR);
+			exit(GENERAL_ERR);
 		exec_child(cmd, i, claude);
 	}
 	return (SUCCESS);
@@ -53,9 +52,11 @@ int	execute_pipeline(t_claude *claude)
 	t_pipeline	ctx;
 	int			i;
 
+	current = claude->cmds;
+	if (ft_strlen(current->argv[0]) == 0)
+		return (SUCCESS);
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
-	current = claude->cmds;
 	i = 0;
 	while (current)
 	{
