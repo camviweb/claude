@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 16:38:05 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 13:26:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,6 +127,10 @@ int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 int					execute_pipeline(t_claude *claude);
 
 // redirection.c
+int					process_heredoc_input(char *line, t_cmd *cmd, int in_fd,
+						t_claude *claude);
+int					read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude);
+int					handle_heredoc(t_cmd *cmd, t_claude *claude);
 int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
 int					setup_output_redirection(t_cmd *cmd);
 
@@ -202,6 +206,7 @@ int					ft_strncmp(const char *s1, const char *s2, size_t n);
 size_t				ft_strlcpy(char *dst, const char *src, size_t size);
 
 // error.c
+void				ft_putstr_fd(char *s, int fd);
 void				print_err(char *cmd, char *msg);
 void				print_syntax_err(char *token);
 void				get_error(char *cmd);

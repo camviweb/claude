@@ -24,6 +24,7 @@ make
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
 - [ ] `cat|ls`
 - [ ] testing without PATH variable ? with malloc failure ?
+- [ ] files deleted after tests
 
 ## Manual tests
 ```
@@ -44,6 +45,10 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
 |$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]<br>$ |✅|0|
 |$ echo hola > bonjour<br>$ echo que tal >> bonjour<br>$ cat bonjour|hola<br>que tal<br>$ |✅|0<br>0<br>0|
+|$ cat << hola|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
+|$ cat << 'hola'|> $HOME<br>> hola<br>$HOME<br>$ |✅|0|
+|$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
+|$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>$ |✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check

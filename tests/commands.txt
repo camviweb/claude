@@ -37,6 +37,8 @@ echo | |
 >echo>
 <echo<
 >>echo>>
+cat <<
+cat >> > >> << >>
 
 # BINARY
 /bin/echo
@@ -104,6 +106,10 @@ echo '*'
 echo hola""""""""""""
 echo hola''''''''''''
 bonjour echo hola
+echo "$DONTEXIST" "Makefile"
+echo "$"""
+echo '$'''
+echo ""$HOME
 
 # CD AND PWD
 pwd
@@ -181,3 +187,33 @@ echo "Amour Tu es Horrible" > a
 echo "0123456789" > b
 echo "Prout" > c
 <a cat <b <c
+cat > ls1 < ls2
+mkdir dir
+ls -la > dir/bonjour
+cat dir/bonjour
+echo hola > bonjour
+echo hey > hello
+>bonjour >hello < prout
+rm bonjour hello
+>bonjour >hello < prout
+echo hola > bonjour
+echo hey > hello
+>bonjour <prout hello
+cat bonjour
+cat hello
+echo hola > bonjour
+<bonjour cat | wc > bonjour
+cat bonjour
+rm -f bonjour
+rm bonjour > bonjour
+ls -l bonjour
+echo hola > hello
+echo hey > bonjour
+echo <bonjour <hello
+echo <hello <bonjour
+< pwd
+cat <pwd
+cat <srcs/pwd
+
+mkdir srcs
+echo hola > srcs/bonjour

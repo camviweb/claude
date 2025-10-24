@@ -6,12 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 18:45:11 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 13:36:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
+// NOTE: has to exit with exit_code for wait_for_children
 void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 {
 	char	*executable;
@@ -57,7 +58,14 @@ int	wait_for_children(t_pipeline *ctx)
 
 int	setup_child_redirections(t_cmd *cmd, t_claude *claude)
 {
-	if (setup_input_redirection(cmd, claude) || setup_output_redirection(cmd))
-		return (GENERAL_ERR);
+	int	in_error;
+	int	out_error;
+
+	in_error = setup_input_redirection(cmd, claude);
+	out_error = setup_output_redirection(cmd);
+	if (in_error)	
+		return (in_error);
+	else if (out_error)
+		return (out_error);
 	return (SUCCESS);
 }

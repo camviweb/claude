@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 14:36:42 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 18:38:48 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char	*expand_str(char *str, t_claude *claude)
 	return (expanded);
 }
 
-// NOTE: has to return 1 when malloc error
+// NOTE: has to return 1 when malloc error AND set exit code
 // subfunctions will print the message
 int	expand(char **str, t_claude *claude)
 {

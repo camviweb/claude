@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 18:35:16 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/24 15:59:21 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,6 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
 		return (1);
 	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
-		return (1);
-	if (cmd->heredoc_delim && !cmd->heredoc_s_quoted
-		&& expand(&cmd->heredoc_delim, claude))
 		return (1);
 	return (0);
 }
