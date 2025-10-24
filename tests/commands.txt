@@ -152,8 +152,13 @@ echo hola | cat | cat | cat | cat | cat | grep hola
 echo hola ||| cat
 whoami | cat -e | cat -e > /tmp/bonjour
 cat /tmp/bonjour
+ls | ls hola
+echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e
+cat Makefile | grep obj | cat -e
 
 # REDIRECTION
+whoami | grep $USER > /tmp/bonjour
+cat /tmp/bonjour
 pwd >          bonjour
 cat bonjour
 echo hola > bonjour
