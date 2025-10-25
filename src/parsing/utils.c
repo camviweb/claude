@@ -12,47 +12,6 @@
 
 #include "../../include/minishell.h"
 
-void	count_quotes(int *sq, int *dq, int c)
-{
-	if (c == '\'' && *dq == 0)
-	{
-		if (*sq == 1)
-			*sq = 0;
-		else
-			*sq = 1;
-	}
-	else if (c == '\"' && *sq == 0)
-	{
-		if (*dq == 1)
-			*dq = 0;
-		else
-			*dq = 1;
-	}
-}
-
-int	open_quote(char *line, t_claude *claude)
-{
-	int	sq;
-	int	dq;
-	int	i;
-
-	sq = 0;
-	dq = 0;
-	i = 0;
-	while (line[i])
-	{
-		count_quotes(&sq, &dq, line[i]);
-		i++;
-	}
-	if (sq == 1 || dq == 1)
-	{
-		print_err("syntax error", "unclosed quotes");
-		claude->exit_code = SYNTAX_ERR;
-		return (1);
-	}
-	return (0);
-}
-
 void	print_tokens(t_token *head)
 {
 	t_token	*tmp;

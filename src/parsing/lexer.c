@@ -66,37 +66,15 @@ int	add_special(t_token **head, char *line, int i)
 	int		len;
 
 	len = 1;
-	if (line[i] == '>' && line[i + 1] && line[i + 1] == '>')
-		new = create_token(APPEND, ">>", 0);
-	else if (line[i] == '>')
-		new = create_token(OUTPUT, ">", 0);
-	else if (line[i] == '<' && line[i + 1] && line[i + 1] == '<')
-		new = create_token(HEREDOC, "<<", 0);
-	else if (line[i] == '<')
-		new = create_token(INPUT, "<", 0);
-	else
-		new = create_token(PIPE, "|", 0);
+	new = create_redirect_token(line, i);
+	if (!new)
+		new = create_logic_token(line, i);
 	if (!new)
 		return (-1);
 	if (ft_strlen(new->val) == 2)
 		len++;
 	add_token(head, new);
 	return (i + len);
-}
-
-int	check_syntax(char *line, t_claude *claude)
-{
-	int	i;
-
-	i = 0;
-	if (ft_strlen(line) == 1 && line[i] == '!')
-	{
-		claude->exit_code = GENERAL_ERR;
-		return (i + 1);
-	}
-	while (line[i] && (line[i] == '#' || line[i] == ':'))
-		i++;
-	return (i);
 }
 
 t_token	*lexer(char *line, t_claude *claude)
