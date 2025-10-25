@@ -19,7 +19,6 @@ make
 - [ ] Read all the subject
 - [ ] change tests for checking exit status with $?
 - [ ] fix signals when copy pasting
-- [ ] test empty ("") in/out file
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
@@ -49,7 +48,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ cat << 'hola'|> $HOME<br>> hola<br>$HOME<br>$ |✅|0|
 |$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
 |$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
-|$ cat|ls|Makefile  src [...]<br><br>$ |✅|0|
+|$ cat\|ls|Makefile  src [...]<br><br>$ |✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -57,12 +56,12 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 - [ ] valgrind
 
 ## Functions
-microshell: kill chdir dup
+microshell: kill chdir
 rl_clear_history
 read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
-getcwd stat lstat fstat unlink
+stat lstat fstat unlink
 opendir readdir closedir
 strerror isatty ttyname ttyslot ioctl
 getenv tcsetattr tcgetattr tgetent tgetflag

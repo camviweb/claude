@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 19:16:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:10:08 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 21:33:34 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,14 +50,6 @@ char	*get_var_val(char *var_name, t_claude *claude)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
 	return (val);
-}
-
-int	ft_isalnum(int c)
-{
-	if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a'
-			&& c <= 'z'))
-		return (1);
-	return (0);
 }
 
 // NOTE: has to return NULL when malloc error AND print the message

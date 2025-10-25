@@ -119,9 +119,17 @@ echo "''h'o'la''"
 echo '"hola"'
 echo "hola     " | cat -e
 
-# CD AND PWD
+# PWD
 pwd
 pwd pwd pwd
+pwd hola
+pwd ./hola
+pwd hola que tal
+pwd -- p
+pwd ls
+pwd ls env
+
+# CD
 
 # PIPES
 ls -l | wc
@@ -164,61 +172,58 @@ cat /tmp/bonjour
 
 pwd >          bonjour
 cat bonjour
+
 echo hola > bonjour
 cat bonjour
-# rm -f bonjour
-echo que tal >> bonjour
-cat bonjour
+
 echo hola que tal > /tmp/bonjour
 cat -e /tmp/bonjour
-# rm /tmp/bonjour
+
 echo hola              >                 bonjour
 cat          <         bonjour
+
 pwd > bonjour
 cat bonjour
+
 echo hola > > bonjour
 echo hola < < bonjour
 echo hola >>> bonjour
 cat >>
+
 echo hola >bonjour
 cat <bonjour
+
 cat >>>
+
 echo hola>bonjour
 cat<bonjour
+
 cat >> <<
+
 echo hola> bonjour
 cat< bonjour
+
 cat < ls
+
 echo hola              >bonjour
 cat<         bonjour
+
 cat < ls > ls
+
 echo hola > bonjour
 cat < bonjour
-
-# mkdir srcs
-# echo hola > srcs/bonjour
-# cat < srcs/bonjour
-# rm srcs/bonjour
-# echo hola >srcs/bonjour
-# cat <srcs/bonjour
-# rm srcs/bonjour
 
 echo hola <<<<< bonjour
 echo "Amour Tu es Horrible" > a
 echo "0123456789" > b
 echo "Prout" > c
 <a cat <b <c
-cat > ls1 < ls2
 
-# mkdir dir
-# ls -la > dir/bonjour
-# cat dir/bonjour
+cat > ls1 < ls2
 
 echo hola > bonjour
 echo hey > hello
 >bonjour >hello < prout
-# rm bonjour hello
-# >bonjour >hello < prout
 
 echo hola > bonjour
 echo hey > hello
@@ -229,8 +234,6 @@ cat hello
 echo hola > bonjour
 <bonjour cat | wc > bonjour
 cat bonjour
-# rm -f bonjour
-# rm bonjour > bonjour
 ls -l bonjour
 
 echo hola > hello
@@ -242,5 +245,9 @@ echo <hello <bonjour
 cat <pwd
 cat <srcs/pwd
 
-# mkdir srcs
-# echo hola > srcs/bonjour
+# EXIT
+exit
+exit exit
+exit hola
+exit 42
+

@@ -15,7 +15,7 @@
 void	handle_signint(int signum)
 {
 	(void)signum;
-	printf("\n");
+	write(1, "\n", 1);
 	rl_replace_line("", 0);
 	rl_on_new_line();
 	rl_redisplay();
@@ -63,7 +63,7 @@ int	main(int argc, char **argv, char **env)
 		line = readline("claude$ ");
 		if (!line)
 		{
-			printf("exit\n");
+			ft_putstr_fd("exit\n", 1);
 			break ;
 		}
 		if (process_input(line, &claude) < 0)

@@ -1,0 +1,37 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/25 19:12:58 by canguyen          #+#    #+#             */
+/*   Updated: 2025/10/26 00:43:27 by canguyen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/minishell.h"
+
+int	is_builtin(char *cmd)
+{
+	if (!ft_strcmp(cmd, "pwd") || !ft_strcmp(cmd, "env") || !ft_strcmp(cmd,
+			"exit"))
+		return (1);
+	return (0);
+}
+
+// TO DO: change return value
+// for test : printf("in builtin\n");
+int	exec_builtin(t_cmd *command, t_claude *claude)
+{
+	char	*cmd;
+
+	cmd = command->argv[0];
+	if (!ft_strcmp(cmd, "pwd"))
+		return (exec_pwd());
+	else if (!ft_strcmp(cmd, "env"))
+		return (exec_env(claude));
+	else if (!ft_strcmp(cmd, "exit"))
+		return (exec_exit(command, claude));
+	return (SUCCESS);
+}

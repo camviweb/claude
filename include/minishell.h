@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 15:30:03 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 00:30:50 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,18 @@
 # include <sys/stat.h>
 # include <sys/types.h>
 # include <sys/wait.h> // waitpid
-# include <unistd.h>   // access, close, execve, dup2, fork, pipe, write
+# include <unistd.h>   // access, close, execve, dup, dup2, fork, getcwd, pipe,
+// write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
 # define SYNTAX_ERR 2
 # define MALLOC_ERR 3
 # define NOTFOUND_ERR 127
+
+# ifndef PATH_MAX
+#  define PATH_MAX 4096
+# endif
 
 typedef enum e_token_type
 {
@@ -88,7 +93,22 @@ typedef struct s_expansion
 	int				*j;
 }					t_expansion;
 
+// env.c
+int					exec_env(t_claude *claude);
+
+// exec.c
+int					is_builtin(char *cmd);
+int					exec_builtin(t_cmd *command, t_claude *claude);
+
+// exit.c
+int					is_valid_arg(char *arg);
+int					exec_exit(t_cmd *cmd, t_claude *claude);
+
+// pwd.c
+int					exec_pwd(void);
+
 // expand.c
+int					cmd_expander(t_cmd *cmd, t_claude *claude);
 int					replace_var(char *str, int i, t_expansion *ctx,
 						t_claude *claude);
 int					populate_expanded_str(char *str, char *expanded,
@@ -99,7 +119,6 @@ int					expand(char **str, t_claude *claude);
 // getter.c
 char				*get_env_val(char *var_name, t_claude *claude);
 char				*get_var_val(char *var_name, t_claude *claude);
-int					ft_isalnum(int c);
 char				*get_var_name(char *str, int i, t_claude *claude);
 
 // utils.c
@@ -141,6 +160,7 @@ int					setup_output_redirection(t_cmd *cmd);
 int					count_cmds(t_cmd *cmds);
 int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int					setup_child(t_pipeline *ctx, int i);
+int					reset_redirections(int stdin, int stdout);
 
 // argv.c
 void				copy_argv(char **new_argv, int *new_s_quoted,
@@ -159,9 +179,8 @@ void				free_cmd_argv(t_cmd *cmd);
 t_cmd				*free_cmds(t_cmd *cmds);
 
 // input.c
-void				count_quotes(int *sq, int *dq, int c);
-int					open_quote(char *line, t_claude *claude);
-int					cmd_expander(t_cmd *cmd, t_claude *claude);
+int					exec_single_command(t_claude *claude);
+int					exec_cmds(t_claude *claude);
 void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
 
@@ -198,15 +217,18 @@ void				add_token(t_token **head, t_token *new);
 t_token				*free_tokens(t_token *head);
 
 // utils.c
-int					is_whitespace(char c);
-int					is_operator(char c);
-int					is_quote(char c);
+void				count_quotes(int *sq, int *dq, int c);
+int					open_quote(char *line, t_claude *claude);
 void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
 
 // cmp.c
 int					ft_strcmp(const char *s1, const char *s2);
 int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
+// convert.c
+char				*ft_itoa(int n);
+int					ft_atoi(const char *str);
 
 // cpy.c
 size_t				ft_strlcpy(char *dst, const char *src, size_t size);
@@ -217,8 +239,12 @@ void				print_err(char *cmd, char *msg);
 void				print_syntax_err(char *token);
 void				get_error(char *cmd);
 
-// ft_itoa.c
-char				*ft_itoa(int n);
+// ft_is.c
+int					ft_isalnum(int c);
+int					ft_isdigit(int c);
+int					is_whitespace(char c);
+int					is_operator(char c);
+int					is_quote(char c);
 
 // ft_split.c
 char				**ft_free(char **new);

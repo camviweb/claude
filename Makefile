@@ -16,6 +16,10 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								builtin/env.c \
+								builtin/exec.c \
+								builtin/exit.c \
+								builtin/pwd.c \
 								env/expand.c \
 								env/getter.c \
 								env/utils.c \
@@ -33,9 +37,10 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/token.c \
 								parsing/utils.c \
 								utils/cmp.c \
+								utils/convert.c \
 								utils/cpy.c \
 								utils/error.c \
-								utils/ft_itoa.c \
+								utils/ft_is.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \
 								utils/ft_strjoin.c \
@@ -79,10 +84,11 @@ test: test-functional test-valgrind
 test-functional: $(NAME)
 	@echo "[TEST] Running functional tests (output comparison)..."
 	@chmod +x tests/functional.sh
-	@bash tests/functional.sh
-	@chmod +x tests/generate_html_report.sh
-	@bash tests/generate_html_report.sh
-	@echo "[INFO] Test reports available in test_results/"
+	@bash tests/functional.sh; TEST_EXIT=$$?; \
+	chmod +x tests/generate_html_report.sh; \
+	bash tests/generate_html_report.sh; \
+	echo "[INFO] Test reports available in test_results/"; \
+	exit $$TEST_EXIT
 
 test-valgrind: $(NAME)
 	@echo "[TEST] Running memory leak checks..."
