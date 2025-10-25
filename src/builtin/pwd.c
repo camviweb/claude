@@ -21,6 +21,7 @@ int	exec_pwd(void)
 		get_error("pwd");
 		return (GENERAL_ERR);
 	}
-	printf("%s\n", buf);
+	write(1, buf, ft_strlen(buf));
+	write(1, "\n", 1);
 	return (SUCCESS);
 }
