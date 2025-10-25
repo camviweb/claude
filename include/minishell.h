@@ -147,6 +147,8 @@ void				copy_argv(char **new_argv, int *new_s_quoted,
 						int *new_quoted, t_cmd *cmd);
 int					reallocate_argv(int count, char ***new_argv,
 						int **new_s_quoted, int **new_quoted);
+void				update_cmd_argv(t_cmd *cmd, char **new_argv,
+						int *new_s_quoted, int *new_quoted);
 void				remove_empty_unquoted(t_cmd *cmd);
 
 // command.c

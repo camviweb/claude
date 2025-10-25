@@ -48,12 +48,7 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	new_argv[count + 1] = NULL;
 	new_s_quoted[count + 1] = 0;
 	new_quoted[count + 1] = 0;
-	free(cmd->argv);
-	free(cmd->argv_s_quoted);
-	free(cmd->argv_quoted);
-	cmd->argv = new_argv;
-	cmd->argv_s_quoted = new_s_quoted;
-	cmd->argv_quoted = new_quoted;
+	update_cmd_argv(cmd, new_argv, new_s_quoted, new_quoted);
 	return (tokens->next);
 }
 
