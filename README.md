@@ -19,11 +19,12 @@ make
 - [ ] Read all the subject
 - [ ] change tests for checking exit status with $?
 - [ ] fix signals when copy pasting
+- [ ] test empty ("") in/out file
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
-- [ ] `cat|ls`
 - [ ] testing without PATH variable ? with malloc failure ?
+- [ ] files deleted after tests
 
 ## Manual tests
 ```
@@ -31,18 +32,24 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 ```
 | Command | Ouput | No leaks | Exit status | 
 |---------|-------|----------|-------------|
-|$ [multiple spaces]|$ |✅|0|
-|$ [multiple tabs]|$ |✅|0|
-|$ [enter]|$ |✅|[last command exit status]|
-|$ :|$ |✅|[last command exit status]|
-|$ #|$ |✅|[last command exit status]|
+|$ [multiple spaces]|$ |✅|[last command exit code]|
+|$ [enter]|$ |✅|[last command exit code]|
+|$ :|$ |✅|[last command exit code]|
+|$ #|$ |✅|[last command exit code]|
 |$ [up arrow]|$ [last non empty command]|✅||
-|$ -|claude: -: command not found|✅|127|
-|$ +|claude: +: command not found|✅|127|
-|$ env|PATH=...<br>[other variables]|✅|0|
-|$ /bin/env|PATH=...<br>[other variables]|✅|0|
-|$ echo 'hello|claude: syntax error: unclosed quotes|✅|2|
+|$ -|claude: -: command not found<br>$ |✅|127|
+|$ +|claude: +: command not found<br>$ |✅|127|
+|$ env|PATH=...<br>[other variables]<br>$ |✅|0|
+|$ /bin/env|PATH=...<br>[other variables]<br>$ |✅|0|
+|$ echo 'hello|claude: syntax error: unclosed quotes<br>$ |✅|2|
 |$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
+|$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]<br>$ |✅|0|
+|$ echo hola > bonjour<br>$ echo que tal >> bonjour<br>$ cat bonjour|hola<br>que tal<br>$ |✅|0<br>0<br>0|
+|$ cat << hola|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
+|$ cat << 'hola'|> $HOME<br>> hola<br>$HOME<br>$ |✅|0|
+|$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
+|$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
+|$ cat|ls|Makefile  src [...]<br><br>$ |✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check
@@ -52,7 +59,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 ## Functions
 microshell: kill chdir dup
 rl_clear_history
-open read
+read
 wait wait3 wait4
 sigaction sigemptyset sigaddset
 getcwd stat lstat fstat unlink

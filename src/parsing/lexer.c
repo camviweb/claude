@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:16:56 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 13:44:58 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	add_quote(t_token **head, char *line, int i)
 	free(in_quote);
 	if (!new)
 		return (-1);
+	new->was_double_quote = !is_single_quote;
 	add_token(head, new);
 	return (start + len + 1);
 }

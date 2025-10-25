@@ -6,18 +6,21 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 14:22:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:30:03 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include <fcntl.h> // open
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <signal.h>   // signal
-# include <stdio.h>    // perror, printf, readline
-# include <stdlib.h>   // exit, free, getenv, malloc
+# include <signal.h> // signal
+# include <stdio.h>  // perror, printf, readline
+# include <stdlib.h> // exit, free, getenv, malloc
+# include <sys/stat.h>
+# include <sys/types.h>
 # include <sys/wait.h> // waitpid
 # include <unistd.h>   // access, close, execve, dup2, fork, pipe, write
 
@@ -42,6 +45,7 @@ typedef struct s_token
 	t_token_type	type;
 	char			*val;
 	int				was_single_quote;
+	int				was_double_quote;
 	struct s_token	*next;
 }					t_token;
 
@@ -49,6 +53,7 @@ typedef struct s_cmd
 {
 	char			**argv;
 	int				*argv_s_quoted;
+	int				*argv_d_quoted;
 	char			*infile;
 	int				infile_s_quoted;
 	int				input_fd;
@@ -66,6 +71,7 @@ typedef struct s_claude
 	char			**env;
 	t_cmd			*cmds;
 	int				exit_code;
+	int				stop;
 }					t_claude;
 
 typedef struct s_pipeline
@@ -107,6 +113,7 @@ int					calculate_expanded_len(char *str, t_claude *claude);
 // child.c
 void				exec_child(t_cmd *cmd, int i, t_claude *claude);
 int					wait_for_children(t_pipeline *ctx);
+int					setup_child_redirections(t_cmd *cmd, t_claude *claude);
 
 // executable.c
 char				*is_direct_executable(char *cmd, t_claude *claude);
@@ -117,20 +124,32 @@ char				*search_exec_in_paths(char *cmd, char **paths,
 char				*find_executable(char *cmd, t_claude *claude);
 
 // pipeline.c
-void				execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 						t_claude *claude);
+int					clean_fd(t_pipeline *ctx, int i);
 int					execute_pipeline(t_claude *claude);
+
+// redirection.c
+int					process_heredoc_input(char *line, t_cmd *cmd, int in_fd,
+						t_claude *claude);
+int					read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude);
+int					handle_heredoc(t_cmd *cmd, t_claude *claude);
+int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
+int					setup_output_redirection(t_cmd *cmd);
 
 // utils.c
 int					count_cmds(t_cmd *cmds);
 int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
-void				setup_child(t_pipeline *ctx, int i);
+int					setup_child(t_pipeline *ctx, int i);
 
 // argv.c
-void				copy_argv(char **new_argv, int *new_s_quoted, t_cmd *cmd,
-						int count);
+void				copy_argv(char **new_argv, int *new_s_quoted,
+						int *new_quoted, t_cmd *cmd);
 int					reallocate_argv(int count, char ***new_argv,
-						int **new_s_quoted);
+						int **new_s_quoted, int **new_quoted);
+void				update_cmd_argv(t_cmd *cmd, char **new_argv,
+						int *new_s_quoted, int *new_quoted);
+void				remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
 void				init_cmd(t_cmd *cmd);
@@ -166,8 +185,10 @@ t_token				*process_append(t_token *tokens, t_cmd *cmd,
 // parser.c
 t_token				*handle_redirection(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
+t_token				*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude);
 t_token				*populate_cmd(t_token *tokens, t_cmd *cmd,
 						t_claude *claude);
+int					check_pipe(t_token *tokens);
 t_cmd				*parser(t_token *tokens, t_claude *claude);
 
 // token.c
@@ -191,7 +212,9 @@ int					ft_strncmp(const char *s1, const char *s2, size_t n);
 size_t				ft_strlcpy(char *dst, const char *src, size_t size);
 
 // error.c
+void				ft_putstr_fd(char *s, int fd);
 void				print_err(char *cmd, char *msg);
+void				print_syntax_err(char *token);
 void				get_error(char *cmd);
 
 // ft_itoa.c

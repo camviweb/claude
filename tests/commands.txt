@@ -14,16 +14,45 @@ hola que tal
 Makefile
 "hola"
 'hola'
+>
+<
+>>
+<<
+>>>>>
+>>>>>>>>>>>>>>>
+<<<<<
+> > > >
+< < < <
+>> >> >> >>
+<< << << <<
+>>>> >> >> >>
+<<<< << << <<
+|
+| | |
+>>|<<
+| hola
+4ABC=hola
+echo > <
+echo | |
+>echo>
+<echo<
+>>echo>>
+cat <<
+cat >> > >> << >>
+|echo|
 
 # BINARY
 /bin/echo
 /bin/echo Hola Que Tal
+ls hola
 
 # ENV
 $?
 $?$?
 "$HOMEdskjhfkdshfsd"
 '$HOMEdskjhfkdshfsd'
+$DONTEXIST
+$HOMEdskjhfkdshfsd
 
 # ECHO
 echo
@@ -79,6 +108,16 @@ echo 'hola'
 echo '*'
 echo hola""""""""""""
 echo hola''''''''''''
+bonjour echo hola
+echo "$DONTEXIST" "Makefile"
+echo "$"""
+echo '$'''
+echo ""$HOME
+echo ''$HOME
+echo ''hola''
+echo "''h'o'la''"
+echo '"hola"'
+echo "hola     " | cat -e
 
 # CD AND PWD
 pwd
@@ -101,7 +140,7 @@ echo hola | cat
 echo hola|cat
 echo hola| cat
 echo hola |cat
-sleep 3 | sleep 3
+sleep 1 | sleep 1
 cat Makefile | cat -e | cat -e
 echo | echo
 echo hola | echo que tal
@@ -110,3 +149,98 @@ env | echo hola
 ls | hola | ls
 ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls|ls
 echo hola | cat | cat | cat | cat | cat | grep hola
+echo hola ||| cat
+whoami | cat -e | cat -e > /tmp/bonjour
+cat /tmp/bonjour
+ls | ls hola
+echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e
+cat Makefile | grep obj | cat -e
+cat Makefile | grep obj | grep obj | cat -e
+
+# REDIRECTION
+
+whoami | grep $USER > /tmp/bonjour
+cat /tmp/bonjour
+
+pwd >          bonjour
+cat bonjour
+echo hola > bonjour
+cat bonjour
+# rm -f bonjour
+echo que tal >> bonjour
+cat bonjour
+echo hola que tal > /tmp/bonjour
+cat -e /tmp/bonjour
+# rm /tmp/bonjour
+echo hola              >                 bonjour
+cat          <         bonjour
+pwd > bonjour
+cat bonjour
+echo hola > > bonjour
+echo hola < < bonjour
+echo hola >>> bonjour
+cat >>
+echo hola >bonjour
+cat <bonjour
+cat >>>
+echo hola>bonjour
+cat<bonjour
+cat >> <<
+echo hola> bonjour
+cat< bonjour
+cat < ls
+echo hola              >bonjour
+cat<         bonjour
+cat < ls > ls
+echo hola > bonjour
+cat < bonjour
+
+# mkdir srcs
+# echo hola > srcs/bonjour
+# cat < srcs/bonjour
+# rm srcs/bonjour
+# echo hola >srcs/bonjour
+# cat <srcs/bonjour
+# rm srcs/bonjour
+
+echo hola <<<<< bonjour
+echo "Amour Tu es Horrible" > a
+echo "0123456789" > b
+echo "Prout" > c
+<a cat <b <c
+cat > ls1 < ls2
+
+# mkdir dir
+# ls -la > dir/bonjour
+# cat dir/bonjour
+
+echo hola > bonjour
+echo hey > hello
+>bonjour >hello < prout
+# rm bonjour hello
+# >bonjour >hello < prout
+
+echo hola > bonjour
+echo hey > hello
+>bonjour <prout hello
+cat bonjour
+cat hello
+
+echo hola > bonjour
+<bonjour cat | wc > bonjour
+cat bonjour
+# rm -f bonjour
+# rm bonjour > bonjour
+ls -l bonjour
+
+echo hola > hello
+echo hey > bonjour
+echo <bonjour <hello
+echo <hello <bonjour
+
+< pwd
+cat <pwd
+cat <srcs/pwd
+
+# mkdir srcs
+# echo hola > srcs/bonjour

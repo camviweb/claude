@@ -6,30 +6,31 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/20 20:32:32 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:29:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// TODO: add pipe and fork error handling
-// if (pipe(ctx->cur_fd) == -1)
-// return (GENERAL_ERR);
+// TODO: add fork error handling
 // if (ctx->pids[i] < 0)
 // 	return (GENERAL_ERR);
-void	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
+int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 		t_claude *claude)
 {
 	if (i < ctx->cmd_count - 1)
 	{
-		pipe(ctx->cur_fd);
+		if (pipe(ctx->cur_fd) < 0)
+			return (get_error("cannot create pipe"), GENERAL_ERR);
 	}
 	ctx->pids[i] = fork();
 	if (ctx->pids[i] == 0)
 	{
-		setup_child(ctx, i);
+		if (setup_child(ctx, i))
+			exit(GENERAL_ERR);
 		exec_child(cmd, i, claude);
 	}
+	return (SUCCESS);
 }
 
 int	clean_fd(t_pipeline *ctx, int i)
@@ -44,19 +45,21 @@ int	clean_fd(t_pipeline *ctx, int i)
 	return (-1);
 }
 
+// NOTE: has to return exit code of last cmd in child process
 int	execute_pipeline(t_claude *claude)
 {
 	t_cmd		*current;
 	t_pipeline	ctx;
 	int			i;
 
+	current = claude->cmds;
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
-	current = claude->cmds;
 	i = 0;
 	while (current)
 	{
-		execute_pipeline_command(&ctx, current, i, claude);
+		if (execute_pipeline_command(&ctx, current, i, claude))
+			return (free(ctx.pids), GENERAL_ERR);
 		ctx.prev_fd_in = clean_fd(&ctx, i);
 		current = current->next;
 		i++;

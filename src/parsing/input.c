@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 12:16:30 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 14:16:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,17 +66,15 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 			return (1);
 		i++;
 	}
+	remove_empty_unquoted(cmd);
 	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
 		return (1);
 	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
 		return (1);
-	if (cmd->heredoc_delim && !cmd->heredoc_s_quoted
-		&& expand(&cmd->heredoc_delim, claude))
-		return (1);
 	return (0);
 }
 
-// NOTE: just has to return if malloc error
+// NOTE: has to return if malloc error AND set exit_code
 // subfunctions will print the message AND set exit_code
 void	handle_cmds(t_claude *claude)
 {

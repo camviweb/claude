@@ -6,16 +6,23 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/21 19:27:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 13:00:56 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
+// NOTE: has to exit with exit_code for wait_for_children
 void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 {
 	char	*executable;
+	int		error;
 
+	error = setup_child_redirections(cmd, claude);
+	if (error)
+		exit(error);
+	if (!cmd->argv[0])
+		exit(SUCCESS);
 	executable = find_executable(cmd->argv[0], claude);
 	if (!executable && claude->exit_code == MALLOC_ERR)
 		exit(MALLOC_ERR);
@@ -28,10 +35,10 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	execve(executable, cmd->argv, claude->env);
 	free(executable);
 	get_error(cmd->argv[0]);
-	exit(1);
+	exit(GENERAL_ERR);
 }
 
-// TODO: change return value and catch malloc error ?
+// TO DO: change return value
 int	wait_for_children(t_pipeline *ctx)
 {
 	int	status;
@@ -47,4 +54,18 @@ int	wait_for_children(t_pipeline *ctx)
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
 	return (status);
+}
+
+int	setup_child_redirections(t_cmd *cmd, t_claude *claude)
+{
+	int	in_error;
+	int	out_error;
+
+	in_error = setup_input_redirection(cmd, claude);
+	out_error = setup_output_redirection(cmd);
+	if (in_error)
+		return (in_error);
+	else if (out_error)
+		return (out_error);
+	return (SUCCESS);
 }
