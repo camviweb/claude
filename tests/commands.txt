@@ -244,3 +244,10 @@ echo <hello <bonjour
 < pwd
 cat <pwd
 cat <srcs/pwd
+
+# EXIT
+exit
+exit exit
+exit hola
+exit 42
+

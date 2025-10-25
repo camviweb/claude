@@ -6,26 +6,51 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/16 16:28:32 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 23:37:57 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-int	is_whitespace(char c)
+void	count_quotes(int *sq, int *dq, int c)
 {
-	return (c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f'
-		|| c == '\r');
+	if (c == '\'' && *dq == 0)
+	{
+		if (*sq == 1)
+			*sq = 0;
+		else
+			*sq = 1;
+	}
+	else if (c == '\"' && *sq == 0)
+	{
+		if (*dq == 1)
+			*dq = 0;
+		else
+			*dq = 1;
+	}
 }
 
-int	is_operator(char c)
+int	open_quote(char *line, t_claude *claude)
 {
-	return (c == '|' || c == '<' || c == '>');
-}
+	int	sq;
+	int	dq;
+	int	i;
 
-int	is_quote(char c)
-{
-	return (c == '\'' || c == '\"');
+	sq = 0;
+	dq = 0;
+	i = 0;
+	while (line[i])
+	{
+		count_quotes(&sq, &dq, line[i]);
+		i++;
+	}
+	if (sq == 1 || dq == 1)
+	{
+		print_err("syntax error", "unclosed quotes");
+		claude->exit_code = SYNTAX_ERR;
+		return (1);
+	}
+	return (0);
 }
 
 void	print_tokens(t_token *head)

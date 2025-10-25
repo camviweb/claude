@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:47:17 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 15:30:12 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 00:15:41 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,5 +52,16 @@ int	setup_child(t_pipeline *ctx, int i)
 		close(ctx->cur_fd[0]);
 		close(ctx->cur_fd[1]);
 	}
+	return (SUCCESS);
+}
+
+int	reset_redirections(int stdin, int stdout)
+{
+	if (dup2(stdin, 0) < 0)
+		return (close(stdin), GENERAL_ERR);
+	if (dup2(stdout, 1) < 0)
+		return (close(stdin), close(stdout), GENERAL_ERR);
+	close(stdin);
+	close(stdout);
 	return (SUCCESS);
 }

@@ -18,6 +18,7 @@ endif
 SRC		=$(addprefix $(SRCD), main.c \
 								builtin/env.c \
 								builtin/exec.c \
+								builtin/exit.c \
 								builtin/pwd.c \
 								env/expand.c \
 								env/getter.c \
@@ -36,9 +37,10 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/token.c \
 								parsing/utils.c \
 								utils/cmp.c \
+								utils/convert.c \
 								utils/cpy.c \
 								utils/error.c \
-								utils/ft_itoa.c \
+								utils/ft_is.c \
 								utils/ft_split.c \
 								utils/ft_strdup.c \
 								utils/ft_strjoin.c \

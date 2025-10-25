@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 19:12:58 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 20:45:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 00:43:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 int	is_builtin(char *cmd)
 {
-	if (!ft_strcmp(cmd, "pwd") || !ft_strcmp(cmd, "env"))
+	if (!ft_strcmp(cmd, "pwd") || !ft_strcmp(cmd, "env") || !ft_strcmp(cmd,
+			"exit"))
 		return (1);
 	return (0);
 }
@@ -30,5 +31,7 @@ int	exec_builtin(t_cmd *command, t_claude *claude)
 		return (exec_pwd());
 	else if (!ft_strcmp(cmd, "env"))
 		return (exec_env(claude));
+	else if (!ft_strcmp(cmd, "exit"))
+		return (exec_exit(command, claude));
 	return (SUCCESS);
 }

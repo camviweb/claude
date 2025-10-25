@@ -6,72 +6,43 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 14:16:22 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 00:21:49 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-void	count_quotes(int *sq, int *dq, int c)
+// NOTE: external ? catch reset error ?
+int	exec_single_command(t_claude *claude)
 {
-	if (c == '\'' && *dq == 0)
+	int		status;
+	int		stdin;
+	int		stdout;
+	t_cmd	*cmd;
+
+	stdin = dup(0);
+	stdout = dup(1);
+	cmd = claude->cmds;
+	if (cmd->infile || cmd->outfile || cmd->heredoc_delim)
 	{
-		if (*sq == 1)
-			*sq = 0;
-		else
-			*sq = 1;
+		status = setup_child_redirections(cmd, claude);
+		if (status)
+			return (reset_redirections(stdin, stdout), status);
 	}
-	else if (c == '\"' && *sq == 0)
-	{
-		if (*dq == 1)
-			*dq = 0;
-		else
-			*dq = 1;
-	}
+	status = exec_builtin(cmd, claude);
+	reset_redirections(stdin, stdout);
+	return (status);
 }
 
-int	open_quote(char *line, t_claude *claude)
+int	exec_cmds(t_claude *claude)
 {
-	int	sq;
-	int	dq;
-	int	i;
+	t_cmd	*cmd;
 
-	sq = 0;
-	dq = 0;
-	i = 0;
-	while (line[i])
-	{
-		count_quotes(&sq, &dq, line[i]);
-		i++;
-	}
-	if (sq == 1 || dq == 1)
-	{
-		print_err("syntax error", "unclosed quotes");
-		claude->exit_code = SYNTAX_ERR;
-		return (1);
-	}
-	return (0);
-}
-
-// NOTE: has to return 1 when malloc error
-// subfunctions will print the message AND set exit_code
-int	cmd_expander(t_cmd *cmd, t_claude *claude)
-{
-	int	i;
-
-	i = 0;
-	while (cmd->argv[i])
-	{
-		if (!cmd->argv_s_quoted[i] && expand(&cmd->argv[i], claude))
-			return (1);
-		i++;
-	}
-	remove_empty_unquoted(cmd);
-	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
-		return (1);
-	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
-		return (1);
-	return (0);
+	cmd = claude->cmds;
+	if (!cmd->next && cmd->argv[0] && is_builtin(cmd->argv[0]))
+		return (exec_single_command(claude));
+	else
+		return (execute_pipeline(claude));
 }
 
 // NOTE: has to return if malloc error AND set exit_code
@@ -91,7 +62,7 @@ void	handle_cmds(t_claude *claude)
 		}
 		current = current->next;
 	}
-	claude->exit_code = execute_pipeline(claude);
+	claude->exit_code = exec_cmds(claude);
 	free_cmds(claude->cmds);
 	claude->cmds = NULL;
 }
