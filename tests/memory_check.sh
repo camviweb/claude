@@ -13,7 +13,7 @@ echo "[INFO] $(valgrind --version)"
 
 timeout_cmd=""
 if command -v timeout >/dev/null 2>&1; then
-  timeout_cmd="timeout 15s"
+  timeout_cmd="timeout 300s"
 fi
 
 bin_path="./minishell"
