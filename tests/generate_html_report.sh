@@ -312,6 +312,7 @@ cat > "$HTML_REPORT" << 'EOF'
     </div>
     
     <script id="test-data" type="application/json">
+    TEST_DATA_PLACEHOLDER
     </script>
     
     <script>
