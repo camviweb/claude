@@ -91,6 +91,16 @@ void	handle_cmds(t_claude *claude)
 		}
 		current = current->next;
 	}
+	if (!claude->cmds->argv[0])
+	{
+		if (claude->cmds->infile || claude->cmds->outfile)
+			claude->exit_code = execute_pipeline(claude);
+		else
+			claude->exit_code = SUCCESS;
+		free_cmds(claude->cmds);
+		claude->cmds = NULL;
+		return ;
+	}
 	claude->exit_code = execute_pipeline(claude);
 	free_cmds(claude->cmds);
 	claude->cmds = NULL;
