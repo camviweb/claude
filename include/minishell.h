@@ -45,6 +45,7 @@ typedef struct s_token
 	t_token_type	type;
 	char			*val;
 	int				was_single_quote;
+	int				was_quoted;
 	struct s_token	*next;
 }					t_token;
 
@@ -52,6 +53,7 @@ typedef struct s_cmd
 {
 	char			**argv;
 	int				*argv_s_quoted;
+	int				*argv_quoted;
 	char			*infile;
 	int				infile_s_quoted;
 	int				input_fd;
@@ -133,6 +135,7 @@ int					read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude);
 int					handle_heredoc(t_cmd *cmd, t_claude *claude);
 int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
 int					setup_output_redirection(t_cmd *cmd);
+int					validate_redirections(t_cmd *cmd);
 
 // utils.c
 int					count_cmds(t_cmd *cmds);
@@ -140,10 +143,10 @@ int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int					setup_child(t_pipeline *ctx, int i);
 
 // argv.c
-void				copy_argv(char **new_argv, int *new_s_quoted, t_cmd *cmd,
-						int count);
+void				copy_argv(char **new_argv, int *new_s_quoted,
+						int *new_quoted, t_cmd *cmd, int count);
 int					reallocate_argv(int count, char ***new_argv,
-						int **new_s_quoted);
+						int **new_s_quoted, int **new_quoted);
 
 // command.c
 void				init_cmd(t_cmd *cmd);

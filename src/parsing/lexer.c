@@ -34,6 +34,7 @@ int	add_quote(t_token **head, char *line, int i)
 	free(in_quote);
 	if (!new)
 		return (-1);
+	new->was_quoted = 1;
 	add_token(head, new);
 	return (start + len + 1);
 }

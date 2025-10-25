@@ -35,19 +35,16 @@ t_cmd	*create_cmd(void)
 		return (NULL);
 	new->argv = malloc(sizeof(char *));
 	if (!new->argv)
-	{
-		free(new);
-		return (NULL);
-	}
+		return (free(new), NULL);
 	new->argv[0] = NULL;
 	new->argv_s_quoted = malloc(sizeof(int));
 	if (!new->argv_s_quoted)
-	{
-		free(new->argv);
-		free(new);
-		return (NULL);
-	}
+		return (free(new->argv), free(new), NULL);
 	new->argv_s_quoted[0] = 0;
+	new->argv_quoted = malloc(sizeof(int));
+	if (!new->argv_quoted)
+		return (free(new->argv_s_quoted), free(new->argv), free(new), NULL);
+	new->argv_quoted[0] = 0;
 	init_cmd(new);
 	return (new);
 }
@@ -81,6 +78,7 @@ void	free_cmd_argv(t_cmd *cmd)
 	}
 	free(cmd->argv);
 	free(cmd->argv_s_quoted);
+	free(cmd->argv_quoted);
 }
 
 t_cmd	*free_cmds(t_cmd *cmds)

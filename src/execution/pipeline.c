@@ -51,10 +51,19 @@ int	execute_pipeline(t_claude *claude)
 	t_cmd		*current;
 	t_pipeline	ctx;
 	int			i;
+	int			error;
 
 	current = claude->cmds;
+	if (!current->argv[0])
+	{
+		error = validate_redirections(current, claude);
+		return (error);
+	}
 	if (ft_strlen(current->argv[0]) == 0)
-		return (SUCCESS);
+	{
+		print_err("", "command not found");
+		return (NOTFOUND_ERR);
+	}
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
 	i = 0;

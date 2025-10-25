@@ -28,26 +28,31 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
 	char	**new_argv;
 	int		*new_s_quoted;
+	int		*new_quoted;
 	int		count;
 
 	count = 0;
 	while (cmd->argv[count])
 		count++;
-	if (!reallocate_argv(count, &new_argv, &new_s_quoted))
+	if (!reallocate_argv(count, &new_argv, &new_s_quoted, &new_quoted))
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	copy_argv(new_argv, new_s_quoted, cmd, count);
+	copy_argv(new_argv, new_s_quoted, new_quoted, cmd, count);
 	new_argv[count] = ft_strdup(tokens->val);
 	if (!new_argv[count])
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
-				"memory exhausted"), free(new_argv), free(new_s_quoted), NULL);
+				"memory exhausted"), free(new_argv), free(new_s_quoted), free(new_quoted), NULL);
 	new_s_quoted[count] = tokens->was_single_quote;
+	new_quoted[count] = tokens->was_quoted;
 	new_argv[count + 1] = NULL;
 	new_s_quoted[count + 1] = 0;
+	new_quoted[count + 1] = 0;
 	free(cmd->argv);
 	free(cmd->argv_s_quoted);
+	free(cmd->argv_quoted);
 	cmd->argv = new_argv;
 	cmd->argv_s_quoted = new_s_quoted;
+	cmd->argv_quoted = new_quoted;
 	return (tokens->next);
 }
 

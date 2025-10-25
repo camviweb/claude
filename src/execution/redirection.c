@@ -123,3 +123,29 @@ int	setup_output_redirection(t_cmd *cmd)
 	}
 	return (SUCCESS);
 }
+
+// NOTE: For redirection-only commands (no command to execute)
+// Validate redirections without dup2
+int	validate_redirections(t_cmd *cmd)
+{
+	int	fd;
+
+	if (cmd->infile)
+	{
+		fd = open(cmd->infile, O_RDONLY);
+		if (fd < 0)
+			return (get_error(cmd->infile), GENERAL_ERR);
+		close(fd);
+	}
+	if (cmd->outfile)
+	{
+		if (cmd->append)
+			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		else
+			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		if (fd < 0)
+			return (get_error(cmd->outfile), GENERAL_ERR);
+		close(fd);
+	}
+	return (SUCCESS);
+}

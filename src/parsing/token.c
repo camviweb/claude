@@ -27,6 +27,7 @@ t_token	*create_token(t_token_type type, char *val, int was_single_quote)
 	}
 	new->type = type;
 	new->was_single_quote = was_single_quote;
+	new->was_quoted = 0;
 	new->next = NULL;
 	return (new);
 }
