@@ -119,9 +119,17 @@ echo "''h'o'la''"
 echo '"hola"'
 echo "hola     " | cat -e
 
-# CD AND PWD
+# PWD
 pwd
 pwd pwd pwd
+pwd hola
+pwd ./hola
+pwd hola que tal
+pwd -- p
+pwd ls
+pwd ls env
+
+# CD
 
 # PIPES
 ls -l | wc

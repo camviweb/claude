@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 15:30:03 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 20:23:01 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,17 @@
 # include <sys/stat.h>
 # include <sys/types.h>
 # include <sys/wait.h> // waitpid
-# include <unistd.h>   // access, close, execve, dup2, fork, pipe, write
+# include <unistd.h>   // access, close, execve, dup2, fork, getcwd, pipe, write
 
 # define SUCCESS 0
 # define GENERAL_ERR 1
 # define SYNTAX_ERR 2
 # define MALLOC_ERR 3
 # define NOTFOUND_ERR 127
+
+# ifndef PATH_MAX
+#  define PATH_MAX 4096
+# endif
 
 typedef enum e_token_type
 {
@@ -87,6 +91,13 @@ typedef struct s_expansion
 	char			*expanded;
 	int				*j;
 }					t_expansion;
+
+// exec.c
+int					is_builtin(char *cmd);
+int					exec_builtin(t_cmd *command, t_claude *claude);
+
+// pwd.c
+int					exec_pwd(void);
 
 // expand.c
 int					replace_var(char *str, int i, t_expansion *ctx,
