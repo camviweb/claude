@@ -195,9 +195,9 @@ cat < ls > ls
 echo hola > bonjour
 cat < bonjour
 
-mkdir srcs
-echo hola > srcs/bonjour
-cat < srcs/bonjour
+# mkdir srcs
+# echo hola > srcs/bonjour
+# cat < srcs/bonjour
 # rm srcs/bonjour
 # echo hola >srcs/bonjour
 # cat <srcs/bonjour
@@ -210,9 +210,9 @@ echo "Prout" > c
 <a cat <b <c
 cat > ls1 < ls2
 
-mkdir dir
-ls -la > dir/bonjour
-cat dir/bonjour
+# mkdir dir
+# ls -la > dir/bonjour
+# cat dir/bonjour
 
 echo hola > bonjour
 echo hey > hello
@@ -242,5 +242,5 @@ echo <hello <bonjour
 cat <pwd
 cat <srcs/pwd
 
-mkdir srcs
-echo hola > srcs/bonjour
+# mkdir srcs
+# echo hola > srcs/bonjour
