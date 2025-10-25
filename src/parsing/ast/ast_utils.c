@@ -72,9 +72,11 @@ t_token	*skip_to_matching_paren(t_token *tokens)
 t_token	*find_operator(t_token *tokens, t_token_type op_type)
 {
 	t_token	*current;
+	t_token	*found;
 	int		depth;
 
 	current = tokens;
+	found = NULL;
 	depth = 0;
 	while (current)
 	{
@@ -83,8 +85,8 @@ t_token	*find_operator(t_token *tokens, t_token_type op_type)
 		else if (current->type == RPAREN)
 			depth--;
 		else if (depth == 0 && current->type == op_type)
-			return (current);
+			found = current;
 		current = current->next;
 	}
-	return (NULL);
+	return (found);
 }
