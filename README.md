@@ -19,10 +19,10 @@ make
 - [ ] Read all the subject
 - [ ] change tests for checking exit status with $?
 - [ ] fix signals when copy pasting
+- [ ] test empty ("") in/out file
 
 ## Questions 
 - [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
-- [ ] `cat|ls`
 - [ ] testing without PATH variable ? with malloc failure ?
 - [ ] files deleted after tests
 
@@ -48,7 +48,8 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ cat << hola|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
 |$ cat << 'hola'|> $HOME<br>> hola<br>$HOME<br>$ |✅|0|
 |$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
-|$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>$ |✅|0|
+|$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
+|$ cat|ls|Makefile  src [...]<br><br>$ |✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check

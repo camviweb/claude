@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 13:26:52 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 13:23:56 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_token
 	t_token_type	type;
 	char			*val;
 	int				was_single_quote;
-	int				was_quoted;
+	int				was_double_quote;
 	struct s_token	*next;
 }					t_token;
 
@@ -53,7 +53,7 @@ typedef struct s_cmd
 {
 	char			**argv;
 	int				*argv_s_quoted;
-	int				*argv_quoted;
+	int				*argv_d_quoted;
 	char			*infile;
 	int				infile_s_quoted;
 	int				input_fd;
@@ -126,6 +126,8 @@ char				*find_executable(char *cmd, t_claude *claude);
 // pipeline.c
 int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 						t_claude *claude);
+int					clean_fd(t_pipeline *ctx, int i);
+int					validate_cmd(t_cmd *cmd);
 int					execute_pipeline(t_claude *claude);
 
 // redirection.c
@@ -135,12 +137,12 @@ int					read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude);
 int					handle_heredoc(t_cmd *cmd, t_claude *claude);
 int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
 int					setup_output_redirection(t_cmd *cmd);
-int					validate_redirections(t_cmd *cmd);
 
 // utils.c
 int					count_cmds(t_cmd *cmds);
 int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int					setup_child(t_pipeline *ctx, int i);
+int					do_redirections(t_cmd *cmd);
 
 // argv.c
 void				copy_argv(char **new_argv, int *new_s_quoted,

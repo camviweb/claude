@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 20:46:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 14:11:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,13 @@ int	clean_fd(t_pipeline *ctx, int i)
 	return (-1);
 }
 
-int	validate_cmd(t_cmd *current)
+// NOTE: do this for each cmd of the pipeline ?
+// NOTE: a bit weird, to test
+int	validate_cmd(t_cmd *cmd)
 {
-	int	error;
-
-	if (!current->argv[0])
+	if (ft_strlen(cmd->argv[0]) == 0)
 	{
-		error = validate_redirections(current);
-		return (error);
-	}
-	if (ft_strlen(current->argv[0]) == 0)
-	{
-		print_err("", "command not found");
+		print_err(cmd->argv[0], "command not found");
 		return (NOTFOUND_ERR);
 	}
 	return (0);
@@ -68,12 +63,10 @@ int	execute_pipeline(t_claude *claude)
 	t_cmd		*current;
 	t_pipeline	ctx;
 	int			i;
-	int			result;
 
 	current = claude->cmds;
-	result = validate_cmd(current);
-	if (result)
-		return (result);
+	if (!current->argv[0])
+		return (do_redirections(current));
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
 	i = 0;

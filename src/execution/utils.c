@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:47:17 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/23 12:51:34 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 13:23:34 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int	init_pipeline(t_pipeline *ctx, t_cmd *cmds)
 	return (1);
 }
 
+// TO DO: move
 int	setup_child(t_pipeline *ctx, int i)
 {
 	if (i > 0)
@@ -54,7 +55,7 @@ int	setup_child(t_pipeline *ctx, int i)
 	return (SUCCESS);
 }
 
-int	validate_redirections(t_cmd *cmd)
+int	do_redirections(t_cmd *cmd)
 {
 	int	fd;
 

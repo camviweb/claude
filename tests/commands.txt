@@ -140,7 +140,7 @@ echo hola | cat
 echo hola|cat
 echo hola| cat
 echo hola |cat
-sleep 3 | sleep 3
+sleep 1 | sleep 1
 cat Makefile | cat -e | cat -e
 echo | echo
 echo hola | echo que tal
@@ -155,10 +155,13 @@ cat /tmp/bonjour
 ls | ls hola
 echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e
 cat Makefile | grep obj | cat -e
+cat Makefile | grep obj | grep obj | cat -e
 
 # REDIRECTION
+
 whoami | grep $USER > /tmp/bonjour
 cat /tmp/bonjour
+
 pwd >          bonjour
 cat bonjour
 echo hola > bonjour
@@ -191,41 +194,50 @@ cat<         bonjour
 cat < ls > ls
 echo hola > bonjour
 cat < bonjour
+
+mkdir srcs
 echo hola > srcs/bonjour
 cat < srcs/bonjour
 # rm srcs/bonjour
-echo hola >srcs/bonjour
-cat <srcs/bonjour
+# echo hola >srcs/bonjour
+# cat <srcs/bonjour
 # rm srcs/bonjour
+
 echo hola <<<<< bonjour
 echo "Amour Tu es Horrible" > a
 echo "0123456789" > b
 echo "Prout" > c
 <a cat <b <c
 cat > ls1 < ls2
+
 mkdir dir
 ls -la > dir/bonjour
 cat dir/bonjour
+
 echo hola > bonjour
 echo hey > hello
 >bonjour >hello < prout
 # rm bonjour hello
->bonjour >hello < prout
+# >bonjour >hello < prout
+
 echo hola > bonjour
 echo hey > hello
 >bonjour <prout hello
 cat bonjour
 cat hello
+
 echo hola > bonjour
 <bonjour cat | wc > bonjour
 cat bonjour
 # rm -f bonjour
 # rm bonjour > bonjour
 ls -l bonjour
+
 echo hola > hello
 echo hey > bonjour
 echo <bonjour <hello
 echo <hello <bonjour
+
 < pwd
 cat <pwd
 cat <srcs/pwd
