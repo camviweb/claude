@@ -84,10 +84,11 @@ test: test-functional test-valgrind
 test-functional: $(NAME)
 	@echo "[TEST] Running functional tests (output comparison)..."
 	@chmod +x tests/functional.sh
-	@bash tests/functional.sh
-	@chmod +x tests/generate_html_report.sh
-	@bash tests/generate_html_report.sh
-	@echo "[INFO] Test reports available in test_results/"
+	@bash tests/functional.sh; TEST_EXIT=$$?; \
+	chmod +x tests/generate_html_report.sh; \
+	bash tests/generate_html_report.sh; \
+	echo "[INFO] Test reports available in test_results/"; \
+	exit $$TEST_EXIT
 
 test-valgrind: $(NAME)
 	@echo "[TEST] Running memory leak checks..."
