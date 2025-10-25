@@ -45,18 +45,13 @@ int	clean_fd(t_pipeline *ctx, int i)
 	return (-1);
 }
 
-// NOTE: has to return exit code of last cmd in child process
-int	execute_pipeline(t_claude *claude)
+int	validate_cmd(t_cmd *current)
 {
-	t_cmd		*current;
-	t_pipeline	ctx;
-	int			i;
-	int			error;
+	int	error;
 
-	current = claude->cmds;
 	if (!current->argv[0])
 	{
-		error = validate_redirections(current, claude);
+		error = validate_redirections(current);
 		return (error);
 	}
 	if (ft_strlen(current->argv[0]) == 0)
@@ -64,6 +59,21 @@ int	execute_pipeline(t_claude *claude)
 		print_err("", "command not found");
 		return (NOTFOUND_ERR);
 	}
+	return (0);
+}
+
+// NOTE: has to return exit code of last cmd in child process
+int	execute_pipeline(t_claude *claude)
+{
+	t_cmd		*current;
+	t_pipeline	ctx;
+	int			i;
+	int			result;
+
+	current = claude->cmds;
+	result = validate_cmd(current);
+	if (result)
+		return (result);
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
 	i = 0;

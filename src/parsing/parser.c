@@ -37,11 +37,12 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!reallocate_argv(count, &new_argv, &new_s_quoted, &new_quoted))
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	copy_argv(new_argv, new_s_quoted, new_quoted, cmd, count);
+	copy_argv(new_argv, new_s_quoted, new_quoted, cmd);
 	new_argv[count] = ft_strdup(tokens->val);
 	if (!new_argv[count])
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
-				"memory exhausted"), free(new_argv), free(new_s_quoted), free(new_quoted), NULL);
+				"memory exhausted"), free(new_argv), free(new_s_quoted),
+			free(new_quoted), NULL);
 	new_s_quoted[count] = tokens->was_single_quote;
 	new_quoted[count] = tokens->was_quoted;
 	new_argv[count + 1] = NULL;

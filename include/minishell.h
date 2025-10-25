@@ -144,9 +144,10 @@ int					setup_child(t_pipeline *ctx, int i);
 
 // argv.c
 void				copy_argv(char **new_argv, int *new_s_quoted,
-						int *new_quoted, t_cmd *cmd, int count);
+						int *new_quoted, t_cmd *cmd);
 int					reallocate_argv(int count, char ***new_argv,
 						int **new_s_quoted, int **new_quoted);
+void				remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
 void				init_cmd(t_cmd *cmd);

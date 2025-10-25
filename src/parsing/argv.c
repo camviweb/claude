@@ -12,13 +12,12 @@
 
 #include "../../include/minishell.h"
 
-void	copy_argv(char **new_argv, int *new_s_quoted, int *new_quoted, t_cmd *cmd,
-		int count)
+void	copy_argv(char **new_argv, int *new_s_quoted, int *new_quoted, t_cmd *cmd)
 {
 	int	i;
 
 	i = 0;
-	while (i < count)
+	while (cmd->argv[i])
 	{
 		new_argv[i] = cmd->argv[i];
 		new_s_quoted[i] = cmd->argv_s_quoted[i];
@@ -40,4 +39,29 @@ int	reallocate_argv(int count, char ***new_argv, int **new_s_quoted,
 	if (!*new_quoted)
 		return (free(*new_s_quoted), free(*new_argv), 0);
 	return (1);
+}
+
+void	remove_empty_unquoted(t_cmd *cmd)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (cmd->argv[i])
+	{
+		if (cmd->argv[i][0] != '\0' || cmd->argv_quoted[i])
+		{
+			cmd->argv[j] = cmd->argv[i];
+			cmd->argv_s_quoted[j] = cmd->argv_s_quoted[i];
+			cmd->argv_quoted[j] = cmd->argv_quoted[i];
+			j++;
+		}
+		else
+			free(cmd->argv[i]);
+		i++;
+	}
+	cmd->argv[j] = NULL;
+	cmd->argv_s_quoted[j] = 0;
+	cmd->argv_quoted[j] = 0;
 }

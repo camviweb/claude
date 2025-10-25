@@ -53,32 +53,6 @@ int	open_quote(char *line, t_claude *claude)
 	return (0);
 }
 
-// NOTE: Remove empty unquoted argv elements
-void	remove_empty_unquoted(t_cmd *cmd)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	j = 0;
-	while (cmd->argv[i])
-	{
-		if (cmd->argv[i][0] != '\0' || cmd->argv_quoted[i])
-		{
-			cmd->argv[j] = cmd->argv[i];
-			cmd->argv_s_quoted[j] = cmd->argv_s_quoted[i];
-			cmd->argv_quoted[j] = cmd->argv_quoted[i];
-			j++;
-		}
-		else
-			free(cmd->argv[i]);
-		i++;
-	}
-	cmd->argv[j] = NULL;
-	cmd->argv_s_quoted[j] = 0;
-	cmd->argv_quoted[j] = 0;
-}
-
 // NOTE: has to return 1 when malloc error
 // subfunctions will print the message AND set exit_code
 int	cmd_expander(t_cmd *cmd, t_claude *claude)
