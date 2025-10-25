@@ -36,9 +36,15 @@ SRC		=$(addprefix $(SRCD), main.c \
 								execution/redirection.c \
 								execution/utils.c \
 								parsing/argv.c \
+								parsing/ast/ast_utils.c \
+								parsing/ast/ast_parse.c \
+								parsing/ast/ast_build.c \
+								parsing/ast/ast_exec.c \
 								parsing/command.c \
 								parsing/input.c \
+								parsing/input_utils.c \
 								parsing/lexer.c \
+								parsing/lexer_utils.c \
 								parsing/parser.c \
 								parsing/redirection.c \
 								parsing/token.c \
