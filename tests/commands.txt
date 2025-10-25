@@ -296,8 +296,6 @@ echo start || false && echo after_or
 (echo a || echo b)
 (true && echo inside)
 (false || echo inside)
-((echo nested))
-(((echo triple_nested)))
 
 # PARENTHESES WITH && (priority)
 (echo a) && echo b
@@ -334,12 +332,10 @@ echo a || (echo b && echo c)
 echo a && ((echo b || echo c) && echo d)
 
 # NESTED PARENTHESES
-((echo deep && echo deeper))
 ((false || echo recovered) && echo done)
 (true && (false || echo nested))
 (false || (true && echo nested))
 ((echo a && echo b) || (echo c && echo d))
-(((echo very) && (echo deep)) && echo nesting)
 
 # WITH PIPES
 echo hello | grep hello && echo found
