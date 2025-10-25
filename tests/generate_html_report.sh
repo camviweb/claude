@@ -410,7 +410,21 @@ cat > "$HTML_REPORT" << 'EOF'
 </html>
 EOF
 
-# Inject test data
-sed -i "s/TEST_DATA_PLACEHOLDER/$(cat "$JSON_REPORT" | sed 's/\\/\\\\/g' | sed 's/"/\\"/g' | tr -d '\n')/" "$HTML_REPORT"
+# Inject test data using Python
+python3 <<PYTHON_SCRIPT
+import json
+
+with open("$JSON_REPORT", 'r') as f:
+    json_data = json.load(f)
+
+with open("$HTML_REPORT", 'r') as f:
+    html_content = f.read()
+
+json_str = json.dumps(json_data)
+html_content = html_content.replace('TEST_DATA_PLACEHOLDER', json_str)
+
+with open("$HTML_REPORT", 'w') as f:
+    f.write(html_content)
+PYTHON_SCRIPT
 
 echo "[INFO] HTML report generated at $HTML_REPORT"
