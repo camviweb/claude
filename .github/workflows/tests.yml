@@ -31,7 +31,6 @@ jobs:
         run: |
           chmod +x tests/functional.sh tests/generate_html_report.sh
           make test-functional
-        continue-on-error: true
 
       - name: Run memory leak checks
         run: |
@@ -90,16 +89,16 @@ jobs:
               
               // Summary badges
               const passRateNum = parseFloat(summary.pass_rate);
-              const badgeColor = passRateNum === 100 ? '🟢' : passRateNum >= 80 ? '🟡' : '🔴';
               
-              commentParts.push(`### 📊 Functional Tests ${badgeColor}`);
+              commentParts.push(`### 📊 Functional Tests`);
               commentParts.push('');
               commentParts.push('```diff');
               if (summary.failed === 0) {
-                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${summary.pass_rate})`);
+                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${passRateNum.toFixed(2)}%)`);
               } else {
-                commentParts.push(`- ${summary.failed}/${summary.total} tests failed (${100 - passRateNum}%)`);
-                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${summary.pass_rate})`);
+                const failRate = (100 - passRateNum).toFixed(2);
+                commentParts.push(`- ${summary.failed}/${summary.total} tests failed (${failRate}%)`);
+                commentParts.push(`+ ${summary.passed}/${summary.total} tests passed (${passRateNum.toFixed(2)}%)`);
               }
               commentParts.push('```');
               commentParts.push('');
@@ -151,10 +150,9 @@ jobs:
             
             // Memory check results
             if (memoryReport) {
-              const memEmoji = memoryReport.hasLeaks ? '🔴' : '🟢';
               const memStatus = memoryReport.hasLeaks ? 'Memory Issues Detected' : 'No Memory Leaks';
               
-              commentParts.push(`### 🔍 Memory Check ${memEmoji}`);
+              commentParts.push(`### 🔍 Memory Check`);
               commentParts.push('');
               commentParts.push(`**Status**: ${memStatus}`);
               commentParts.push('');

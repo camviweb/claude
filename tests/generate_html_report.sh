@@ -13,9 +13,6 @@ if [ ! -f "$JSON_REPORT" ]; then
   exit 1
 fi
 
-# Read JSON data
-REPORT_DATA=$(cat "$JSON_REPORT")
-
 cat > "$HTML_REPORT" << 'EOF'
 <!DOCTYPE html>
 <html lang="en">
@@ -314,8 +311,11 @@ cat > "$HTML_REPORT" << 'EOF'
         <div class="tests" id="tests-list"></div>
     </div>
     
+    <script id="test-data" type="application/json">
+    </script>
+    
     <script>
-        const testData = TEST_DATA_PLACEHOLDER;
+        const testData = JSON.parse(document.getElementById('test-data').textContent);
         
         // Populate summary
         document.getElementById('test-date').textContent = new Date(testData.date).toLocaleString();
