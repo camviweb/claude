@@ -49,6 +49,24 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 	return (node);
 }
 
+static t_token	*find_logical_op(t_token *tokens)
+{
+	t_token	*or_pos;
+	t_token	*and_pos;
+
+	or_pos = find_operator(tokens, OR);
+	and_pos = find_operator(tokens, AND);
+	if (!or_pos && !and_pos)
+		return (NULL);
+	if (!or_pos)
+		return (and_pos);
+	if (!and_pos)
+		return (or_pos);
+	if (or_pos > and_pos)
+		return (or_pos);
+	return (and_pos);
+}
+
 t_ast	*parse_expression(t_token *tokens, t_claude *claude)
 {
 	t_token	*op_pos;
@@ -61,9 +79,7 @@ t_ast	*parse_expression(t_token *tokens, t_claude *claude)
 		if (!op_pos || !op_pos->next)
 			return (parse_parentheses(tokens, claude));
 	}
-	op_pos = find_operator(tokens, OR);
-	if (!op_pos)
-		op_pos = find_operator(tokens, AND);
+	op_pos = find_logical_op(tokens);
 	if (!op_pos)
 	{
 		if (tokens->type == LPAREN)
