@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:47:17 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 13:23:34 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:30:12 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,30 +51,6 @@ int	setup_child(t_pipeline *ctx, int i)
 				get_error("dup2"), GENERAL_ERR);
 		close(ctx->cur_fd[0]);
 		close(ctx->cur_fd[1]);
-	}
-	return (SUCCESS);
-}
-
-int	do_redirections(t_cmd *cmd)
-{
-	int	fd;
-
-	if (cmd->infile)
-	{
-		fd = open(cmd->infile, O_RDONLY);
-		if (fd < 0)
-			return (get_error(cmd->infile), GENERAL_ERR);
-		close(fd);
-	}
-	if (cmd->outfile)
-	{
-		if (cmd->append)
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
-		else
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (fd < 0)
-			return (get_error(cmd->outfile), GENERAL_ERR);
-		close(fd);
 	}
 	return (SUCCESS);
 }

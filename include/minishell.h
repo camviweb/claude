@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 13:23:56 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:30:03 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,6 @@ char				*find_executable(char *cmd, t_claude *claude);
 int					execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 						t_claude *claude);
 int					clean_fd(t_pipeline *ctx, int i);
-int					validate_cmd(t_cmd *cmd);
 int					execute_pipeline(t_claude *claude);
 
 // redirection.c
@@ -142,7 +141,6 @@ int					setup_output_redirection(t_cmd *cmd);
 int					count_cmds(t_cmd *cmds);
 int					init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int					setup_child(t_pipeline *ctx, int i);
-int					do_redirections(t_cmd *cmd);
 
 // argv.c
 void				copy_argv(char **new_argv, int *new_s_quoted,

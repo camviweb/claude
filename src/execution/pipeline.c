@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 14:11:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/25 15:29:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,6 @@ int	clean_fd(t_pipeline *ctx, int i)
 	return (-1);
 }
 
-// NOTE: do this for each cmd of the pipeline ?
-// NOTE: a bit weird, to test
-int	validate_cmd(t_cmd *cmd)
-{
-	if (ft_strlen(cmd->argv[0]) == 0)
-	{
-		print_err(cmd->argv[0], "command not found");
-		return (NOTFOUND_ERR);
-	}
-	return (0);
-}
-
 // NOTE: has to return exit code of last cmd in child process
 int	execute_pipeline(t_claude *claude)
 {
@@ -65,8 +53,6 @@ int	execute_pipeline(t_claude *claude)
 	int			i;
 
 	current = claude->cmds;
-	if (!current->argv[0])
-		return (do_redirections(current));
 	if (!init_pipeline(&ctx, claude->cmds))
 		return (MALLOC_ERR);
 	i = 0;
