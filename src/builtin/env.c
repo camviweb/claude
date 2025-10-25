@@ -19,7 +19,8 @@ int	exec_env(t_claude *claude)
 	i = 0;
 	while (claude->env[i])
 	{
-		printf("%s\n", claude->env[i]);
+		write(1, claude->env[i], ft_strlen(claude->env[i]));
+		write(1, "\n", 1);
 		i++;
 	}
 	return (SUCCESS);
