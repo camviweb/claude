@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 23:16:57 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 23:55:40 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,10 @@ typedef struct s_expansion
 	char			*expanded;
 	int				*j;
 }					t_expansion;
+
+// echo.c
+int					is_n_flag(char *str);
+int					exec_echo(t_cmd *cmd);
 
 // env.c
 int					exec_env(t_claude *claude);
