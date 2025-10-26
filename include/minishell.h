@@ -6,24 +6,23 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 00:30:50 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 23:16:57 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <fcntl.h> // open
+# include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <signal.h> // signal
-# include <stdio.h>  // perror, printf, readline
-# include <stdlib.h> // exit, free, getenv, malloc
+# include <signal.h>
+# include <stdio.h>
+# include <stdlib.h>
 # include <sys/stat.h>
 # include <sys/types.h>
-# include <sys/wait.h> // waitpid
-# include <unistd.h>   // access, close, execve, dup, dup2, fork, getcwd, pipe,
-// write
+# include <sys/wait.h>
+# include <unistd.h>
 
 # define SUCCESS 0
 # define GENERAL_ERR 1

@@ -53,6 +53,7 @@ $?$?
 '$HOMEdskjhfkdshfsd'
 $DONTEXIST
 $HOMEdskjhfkdshfsd
+?$HOME
 
 # ECHO
 echo
@@ -245,9 +246,54 @@ echo <hello <bonjour
 cat <pwd
 cat <srcs/pwd
 
+> bonjour echo hola bonjour
+cat bonjour
+
 # EXIT
 exit
 exit exit
 exit hola
 exit 42
+exit 000042
+exit 666
+exit -666 666
+exit hola 666
+exit 666 666 666 666
+exit 666 hola 666
+exit hola 666 666
+exit 259
+exit -4
+exit -42
+exit -0000042
+exit -259
+exit -666
+exit +666
+exit 0
+exit +0
+exit -0
+exit +42
+exit -42 -43
+ls | exit
+ls | exit 42
+exit | ls
 
+echo hola > bonjour
+exit | cat -e bonjour 
+cat -e bonjour | exit
+
+exit "666"
+exit '666'
+exit '-666'
+exit '+666'
+exit "-666"
+exit "+666"
+exit --666
+exit ++++666
+exit ++++++0
+exit ------0
+exit '"666"'
+exit "'666'"
+exit '----666'
+exit "++++666"
+exit 9223372036854775807
+exit -9223372036854775808
