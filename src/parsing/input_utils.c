@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/10/26 15:20:23 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,8 @@ void	handle_ast(t_ast *ast, t_claude *claude)
 	free_ast(ast);
 }
 
+// NOTE: has to return if malloc error AND set exit_code
+// subfunctions will print the message AND set exit_code
 void	handle_cmds(t_claude *claude)
 {
 	t_cmd	*current;
