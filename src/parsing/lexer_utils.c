@@ -54,3 +54,18 @@ int	check_syntax(char *line, t_claude *claude)
 		i++;
 	return (i);
 }
+
+int	has_logical_operators(t_token *tokens)
+{
+	t_token	*current;
+
+	current = tokens;
+	while (current)
+	{
+		if (current->type == AND || current->type == OR
+			|| current->type == LPAREN || current->type == RPAREN)
+			return (1);
+		current = current->next;
+	}
+	return (0);
+}
