@@ -33,7 +33,11 @@ int	is_whitespace(char c)
 
 int	is_operator(char c)
 {
-	return (c == '|' || c == '<' || c == '>');
+	if (c == '|' || c == '<' || c == '>')
+		return (1);
+	if (c == '&' || c == '(' || c == ')')
+		return (1);
+	return (0);
 }
 
 int	is_quote(char c)
