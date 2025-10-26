@@ -361,6 +361,9 @@ ls Makefile && echo file_exists
 ls nonexistent && echo should_not_print
 true && true && true && echo all_true
 false && true && echo should_not_print
+pwd && ls
+pwd && ls && echo hola
+echo -n bonjour && echo -n hola
 
 # LOGICAL OPERATORS (OR ||)
 true || echo should_not_print
@@ -374,6 +377,8 @@ false || echo works || echo should_not_print
 ls nonexistent || echo file_missing
 ls Makefile || echo should_not_print
 true || true || echo should_not_print
+echo hola || cat
+pwd || ls
 
 # COMBINED && and ||
 true && echo yes || echo no
@@ -384,9 +389,12 @@ true && true || false && echo result
 false || true && echo result
 echo start && false || echo recovered
 echo start || false && echo after_or
+pwd && ls || echo hola
 
 # PARENTHESES (grouping)
 (echo grouped)
+(ls)
+(ls && pwd)
 (echo a && echo b)
 (echo a || echo b)
 (true && echo inside)
