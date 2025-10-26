@@ -28,6 +28,9 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 	t_ast	*right;
 	t_ast	*node;
 
+	if (tokens == op || !op->next)
+		return (claude->exit_code = SYNTAX_ERR,
+			print_syntax_err(op->val), NULL);
 	left_tokens = copy_tokens_until(tokens, op);
 	right_tokens = copy_tokens_until(op->next, NULL);
 	if (!left_tokens || !right_tokens)
@@ -40,12 +43,8 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 		return (cleanup_parse(left, right));
 	node = create_binary_node(left, right, op);
 	if (!node)
-	{
-		cleanup_parse(left, right);
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
-		return (NULL);
-	}
+		return (cleanup_parse(left, right), claude->exit_code = MALLOC_ERR,
+			print_err("malloc", "memory exhausted"), NULL);
 	return (node);
 }
 
