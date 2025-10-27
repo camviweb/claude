@@ -37,15 +37,22 @@ int	read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude)
 {
 	char	*line;
 
+	g_signal = 0;
 	while (1)
 	{
 		line = readline("> ");
-		if (!line)
+		if (!line || g_signal == SIGINT)
 		{
-			ft_putstr_fd("claude: warning: here-document delimited by \
+			if (!line)
+			{
+				ft_putstr_fd("claude: warning: here-document delimited by \
 end-of-file (wanted `", 2);
-			ft_putstr_fd(cmd->heredoc_delim, 2);
-			ft_putstr_fd("')\n", 2);
+				ft_putstr_fd(cmd->heredoc_delim, 2);
+				ft_putstr_fd("')\n", 2);
+			}
+			free(line);
+			if (g_signal == SIGINT)
+				return (GENERAL_ERR);
 			break ;
 		}
 		if (!ft_strcmp(line, cmd->heredoc_delim))

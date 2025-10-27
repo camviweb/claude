@@ -23,6 +23,7 @@ SRC		=$(addprefix $(SRCD), main.c \
 								env/expand.c \
 								env/getter.c \
 								env/utils.c \
+								execution/signals.c \
 								execution/child.c \
 								execution/executable.c \
 								execution/pipeline.c \

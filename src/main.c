@@ -12,15 +12,6 @@
 
 #include "../include/minishell.h"
 
-void	handle_signint(int signum)
-{
-	(void)signum;
-	write(1, "\n", 1);
-	rl_replace_line("", 0);
-	rl_on_new_line();
-	rl_redisplay();
-}
-
 int	init_claude(t_claude *claude, char **env)
 {
 	claude->cmds = NULL;
@@ -55,7 +46,7 @@ int	main(int argc, char **argv, char **env)
 
 	(void)argc;
 	(void)argv;
-	signal(SIGINT, handle_signint);
+	setup_signals();
 	if (!init_claude(&claude, env))
 		return (convert_exit_code(&claude));
 	while (1)

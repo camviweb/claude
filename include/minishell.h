@@ -112,6 +112,14 @@ typedef struct s_ast
 	struct s_ast	*right;
 }					t_ast;
 
+// Global variable for signal handling
+extern volatile sig_atomic_t	g_signal;
+
+// signals.c
+void				handle_sigint(int sig);
+void				setup_signals(void);
+void				reset_signals_for_child(void);
+
 // env.c
 int					exec_env(t_claude *claude);
 
@@ -290,7 +298,6 @@ int					ft_strlen(char *str);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 
 // main.c
-void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
 void				free_claude(t_claude *claude);
 int					convert_exit_code(t_claude *claude);

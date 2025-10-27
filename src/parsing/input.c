@@ -81,6 +81,7 @@ int	process_input(char *line, t_claude *claude)
 {
 	t_token	*tokens;
 
+	g_signal = 0;
 	if (!*line)
 		return (1);
 	if (open_quote(line, claude))
