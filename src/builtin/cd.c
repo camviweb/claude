@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 17:50:39 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 18:53:41 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 20:01:11 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,14 +62,9 @@ int	exec_cd(t_cmd *cmd, t_claude *claude)
 	old_pwd = ft_strdup(buf);
 	if (!old_pwd)
 		return (MALLOC_ERR);
-	if (!cmd->argv[1])
-	{
-		ret = get_home_path(&path, claude);
-		if (ret)
-			return (free(old_pwd), free(path), ret);
-	}
-	else
-		path = ft_strdup(cmd->argv[1]);
+	ret = get_path(&path, cmd, old_pwd, claude);
+	if (ret)
+		return (ret);
 	if (change_dir(path, old_pwd))
 		return (GENERAL_ERR);
 	ret = update_old_pwd(old_pwd, claude);

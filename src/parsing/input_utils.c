@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/26 15:20:23 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 19:59:55 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ void	handle_cmds(t_claude *claude)
 		}
 		current = current->next;
 	}
-	claude->exit_code = execute_pipeline(claude);
+	claude->exit_code = exec_cmds(claude);
 	free_cmds(claude->cmds);
 	claude->cmds = NULL;
 }

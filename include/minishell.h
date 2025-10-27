@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 19:24:00 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 20:03:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,8 @@ typedef struct s_ast
 
 // cd_utils.c
 void				print_cd_error(char *path);
+int					get_path(char **path, t_cmd *cmd, char *old_pwd,
+						t_claude *claude);
 
 // cd.c
 int					get_home_path(char **path, t_claude *claude);
