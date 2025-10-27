@@ -41,6 +41,24 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	exit(GENERAL_ERR);
 }
 
+static int	handle_child_status(int status)
+{
+	int	exit_code;
+
+	exit_code = 0;
+	if (WIFEXITED(status))
+		exit_code = WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		exit_code = 128 + WTERMSIG(status);
+		if (WTERMSIG(status) == SIGINT)
+			write(1, "\n", 1);
+		else if (WTERMSIG(status) == SIGQUIT)
+			ft_putstr_fd("Quit (core dumped)\n", 2);
+	}
+	return (exit_code);
+}
+
 int	wait_for_children(t_pipeline *ctx)
 {
 	int	status;
@@ -53,16 +71,7 @@ int	wait_for_children(t_pipeline *ctx)
 	{
 		waitpid(ctx->pids[i], &status, 0);
 		if (i == ctx->cmd_count - 1)
-		{
-			if (WIFEXITED(status))
-				last_status = WEXITSTATUS(status);
-			else if (WIFSIGNALED(status))
-			{
-				last_status = 128 + WTERMSIG(status);
-				if (WTERMSIG(status) == SIGQUIT)
-					ft_putstr_fd("Quit (core dumped)\n", 2);
-			}
-		}
+			last_status = handle_child_status(status);
 		i++;
 	}
 	free(ctx->pids);

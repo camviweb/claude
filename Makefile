@@ -27,6 +27,7 @@ SRC		=$(addprefix $(SRCD), main.c \
 								execution/child.c \
 								execution/executable.c \
 								execution/pipeline.c \
+								execution/heredoc.c \
 								execution/redirection.c \
 								execution/utils.c \
 								parsing/argv.c \

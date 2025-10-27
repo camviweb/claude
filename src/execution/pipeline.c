@@ -51,6 +51,7 @@ int	execute_pipeline(t_claude *claude)
 	t_cmd		*current;
 	t_pipeline	ctx;
 	int			i;
+	int			exit_code;
 
 	current = claude->cmds;
 	if (!init_pipeline(&ctx, claude->cmds))
@@ -64,5 +65,8 @@ int	execute_pipeline(t_claude *claude)
 		current = current->next;
 		i++;
 	}
-	return (wait_for_children(&ctx));
+	ignore_signals_in_parent();
+	exit_code = wait_for_children(&ctx);
+	setup_signals();
+	return (exit_code);
 }

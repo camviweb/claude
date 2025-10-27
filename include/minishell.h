@@ -119,6 +119,7 @@ extern volatile sig_atomic_t	g_signal;
 void				handle_sigint(int sig);
 void				setup_signals(void);
 void				reset_signals_for_child(void);
+void				ignore_signals_in_parent(void);
 
 // env.c
 int					exec_env(t_claude *claude);
