@@ -12,27 +12,6 @@
 
 #include "../../include/minishell.h"
 
-// NOTE: has to return 1 when malloc error
-// subfunctions will print the message AND set exit_code
-int	cmd_expander(t_cmd *cmd, t_claude *claude)
-{
-	int	i;
-
-	i = 0;
-	while (cmd->argv[i])
-	{
-		if (!cmd->argv_s_quoted[i] && expand(&cmd->argv[i], claude))
-			return (1);
-		i++;
-	}
-	remove_empty_unquoted(cmd);
-	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
-		return (1);
-	if (cmd->outfile && !cmd->outfile_s_quoted && expand(&cmd->outfile, claude))
-		return (1);
-	return (0);
-}
-
 // NOTE: has to return "-1" when malloc error
 // subfunctions will print the message
 int	replace_var(char *str, int i, t_expansion *ctx, t_claude *claude)

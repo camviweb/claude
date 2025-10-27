@@ -45,45 +45,25 @@ int	exec_cmds(t_claude *claude)
 		return (execute_pipeline(claude));
 }
 
-// NOTE: has to return if malloc error AND set exit_code
-// subfunctions will print the message AND set exit_code
-void	handle_cmds(t_claude *claude)
+static int	process_logical(t_token *tokens, t_claude *claude)
 {
-	t_cmd	*current;
+	t_ast	*ast;
 
-	current = claude->cmds;
-	while (current)
+	ast = build_ast(tokens, claude);
+	free_tokens(tokens);
+	if (!ast && claude->exit_code == MALLOC_ERR)
+		return (-1);
+	if (ast)
 	{
-		if (cmd_expander(current, claude))
-		{
-			free_cmds(claude->cmds);
-			claude->cmds = NULL;
-			return ;
-		}
-		current = current->next;
+		handle_ast(ast, claude);
+		if (claude->exit_code == MALLOC_ERR)
+			return (-1);
 	}
-	claude->exit_code = exec_cmds(claude);
-	free_cmds(claude->cmds);
-	claude->cmds = NULL;
+	return (1);
 }
 
-// for debug
-// print_tokens(tokens);
-// print_cmds(claude->cmds);
-int	process_input(char *line, t_claude *claude)
+static int	process_simple(t_token *tokens, t_claude *claude)
 {
-	t_token	*tokens;
-
-	if (!*line)
-		return (1);
-	if (open_quote(line, claude))
-		return (1);
-	add_history(line);
-	tokens = lexer(line, claude);
-	if (!tokens && claude->exit_code == MALLOC_ERR)
-		return (-1);
-	if (!tokens)
-		return (1);
 	claude->cmds = parser(tokens, claude);
 	free_tokens(tokens);
 	if (!claude->cmds && claude->exit_code == MALLOC_ERR)
@@ -95,4 +75,23 @@ int	process_input(char *line, t_claude *claude)
 			return (-1);
 	}
 	return (1);
+}
+
+int	process_input(char *line, t_claude *claude)
+{
+	t_token	*tokens;
+
+	if (!*line)
+		return (1);
+	if (open_quote(line, claude))
+		return (1);
+	add_history(line);
+	tokens = lexer(line, claude);
+	if (claude->exit_code == MALLOC_ERR && !tokens)
+		return (-1);
+	if (!tokens)
+		return (1);
+	if (has_logical_operators(tokens))
+		return (process_logical(tokens, claude));
+	return (process_simple(tokens, claude));
 }

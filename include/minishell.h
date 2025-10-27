@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 00:30:50 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/26 15:17:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,18 @@ typedef enum e_token_type
 	APPEND,
 	PIPE,
 	WORD,
+	AND,
+	OR,
+	LPAREN,
+	RPAREN,
 }					t_token_type;
+
+typedef enum e_ast_type
+{
+	AST_PIPELINE,
+	AST_AND,
+	AST_OR,
+}					t_ast_type;
 
 typedef struct s_token
 {
@@ -93,6 +104,14 @@ typedef struct s_expansion
 	int				*j;
 }					t_expansion;
 
+typedef struct s_ast
+{
+	t_ast_type		type;
+	t_cmd			*pipeline;
+	struct s_ast	*left;
+	struct s_ast	*right;
+}					t_ast;
+
 // env.c
 int					exec_env(t_claude *claude);
 
@@ -108,7 +127,6 @@ int					exec_exit(t_cmd *cmd, t_claude *claude);
 int					exec_pwd(void);
 
 // expand.c
-int					cmd_expander(t_cmd *cmd, t_claude *claude);
 int					replace_var(char *str, int i, t_expansion *ctx,
 						t_claude *claude);
 int					populate_expanded_str(char *str, char *expanded,
@@ -178,17 +196,28 @@ void				add_cmd(t_cmd **cmd, t_cmd *new);
 void				free_cmd_argv(t_cmd *cmd);
 t_cmd				*free_cmds(t_cmd *cmds);
 
+// input_utils.c
+int					cmd_expander(t_cmd *cmd, t_claude *claude);
+void				count_quotes(int *sq, int *dq, int c);
+int					open_quote(char *line, t_claude *claude);
+void				handle_ast(t_ast *ast, t_claude *claude);
+void				handle_cmds(t_claude *claude);
+
 // input.c
 int					exec_single_command(t_claude *claude);
 int					exec_cmds(t_claude *claude);
-void				handle_cmds(t_claude *claude);
 int					process_input(char *line, t_claude *claude);
+
+// lexer_utils.c
+t_token				*create_redirect_token(char *line, int i);
+t_token				*create_logic_token(char *line, int i);
+int					check_syntax(char *line, t_claude *claude);
+int					has_logical_operators(t_token *tokens);
 
 // lexer.c
 int					add_quote(t_token **head, char *line, int i);
-int					add_special(t_token **head, char *line, int i);
 int					add_word(t_token **head, char *line, int i);
-int					check_syntax(char *line, t_claude *claude);
+int					add_special(t_token **head, char *line, int i);
 t_token				*lexer(char *line, t_claude *claude);
 
 // redirection.c
@@ -217,8 +246,6 @@ void				add_token(t_token **head, t_token *new);
 t_token				*free_tokens(t_token *head);
 
 // utils.c
-void				count_quotes(int *sq, int *dq, int c);
-int					open_quote(char *line, t_claude *claude);
 void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
 
@@ -267,5 +294,29 @@ void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
 void				free_claude(t_claude *claude);
 int					convert_exit_code(t_claude *claude);
+
+// ast_build.c
+t_ast				*parse_expression(t_token *tokens, t_claude *claude);
+t_ast				*build_ast(t_token *tokens, t_claude *claude);
+
+// ast_exec.c
+int					execute_pipeline_ast(t_cmd *pipeline, t_claude *claude);
+int					execute_ast(t_ast *ast, t_claude *claude);
+
+// ast_parse.c
+t_ast				*create_binary_node(t_ast *left, t_ast *right,
+						t_token *op_pos);
+int					handle_parse_error(t_token *left, t_token *right,
+						t_claude *cl);
+t_token				*copy_tokens_until(t_token *start, t_token *end);
+t_ast				*parse_pipeline(t_token *tokens, t_claude *claude);
+t_ast				*parse_parentheses(t_token *tokens, t_claude *claude);
+
+// ast_utils.c
+t_ast				*create_ast_node(t_ast_type type);
+t_ast				*create_ast_pipeline(t_cmd *pipeline);
+void				free_ast(t_ast *ast);
+t_token				*skip_to_matching_paren(t_token *tokens);
+t_token				*find_operator(t_token *tokens, t_token_type op_type);
 
 #endif

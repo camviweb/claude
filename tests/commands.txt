@@ -251,3 +251,127 @@ exit exit
 exit hola
 exit 42
 
+# LOGICAL OPERATORS (AND &&)
+true && echo success
+false && echo should_not_print
+echo first && echo second
+echo test && echo works && echo great
+/bin/true && echo binary_true
+/bin/false && echo should_not_print
+echo a && echo b && echo c && echo d
+ls Makefile && echo file_exists
+ls nonexistent && echo should_not_print
+true && true && true && echo all_true
+false && true && echo should_not_print
+pwd && ls
+pwd && ls && echo hola
+echo -n bonjour && echo -n hola
+
+# LOGICAL OPERATORS (OR ||)
+true || echo should_not_print
+false || echo fallback
+echo first || echo should_not_print
+echo test || echo backup || echo backup2
+/bin/true || echo should_not_print
+/bin/false || echo binary_fallback
+false || false || echo third_time
+false || echo works || echo should_not_print
+ls nonexistent || echo file_missing
+ls Makefile || echo should_not_print
+true || true || echo should_not_print
+echo hola || cat
+pwd || ls
+
+# COMBINED && and ||
+true && echo yes || echo no
+false && echo no || echo yes
+echo a && echo b || echo c
+echo a || echo b && echo c
+true && true || false && echo result
+false || true && echo result
+echo start && false || echo recovered
+echo start || false && echo after_or
+pwd && ls || echo hola
+
+# PARENTHESES (grouping)
+(echo grouped)
+(ls)
+(ls && pwd)
+(echo a && echo b)
+(echo a || echo b)
+(true && echo inside)
+(false || echo inside)
+
+# PARENTHESES WITH && (priority)
+(echo a) && echo b
+echo a && (echo b)
+(echo a && echo b) && echo c
+echo a && (echo b && echo c)
+(true) && (echo both) && (echo work)
+(false) && echo should_not_print
+true && (false) && echo should_not_print
+(true && true) && echo success
+(false && true) && echo should_not_print
+
+# PARENTHESES WITH || (priority)
+(echo a) || echo b
+echo a || (echo b)
+(echo a || echo b) || echo c
+echo a || (echo b || echo c)
+(false) || (echo fallback) || echo backup
+(true) || echo should_not_print
+false || (true) || echo should_not_print
+(false || false) || echo last_resort
+(true || false) || echo should_not_print
+
+# COMPLEX COMBINATIONS
+(echo a && echo b) || echo c
+(echo a || echo b) && echo c
+(false || echo x) && echo y
+(true && echo x) || echo y
+echo a && (echo b || echo c)
+echo a || (echo b && echo c)
+(echo a && echo b) || (echo c && echo d)
+(echo a || echo b) && (echo c || echo d)
+((echo a && echo b) || echo c) && echo d
+echo a && ((echo b || echo c) && echo d)
+
+# NESTED PARENTHESES
+((false || echo recovered) && echo done)
+(true && (false || echo nested))
+(false || (true && echo nested))
+((echo a && echo b) || (echo c && echo d))
+
+# WITH PIPES
+echo hello | grep hello && echo found
+echo hello | grep bye || echo not_found
+(echo test | grep test) && echo matched
+(echo test | grep bye) || echo no_match
+echo a | cat && echo b | cat
+echo a | cat || echo b | cat
+(echo x | cat) && (echo y | cat)
+true && echo test | grep test
+false || echo test | grep test
+
+# EDGE CASES
+true&&echo no_spaces
+false||echo no_spaces
+(true)&&(echo grouped)
+(false)||(echo grouped)
+echo test&&echo test||echo test
+     (echo spaces)     &&     (echo everywhere)     
+echo a && echo b && echo c && echo d && echo e && echo f
+
+# EXIT CODE CHECKS
+echo $?
+true && echo $?
+false && echo $?
+true || echo $?
+false || echo $?
+(true && false) && echo $?
+(false || true) && echo $?
+
+# LOGICAL OPERATORS
+&&
+||
+ls &&
