@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 11:20:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 16:26:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:34:24 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,24 @@ int	export_argv(char *arg, t_claude *claude)
 	return (ret);
 }
 
+int	print_sorted_env(char **env, t_claude *claude)
+{
+	char	**sorted;
+	int		i;
+
+	i = 0;
+	sorted = sort_env(env, claude);
+	if (!sorted)
+		return (MALLOC_ERR);
+	while (sorted[i])
+	{
+		print_sorted_env_var(sorted[i]);
+		i++;
+	}
+	ft_free(sorted);
+	return (SUCCESS);
+}
+
 int	exec_export(t_cmd *cmd, t_claude *claude)
 {
 	int	i;
@@ -70,6 +88,8 @@ int	exec_export(t_cmd *cmd, t_claude *claude)
 
 	i = 1;
 	ret = SUCCESS;
+	if (!cmd->argv[1])
+		return (print_sorted_env(claude->env, claude));
 	while (cmd->argv[i])
 	{
 		status = export_argv(cmd->argv[i], claude);

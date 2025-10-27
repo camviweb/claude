@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 13:28:12 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:34:31 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,17 +66,9 @@ void	add_cmd(t_cmd **cmd, t_cmd *new)
 
 void	free_cmd_argv(t_cmd *cmd)
 {
-	int	i;
-
-	i = 0;
 	if (!cmd->argv)
 		return ;
-	while (cmd->argv[i])
-	{
-		free(cmd->argv[i]);
-		i++;
-	}
-	free(cmd->argv);
+	ft_free(cmd->argv);
 	free(cmd->argv_s_quoted);
 	free(cmd->argv_d_quoted);
 }

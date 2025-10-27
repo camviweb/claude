@@ -49,6 +49,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
 |$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
 |$ cat\|ls|Makefile  src [...]<br><br>$ |✅|0|
+|$ export|export PWD="..."<br>export ...="..."<br>$ |✅|0|
 
 ## Last checks
 - [ ] git push to real repo and double check

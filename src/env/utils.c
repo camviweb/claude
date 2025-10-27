@@ -6,24 +6,11 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 18:52:24 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:34:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
-
-void	free_env(char **env)
-{
-	int	i;
-
-	i = 0;
-	while (env && env[i])
-	{
-		free(env[i]);
-		i++;
-	}
-	free(env);
-}
 
 int	count_strarr(char **arr)
 {
@@ -55,7 +42,7 @@ char	**copy_env(char **env, t_claude *claude)
 		{
 			claude->exit_code = MALLOC_ERR;
 			print_err("malloc", "memory exhausted");
-			free_env(new);
+			ft_free(new);
 			return (NULL);
 		}
 		i++;
@@ -64,7 +51,7 @@ char	**copy_env(char **env, t_claude *claude)
 	return (new);
 }
 
-// NOTE: has to return "-1" when malloc error 
+// NOTE: has to return "-1" when malloc error
 // AND subfunctions will print the message
 int	calculate_expanded_var_len(char *str, int i, int *len, t_claude *claude)
 {

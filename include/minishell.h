@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 20:03:28 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:14:33 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,7 +155,13 @@ int					extract_var_name_and_val(char *arg, char **var_name,
 						char **var_val);
 int					set_env_var(char *name, char *val, t_claude *claude);
 int					export_argv(char *arg, t_claude *claude);
+int					print_sorted_env(char **env, t_claude *claude);
 int					exec_export(t_cmd *cmd, t_claude *claude);
+
+// print_export.c
+void				sort_env_var(char **env, int count);
+char				**sort_env(char **env, t_claude *claude);
+void				print_sorted_env_var(char *var);
 
 // pwd.c
 int					exec_pwd(void);
@@ -180,8 +186,7 @@ char				*get_var_val(char *var_name, t_claude *claude);
 char				*get_var_name(char *str, int i, t_claude *claude);
 
 // utils.c
-void				free_env(char **env);
-int					count_strarr(char **env);
+int					count_strarr(char **arr);
 char				**copy_env(char **env, t_claude *claude);
 int					calculate_expanded_var_len(char *str, int i, int *len,
 						t_claude *claude);

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:00:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 18:52:33 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:34:23 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ char	**reallocate_env_and_add(char *var, char **env)
 	}
 	new[i] = ft_strdup(var);
 	if (!new[i])
-		return (free_env(new), NULL);
+		return (ft_free(new), NULL);
 	new[i + 1] = NULL;
 	free(env);
 	return (new);
