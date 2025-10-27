@@ -371,6 +371,152 @@ false || echo $?
 (true && false) && echo $?
 (false || true) && echo $?
 
+# WILDCARDS - Basic expansion
+echo *
+ls *
+echo *.c
+echo *.md
+echo M*
+echo *file
+echo *ake*
+echo test*
+
+# WILDCARDS - No matches (pattern stays as-is)
+echo *.xyz
+echo *.nonexistent
+echo zzzz*
+ls *.zzz
+
+# WILDCARDS - Hidden files
+echo .*
+echo .g*
+ls .*
+
+# WILDCARDS - Quoted wildcards (should NOT expand)
+echo "*"
+echo '*.c'
+echo "*.md"
+echo "*"file
+echo '*'file
+ls "*"
+
+# WILDCARDS - Multiple wildcards
+echo * *
+echo *.c *.md
+echo M* *.md
+echo * *.md * M*
+
+# WILDCARDS - Mixed quoted and unquoted
+echo * "*.md"
+echo '*.c' *.md
+echo "*" * '*.c'
+
+# WILDCARDS - With pipes
+echo * | cat
+echo *.md | grep README
+ls * | wc -l
+echo M* | cat -e
+
+# WILDCARDS - With redirections
+echo * > /tmp/wildcard_test
+cat /tmp/wildcard_test
+echo *.md > /tmp/wildcard_md
+cat /tmp/wildcard_md
+ls * > /tmp/wildcard_ls
+echo hello > *.test
+
+# WILDCARDS - With logical operators
+echo * && echo success
+echo *.md && ls
+ls * && echo done
+echo *.xyz && echo should_work
+echo *.xyz || echo no_match
+
+# WILDCARDS - Complex patterns
+echo *e*
+echo *e
+echo e*
+echo *.
+echo *.*
+echo *a*e*
+
+# WILDCARDS - Edge cases
+echo **
+echo ***
+echo ****
+echo *******file
+echo Ma*file
+
+# WILDCARDS - With commands that fail
+cat *.nonexistent
+ls *.zzz
+cat *.xyz
+
+# WILDCARDS - Empty directory behavior (will pass in current dir)
+echo *
+
+# WILDCARDS - With spaces in results
+echo * * *
+
+# WILDCARDS - Single character before/after
+echo *d
+echo M*e
+
+# WILDCARDS - Only asterisk
+*
+echo *hello
+*echo
+
+# WILDCARDS - In different contexts
+/bin/echo *
+/bin/ls *.md
+pwd && echo *
+
+# WILDCARDS - With parentheses
+(echo *)
+(ls *.md)
+(echo * && ls)
+
+# WILDCARDS - Sorting (alphabetical)
+echo *
+
+# WILDCARDS - With existing echo test conflict
+echo '*'
+
+# WILDCARDS - Start and end patterns
+echo *e
+echo M*
+echo *.md
+echo *.*
+
+# WILDCARDS - Double expansion prevention
+echo "$(echo *)"
+
+# WILDCARDS - With cat and existing files
+cat M*
+cat *.md
+
+# WILDCARDS - Pattern at start of command (should fail/expand)
+*.md
+
+# WILDCARDS - With heredoc
+cat << EOF
+*
+*.md
+EOF
+
+# WILDCARDS - Empty expansion in subshell
+(echo *.nonexistent)
+
+# WILDCARDS - With exit codes
+echo * && echo $?
+echo *.xyz && echo $?
+
+# WILDCARDS - Consecutive asterisks (same as one)
+echo *
+echo **
+echo ***
+
 # LOGICAL OPERATORS
 &&
 ||
