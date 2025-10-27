@@ -55,10 +55,11 @@ $DONTEXIST
 $HOMEdskjhfkdshfsd
 ?$HOME
 
-# EXPORT
+# EXPORT/UNSET
 export =
 export ?=2
 export 9HOLA=
+unset 9HOLA
 export HOL@=bonjour
 export HOLA-=bonjour
 export HO-LA=bonjour
@@ -70,10 +71,31 @@ export HO#LA=bonjour
 export HO@LA=bonjour
 export HOLA=bonjour
 export           HOLA=bonjour
+unset HOLA
+unset HOLA
 export HOLA9=bonjour
+unset HOLA9
 export _HOLA=bonjour
+unset _HOLA
 export ___HOLA=bonjour
 export _HO_LA_=bonjour
+unset HOL@
+unset HOLA-
+unset HO-LA
+unset HOL.A
+unset HOL+A
+unset HOL=A
+unset HOL-A
+unset HOL}A
+unset HOL{A
+unset HO*LA
+unset HO#LA
+unset HO@LA
+unset _HOLA
+unset HOL_A
+unset HOLA_
+unset unset
+unset HOL?A HOL.A
 
 # ECHO
 echo

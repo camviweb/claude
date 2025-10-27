@@ -24,6 +24,7 @@ SRC		=$(addprefix $(SRCD), main.c \
 								builtin/export_utils.c \
 								builtin/export.c \
 								builtin/pwd.c \
+								builtin/unset.c \
 								env/expand.c \
 								env/getter.c \
 								env/utils.c \

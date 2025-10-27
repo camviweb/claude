@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:03:15 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 16:26:42 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:28:10 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	find_env_var(char *name, char **env)
 	len = ft_strlen(name);
 	while (env[i])
 	{
-		if (!ft_strcmp(name, env[i]) && env[i][len] == '=')
+		if (!ft_strncmp(name, env[i], len) && env[i][len] == '=')
 			return (i);
 		i++;
 	}

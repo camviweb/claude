@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 16:24:26 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:42:31 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,6 +128,12 @@ int					exec_export(t_cmd *cmd, t_claude *claude);
 
 // pwd.c
 int					exec_pwd(void);
+
+// unset.c
+char				**reallocate_env_and_remove(int index, char **env);
+int					unset_env_var(char *name, t_claude *claude);
+char				*create_var_name(char *name);
+int					exec_unset(t_cmd *cmd, t_claude *claude);
 
 // expand.c
 int					cmd_expander(t_cmd *cmd, t_claude *claude);
