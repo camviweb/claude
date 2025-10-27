@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/22 14:38:47 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 18:52:24 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ void	free_env(char **env)
 	free(env);
 }
 
-int	count_env(char **env)
+int	count_strarr(char **arr)
 {
 	int	len;
 
 	len = 0;
-	while (env[len])
+	while (arr[len])
 		len++;
 	return (len);
 }
@@ -41,7 +41,7 @@ char	**copy_env(char **env, t_claude *claude)
 	int		i;
 
 	i = 0;
-	new = malloc(sizeof(char *) * (count_env(env) + 1));
+	new = malloc(sizeof(char *) * (count_strarr(env) + 1));
 	if (!new)
 	{
 		claude->exit_code = MALLOC_ERR;

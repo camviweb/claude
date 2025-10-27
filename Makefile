@@ -16,6 +16,8 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								builtin/cd_utils.c \
+								builtin/cd.c \
 								builtin/echo.c \
 								builtin/env_utils.c \
 								builtin/env.c \

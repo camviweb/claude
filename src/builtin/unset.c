@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:30:27 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 17:42:56 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 18:52:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	**reallocate_env_and_remove(int index, char **env)
 
 	i = 0;
 	j = 0;
-	count = count_env(env);
+	count = count_strarr(env);
 	new = malloc(sizeof(char *) * count);
 	if (!new)
 		return (print_err("malloc", "memory exhausted"), NULL);

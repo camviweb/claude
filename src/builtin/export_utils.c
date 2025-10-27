@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:00:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 16:26:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 18:52:33 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ char	**reallocate_env_and_add(char *var, char **env)
 	int		count;
 
 	i = 0;
-	count = count_env(env);
+	count = count_strarr(env);
 	new = malloc(sizeof(char *) * (count + 2));
 	if (!new)
 	{

@@ -97,6 +97,15 @@ unset HOLA_
 unset unset
 unset HOL?A HOL.A
 
+# CD
+cd
+cd src obj
+cd "src"
+cd 'src'
+cd sr
+cd Makefile
+cd $HOME $HOME
+
 # ECHO
 echo
 echo $?

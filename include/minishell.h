@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 17:42:31 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 18:52:38 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,16 @@ typedef struct s_expansion
 	int				*j;
 }					t_expansion;
 
+// cd_utils.c
+void				print_cd_error(char *path);
+
+// cd.c
+int					get_home_path(char **path, t_claude *claude);
+int					change_dir(char *path, char *old_pwd);
+int					update_old_pwd(char *old_pwd, t_claude *claude);
+int					update_pwd(t_claude *claude);
+int					exec_cd(t_cmd *cmd, t_claude *claude);
+
 // echo.c
 int					is_n_flag(char *str);
 int					exec_echo(t_cmd *cmd);
@@ -151,7 +161,7 @@ char				*get_var_name(char *str, int i, t_claude *claude);
 
 // utils.c
 void				free_env(char **env);
-int					count_env(char **env);
+int					count_strarr(char **env);
 char				**copy_env(char **env, t_claude *claude);
 int					calculate_expanded_var_len(char *str, int i, int *len,
 						t_claude *claude);
