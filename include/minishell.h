@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 23:55:40 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:24:26 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 # define GENERAL_ERR 1
 # define SYNTAX_ERR 2
 # define MALLOC_ERR 3
+# define OK 4
 # define NOTFOUND_ERR 127
 
 # ifndef PATH_MAX
@@ -96,6 +97,10 @@ typedef struct s_expansion
 int					is_n_flag(char *str);
 int					exec_echo(t_cmd *cmd);
 
+// env_utils.c
+int					find_env_var(char *name, char **env);
+int					is_valid_var_name(char *name);
+
 // env.c
 int					exec_env(t_claude *claude);
 
@@ -106,6 +111,20 @@ int					exec_builtin(t_cmd *command, t_claude *claude);
 // exit.c
 int					is_valid_arg(char *arg);
 int					exec_exit(t_cmd *cmd, t_claude *claude);
+
+// export_utils.c
+void				print_export_error(char *arg);
+char				*create_env_var(char *name, char *val);
+int					replace_env_var(char *new, int i, t_claude *claude);
+int					add_env_var(char *new, t_claude *claude);
+char				**reallocate_env_and_add(char *var, char **env);
+
+// export.c
+int					extract_var_name_and_val(char *arg, char **var_name,
+						char **var_val);
+int					set_env_var(char *name, char *val, t_claude *claude);
+int					export_argv(char *arg, t_claude *claude);
+int					exec_export(t_cmd *cmd, t_claude *claude);
 
 // pwd.c
 int					exec_pwd(void);

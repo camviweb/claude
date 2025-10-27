@@ -17,9 +17,12 @@ endif
 
 SRC		=$(addprefix $(SRCD), main.c \
 								builtin/echo.c \
+								builtin/env_utils.c \
 								builtin/env.c \
 								builtin/exec.c \
 								builtin/exit.c \
+								builtin/export_utils.c \
+								builtin/export.c \
 								builtin/pwd.c \
 								env/expand.c \
 								env/getter.c \

@@ -55,6 +55,26 @@ $DONTEXIST
 $HOMEdskjhfkdshfsd
 ?$HOME
 
+# EXPORT
+export =
+export ?=2
+export 9HOLA=
+export HOL@=bonjour
+export HOLA-=bonjour
+export HO-LA=bonjour
+export HOL.A=bonjour
+export HOL}A=bonjour
+export HOL{A=bonjour
+export HO*LA=bonjour
+export HO#LA=bonjour
+export HO@LA=bonjour
+export HOLA=bonjour
+export           HOLA=bonjour
+export HOLA9=bonjour
+export _HOLA=bonjour
+export ___HOLA=bonjour
+export _HO_LA_=bonjour
+
 # ECHO
 echo
 echo $?
