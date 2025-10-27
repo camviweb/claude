@@ -87,12 +87,11 @@ int	process_input(char *line, t_claude *claude)
 		return (1);
 	add_history(line);
 	tokens = lexer(line, claude);
-	if (!tokens && claude->exit_code == MALLOC_ERR)
+	if (claude->exit_code == MALLOC_ERR && !tokens)
 		return (-1);
 	if (!tokens)
 		return (1);
 	if (has_logical_operators(tokens))
 		return (process_logical(tokens, claude));
-	else
-		return (process_simple(tokens, claude));
+	return (process_simple(tokens, claude));
 }
