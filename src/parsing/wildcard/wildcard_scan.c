@@ -14,6 +14,8 @@
 
 static int	should_consider_entry(char *entry_name, char *pattern)
 {
+	if (ft_strcmp(entry_name, ".") == 0 || ft_strcmp(entry_name, "..") == 0)
+		return (0);
 	if (entry_name[0] != '.' || pattern[0] == '.')
 		return (1);
 	return (0);
