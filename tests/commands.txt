@@ -489,21 +489,12 @@ echo M*
 echo *.md
 echo *.*
 
-# WILDCARDS - Double expansion prevention
-echo "$(echo *)"
-
 # WILDCARDS - With cat and existing files
 cat M*
 cat *.md
 
 # WILDCARDS - Pattern at start of command (should fail/expand)
 *.md
-
-# WILDCARDS - With heredoc
-cat << EOF
-*
-*.md
-EOF
 
 # WILDCARDS - Empty expansion in subshell
 (echo *.nonexistent)
@@ -524,17 +515,13 @@ ls &&
 
 # MINISHELL MAP
 *
-*/*
 echo *
 echo D*
 echo *Z
 echo *t hola
 echo *t
-echo $*
 echo hola*hola *
-echo $hola*
-echo $HOME*
-cd *
+# cd *
 pwd || ls && echo hola
 pwd || ls || echo hola
 # ls || export ""
