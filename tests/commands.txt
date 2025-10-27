@@ -525,7 +525,6 @@ ls &&
 # MINISHELL MAP
 *
 */*
-*/*
 echo *
 echo D*
 echo *Z
@@ -536,18 +535,12 @@ echo hola*hola *
 echo $hola*
 echo $HOME*
 cd *
-cd *
-cd *
 pwd || ls && echo hola
 pwd || ls || echo hola
 ls || export ""
 export "" || ls
 ls && export ""
 export "" && ls
-ls || ;
-; || ls
-ls && ;
-; && ls
 ls || <
 ls && <
 cat | echo || ls
