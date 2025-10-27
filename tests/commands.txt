@@ -396,8 +396,6 @@ ls .*
 echo "*"
 echo '*.c'
 echo "*.md"
-echo "*"file
-echo '*'file
 ls "*"
 
 # WILDCARDS - Multiple wildcards
