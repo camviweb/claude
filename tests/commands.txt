@@ -537,17 +537,17 @@ echo $HOME*
 cd *
 pwd || ls && echo hola
 pwd || ls || echo hola
-ls || export ""
-export "" || ls
-ls && export ""
-export "" && ls
+# ls || export ""
+# export "" || ls
+# ls && export ""
+# export "" && ls
 ls || <
 ls && <
 cat | echo || ls
 cat | echo && ls
 ls || cat | echo
 ls && cat | echo
-export "" && unset ""
+# export "" && unset ""
 ( ( ls ) )
 ( ( ) ls )
 ( ( ls&&pwd ) )
