@@ -214,7 +214,6 @@ ls | ls hola
 echo test.c | cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e| cat -e|cat -e|cat -e|cat -e
 cat Makefile | grep obj | cat -e
 cat Makefile | grep obj | grep obj | cat -e
-export | grep "HOME"
 
 # REDIRECTION
 
