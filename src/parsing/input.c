@@ -6,13 +6,12 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 00:21:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:17:50 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// NOTE: external ? catch reset error ?
 int	exec_single_command(t_claude *claude)
 {
 	int		status;

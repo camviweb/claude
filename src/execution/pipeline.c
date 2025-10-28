@@ -6,15 +6,12 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:31 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 15:29:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:15:39 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-// TODO: add fork error handling
-// if (ctx->pids[i] < 0)
-// 	return (GENERAL_ERR);
 int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 		t_claude *claude)
 {
@@ -24,6 +21,8 @@ int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 			return (get_error("cannot create pipe"), GENERAL_ERR);
 	}
 	ctx->pids[i] = fork();
+	if (ctx->pids[i] < 0)
+		return (get_error("fork"), GENERAL_ERR);
 	if (ctx->pids[i] == 0)
 	{
 		if (setup_child(ctx, i))

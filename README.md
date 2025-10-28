@@ -15,16 +15,6 @@ make
 ./minishell
 ```
 
-## Tasks
-- [ ] Read all the subject
-- [ ] change tests for checking exit status with $?
-- [ ] fix signals when copy pasting
-
-## Questions 
-- [ ] https://discord.com/channels/774300457157918772/785407549725736971/1400427714791473295 
-- [ ] testing without PATH variable ? with malloc failure ?
-- [ ] files deleted after tests
-
 ## Manual tests
 ```
 valgrind --leak-check=full --show-leak-kinds=all ./minishell
@@ -49,25 +39,7 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 |$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
 |$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
 |$ cat\|ls|Makefile  src [...]<br><br>$ |✅|0|
-
-## Last checks
-- [ ] git push to real repo and double check
-- [ ] norminette
-- [ ] valgrind
-
-## Functions
-microshell: kill chdir
-rl_clear_history
-read
-wait wait3 wait4
-sigaction sigemptyset sigaddset
-stat lstat fstat unlink
-opendir readdir closedir
-strerror isatty ttyname ttyslot ioctl
-getenv tcsetattr tcgetattr tgetent tgetflag
-tgetnum tgetstr tgoto tputs
-
-Last session: page 5/10 done
+|$ export|export PWD="..."<br>export ...="..."<br>$ |✅|0|
 
 ### Automated tests & CI
 

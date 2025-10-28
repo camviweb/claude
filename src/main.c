@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 21:09:05 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:12:37 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,11 @@ int	init_claude(t_claude *claude, char **env)
 
 void	free_claude(t_claude *claude)
 {
+	rl_clear_history();
 	if (claude->env)
-		free_env(claude->env);
+		ft_free(claude->env);
 }
 
-// TO DO: change return value to 0 or 1 if malloc error after updating tests
 int	convert_exit_code(t_claude *claude)
 {
 	if (claude->exit_code == MALLOC_ERR)
@@ -38,7 +38,6 @@ int	convert_exit_code(t_claude *claude)
 		return (claude->exit_code);
 }
 
-// for manual test: printf("(exit status = %d)", claude.exit_code);
 int	main(int argc, char **argv, char **env)
 {
 	char		*line;
