@@ -6,13 +6,14 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 00:14:33 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:24:53 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include <dirent.h>
 # include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
@@ -293,6 +294,28 @@ t_token				*free_tokens(t_token *head);
 // utils.c
 void				print_tokens(t_token *head);
 void				print_cmds(t_cmd *cmds);
+
+// wildcard_build.c
+int					count_expanded_args(char ***expanded, int argc);
+void				free_expanded_arrays(char ***expanded, int count);
+void				cleanup_old_argv(char **old_argv, int *old_sq, int *old_dq);
+
+// wildcard_cmd.c
+int					expand_wildcards_in_cmd(t_cmd *cmd, t_claude *claude);
+
+// wildcard_expand.c
+char				**expand_wildcard(char *pattern, t_claude *claude);
+int					build_new_argv(t_cmd *cmd, char ***exp, int argc,
+						t_claude *claude);
+
+// wildcard_match.c
+int					match_pattern(char *pattern, char *str);
+int					has_wildcard(char *str);
+void				sort_matches(char **matches, int count);
+
+// wildcard_scan.c
+int					count_matches(char *pattern);
+char				**get_matches(char *pattern, int count, t_claude *claude);
 
 // cmp.c
 int					ft_strcmp(const char *s1, const char *s2);

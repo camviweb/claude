@@ -468,7 +468,217 @@ false || echo $?
 (true && false) && echo $?
 (false || true) && echo $?
 
+# WILDCARDS - Basic expansion
+echo *
+ls *
+echo *.c
+echo *.md
+echo M*
+echo *file
+echo *ake*
+echo test*
+
+# WILDCARDS - No matches (pattern stays as-is)
+echo *.xyz
+echo *.nonexistent
+echo zzzz*
+ls *.zzz
+
+# WILDCARDS - Hidden files
+echo .*
+echo .g*
+ls .*
+
+# WILDCARDS - Quoted wildcards (should NOT expand)
+echo "*"
+echo '*.c'
+echo "*.md"
+ls "*"
+
+# WILDCARDS - Multiple wildcards
+echo * *
+echo *.c *.md
+echo M* *.md
+echo * *.md * M*
+
+# WILDCARDS - Mixed quoted and unquoted
+echo * "*.md"
+echo '*.c' *.md
+echo "*" * '*.c'
+
+# WILDCARDS - With pipes
+echo * | cat
+echo *.md | grep README
+ls * | wc -l
+echo M* | cat -e
+
+# WILDCARDS - With redirections
+echo * > /tmp/wildcard_test
+cat /tmp/wildcard_test
+echo *.md > /tmp/wildcard_md
+cat /tmp/wildcard_md
+ls * > /tmp/wildcard_ls
+echo hello > *.test
+
+# WILDCARDS - With logical operators
+echo * && echo success
+echo *.md && ls
+ls * && echo done
+echo *.xyz && echo should_work
+echo *.xyz || echo no_match
+
+# WILDCARDS - Complex patterns
+echo *e*
+echo *e
+echo e*
+echo *.
+echo *.*
+echo *a*e*
+
+# WILDCARDS - Edge cases
+echo **
+echo ***
+echo ****
+echo *******file
+echo Ma*file
+
+# WILDCARDS - With commands that fail
+cat *.nonexistent
+ls *.zzz
+cat *.xyz
+
+# WILDCARDS - Empty directory behavior (will pass in current dir)
+echo *
+
+# WILDCARDS - With spaces in results
+echo * * *
+
+# WILDCARDS - Single character before/after
+echo *d
+echo M*e
+
+# WILDCARDS - Only asterisk
+*
+echo *hello
+*echo
+
+# WILDCARDS - In different contexts
+/bin/echo *
+/bin/ls *.md
+pwd && echo *
+
+# WILDCARDS - With parentheses
+(echo *)
+(ls *.md)
+(echo * && ls)
+
+# WILDCARDS - Sorting (alphabetical)
+echo *
+
+# WILDCARDS - With existing echo test conflict
+echo '*'
+
+# WILDCARDS - Start and end patterns
+echo *e
+echo M*
+echo *.md
+echo *.*
+
+# WILDCARDS - With cat and existing files
+cat M*
+cat *.md
+
+# WILDCARDS - Pattern at start of command (should fail/expand)
+*.md
+
+# WILDCARDS - Empty expansion in subshell
+(echo *.nonexistent)
+
+# WILDCARDS - With exit codes
+echo * && echo $?
+echo *.xyz && echo $?
+
+# WILDCARDS - Consecutive asterisks (same as one)
+echo *
+echo **
+echo ***
+
 # LOGICAL OPERATORS
 &&
 ||
 ls &&
+
+# MINISHELL MAP
+*
+echo *
+echo D*
+echo *Z
+echo *t hola
+echo *t
+echo hola*hola *
+pwd || ls && echo hola
+pwd || ls || echo hola
+ls || <
+ls && <
+cat | echo || ls
+cat | echo && ls
+ls || cat | echo
+ls && cat | echo
+( ( ls ) )
+( ( ) ls )
+( ( ls&&pwd ) )
+( ( ls ) &&pwd )
+(ls && ( ( pwd ) ) )
+(ls && pwd) > hola
+cat hola
+> hola ls && pwd
+> hola (ls && pwd)
+(> pwd)
+ls
+(< pwd)
+ls
+(< pwd)
+( ( ( ( ( pwd) ) ) ) )
+() pwd
+> pwd (ls)
+(ls||pwd)&&(ls||pwd)
+(lss||pwd)&&(lss||pwd)
+(lss&&pwd)&&(lss&&pwd)
+(ls && pwd | wc) > hola
+cat hola
+(ls && pwd | wc) > hola
+(ls && pwd | wc) > hola
+cat hola
+(ls && pwd | wc) >> hola
+echo hey&&(ls && pwd | wc) > hola
+cat hola
+(pwd | wc) < hola
+(ls && pwd | wc) < hola
+(ls -z || pwd | wc) < hola
+echo hey > hola
+(pwd | wc) < hola
+echo hey > hola
+(ls && pwd | wc) < hola
+echo hey > hola
+(ls -z || pwd | wc) < hola
+(ls -z || pwd && ls)
+ls || (cat Makefile|grep srcs) && (pwd|wc)
+ls -z && (ls) && (pwd)
+(ls > Docs/hey && pwd) > hola
+cat hola
+cat Docs/hey
+ls > Docs/hey && pwd > hola
+cat hola
+cat Docs/hey
+cd ../.. && pwd && pwd
+(cd ../.. && pwd) && pwd
+ls -z || cd ../../..&&pwd
+pwd
+ls -z || (cd ../../..&&pwd)
+pwd
+ls *
+ls *.*
+ls *.hola
+cat M*le
+cat M*ee
+cat Make*file

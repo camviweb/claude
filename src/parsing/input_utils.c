@@ -26,6 +26,8 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 		i++;
 	}
 	remove_empty_unquoted(cmd);
+	if (expand_wildcards_in_cmd(cmd, claude))
+		return (1);
 	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
 		return (1);
 	if (cmd->outfile && !cmd->outfile_s_quoted)
