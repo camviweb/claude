@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 19:12:58 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 17:49:00 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:13:03 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,6 @@ int	is_builtin(char *cmd)
 	return (0);
 }
 
-// TO DO: change return value
-// for test : printf("in builtin\n");
 int	exec_builtin(t_cmd *command, t_claude *claude)
 {
 	char	*cmd;
@@ -42,5 +40,4 @@ int	exec_builtin(t_cmd *command, t_claude *claude)
 		return (exec_unset(command, claude));
 	else
 		return (exec_cd(command, claude));
-	return (SUCCESS);
 }
