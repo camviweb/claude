@@ -29,6 +29,7 @@
 # define GENERAL_ERR 1
 # define SYNTAX_ERR 2
 # define MALLOC_ERR 3
+# define OK 4
 # define NOTFOUND_ERR 127
 
 # ifndef PATH_MAX
@@ -112,6 +113,26 @@ typedef struct s_ast
 	struct s_ast	*right;
 }					t_ast;
 
+// cd_utils.c
+void				print_cd_error(char *path);
+int					get_path(char **path, t_cmd *cmd, char *old_pwd,
+						t_claude *claude);
+
+// cd.c
+int					get_home_path(char **path, t_claude *claude);
+int					change_dir(char *path, char *old_pwd);
+int					update_old_pwd(char *old_pwd, t_claude *claude);
+int					update_pwd(t_claude *claude);
+int					exec_cd(t_cmd *cmd, t_claude *claude);
+
+// echo.c
+int					is_n_flag(char *str);
+int					exec_echo(t_cmd *cmd);
+
+// env_utils.c
+int					find_env_var(char *name, char **env);
+int					is_valid_var_name(char *name);
+
 // env.c
 int					exec_env(t_claude *claude);
 
@@ -123,8 +144,34 @@ int					exec_builtin(t_cmd *command, t_claude *claude);
 int					is_valid_arg(char *arg);
 int					exec_exit(t_cmd *cmd, t_claude *claude);
 
+// export_utils.c
+void				print_export_error(char *arg);
+char				*create_env_var(char *name, char *val);
+int					replace_env_var(char *new, int i, t_claude *claude);
+int					add_env_var(char *new, t_claude *claude);
+char				**reallocate_env_and_add(char *var, char **env);
+
+// export.c
+int					extract_var_name_and_val(char *arg, char **var_name,
+						char **var_val);
+int					set_env_var(char *name, char *val, t_claude *claude);
+int					export_argv(char *arg, t_claude *claude);
+int					print_sorted_env(char **env, t_claude *claude);
+int					exec_export(t_cmd *cmd, t_claude *claude);
+
+// print_export.c
+void				sort_env_var(char **env, int count);
+char				**sort_env(char **env, t_claude *claude);
+void				print_sorted_env_var(char *var);
+
 // pwd.c
 int					exec_pwd(void);
+
+// unset.c
+char				**reallocate_env_and_remove(int index, char **env);
+int					unset_env_var(char *name, t_claude *claude);
+char				*create_var_name(char *name);
+int					exec_unset(t_cmd *cmd, t_claude *claude);
 
 // expand.c
 int					replace_var(char *str, int i, t_expansion *ctx,
@@ -140,8 +187,7 @@ char				*get_var_val(char *var_name, t_claude *claude);
 char				*get_var_name(char *str, int i, t_claude *claude);
 
 // utils.c
-void				free_env(char **env);
-int					count_env(char **env);
+int					count_strarr(char **arr);
 char				**copy_env(char **env, t_claude *claude);
 int					calculate_expanded_var_len(char *str, int i, int *len,
 						t_claude *claude);

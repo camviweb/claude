@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:48:19 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 19:12:38 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:13:37 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	exit(GENERAL_ERR);
 }
 
-// TO DO: change return value
 int	wait_for_children(t_pipeline *ctx)
 {
 	int	status;

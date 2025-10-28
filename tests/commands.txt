@@ -53,6 +53,58 @@ $?$?
 '$HOMEdskjhfkdshfsd'
 $DONTEXIST
 $HOMEdskjhfkdshfsd
+?$HOME
+
+# EXPORT/UNSET
+export =
+export ?=2
+export 9HOLA=
+unset 9HOLA
+export HOL@=bonjour
+export HOLA-=bonjour
+export HO-LA=bonjour
+export HOL.A=bonjour
+export HOL}A=bonjour
+export HOL{A=bonjour
+export HO*LA=bonjour
+export HO#LA=bonjour
+export HO@LA=bonjour
+export HOLA=bonjour
+export           HOLA=bonjour
+unset HOLA
+unset HOLA
+export HOLA9=bonjour
+unset HOLA9
+export _HOLA=bonjour
+unset _HOLA
+export ___HOLA=bonjour
+export _HO_LA_=bonjour
+unset HOL@
+unset HOLA-
+unset HO-LA
+unset HOL.A
+unset HOL+A
+unset HOL=A
+unset HOL-A
+unset HOL}A
+unset HOL{A
+unset HO*LA
+unset HO#LA
+unset HO@LA
+unset _HOLA
+unset HOL_A
+unset HOLA_
+unset unset
+unset HOL?A HOL.A
+
+# CD
+cd
+cd src obj
+cd "src"
+cd 'src'
+cd sr
+cd Makefile
+cd $HOME $HOME
 
 # ECHO
 echo
@@ -128,8 +180,6 @@ pwd hola que tal
 pwd -- p
 pwd ls
 pwd ls env
-
-# CD
 
 # PIPES
 ls -l | wc
@@ -245,11 +295,57 @@ echo <hello <bonjour
 cat <pwd
 cat <srcs/pwd
 
+> bonjour echo hola bonjour
+cat bonjour
+
 # EXIT
 exit
 exit exit
 exit hola
 exit 42
+exit 000042
+exit 666
+exit -666 666
+exit hola 666
+exit 666 666 666 666
+exit 666 hola 666
+exit hola 666 666
+exit 259
+exit -4
+exit -42
+exit -0000042
+exit -259
+exit -666
+exit +666
+exit 0
+exit +0
+exit -0
+exit +42
+exit -42 -43
+ls | exit
+ls | exit 42
+exit | ls
+
+echo hola > bonjour
+exit | cat -e bonjour 
+cat -e bonjour | exit
+
+exit "666"
+exit '666'
+exit '-666'
+exit '+666'
+exit "-666"
+exit "+666"
+exit --666
+exit ++++666
+exit ++++++0
+exit ------0
+exit '"666"'
+exit "'666'"
+exit '----666'
+exit "++++666"
+exit 9223372036854775807
+exit -9223372036854775808
 
 # LOGICAL OPERATORS (AND &&)
 true && echo success
@@ -301,6 +397,7 @@ pwd && ls || echo hola
 (echo a || echo b)
 (true && echo inside)
 (false || echo inside)
+ls && (ls)
 
 # PARENTHESES WITH && (priority)
 (echo a) && echo b

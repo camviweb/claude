@@ -16,10 +16,18 @@ else
 endif
 
 SRC		=$(addprefix $(SRCD), main.c \
+								builtin/cd_utils.c \
+								builtin/cd.c \
+								builtin/echo.c \
+								builtin/env_utils.c \
 								builtin/env.c \
 								builtin/exec.c \
 								builtin/exit.c \
+								builtin/export_utils.c \
+								builtin/export.c \
+								builtin/print_export.c \
 								builtin/pwd.c \
+								builtin/unset.c \
 								env/expand.c \
 								env/getter.c \
 								env/utils.c \
