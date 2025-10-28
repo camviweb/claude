@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 11:24:53 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/10/28 11:58:57 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,9 @@ typedef struct s_ast
 	struct s_ast	*left;
 	struct s_ast	*right;
 }					t_ast;
+
+// Global variable for signal handling
+extern volatile sig_atomic_t	g_signal;
 
 // cd_utils.c
 void				print_cd_error(char *path);
@@ -219,6 +222,12 @@ int					read_heredoc(t_cmd *cmd, int in_fd, t_claude *claude);
 int					handle_heredoc(t_cmd *cmd, t_claude *claude);
 int					setup_input_redirection(t_cmd *cmd, t_claude *claude);
 int					setup_output_redirection(t_cmd *cmd);
+
+// signals.c
+void				handle_sigint(int sig);
+void				setup_signals(void);
+void				reset_signals_for_child(void);
+void				ignore_signals_in_parent(void);
 
 // utils.c
 int					count_cmds(t_cmd *cmds);
@@ -358,7 +367,6 @@ int					ft_strlen(char *str);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 
 // main.c
-void				handle_signint(int signum);
 int					init_claude(t_claude *claude, char **env);
 void				free_claude(t_claude *claude);
 int					convert_exit_code(t_claude *claude);

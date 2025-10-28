@@ -18,6 +18,7 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	char	*executable;
 	int		error;
 
+	reset_signals_for_child();
 	error = setup_child_redirections(cmd, claude);
 	if (error)
 		exit(error);
@@ -40,21 +41,41 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	exit(GENERAL_ERR);
 }
 
+static int	handle_child_status(int status)
+{
+	int	exit_code;
+
+	exit_code = 0;
+	if (WIFEXITED(status))
+		exit_code = WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		exit_code = 128 + WTERMSIG(status);
+		if (WTERMSIG(status) == SIGINT)
+			write(1, "\n", 1);
+		else if (WTERMSIG(status) == SIGQUIT)
+			ft_putstr_fd("Quit (core dumped)\n", 2);
+	}
+	return (exit_code);
+}
+
 int	wait_for_children(t_pipeline *ctx)
 {
 	int	status;
+	int	last_status;
 	int	i;
 
 	i = 0;
+	last_status = 0;
 	while (i < ctx->cmd_count)
 	{
 		waitpid(ctx->pids[i], &status, 0);
+		if (i == ctx->cmd_count - 1)
+			last_status = handle_child_status(status);
 		i++;
 	}
 	free(ctx->pids);
-	if (WIFEXITED(status))
-		return (WEXITSTATUS(status));
-	return (status);
+	return (last_status);
 }
 
 int	setup_child_redirections(t_cmd *cmd, t_claude *claude)
