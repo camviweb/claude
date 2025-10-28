@@ -42,11 +42,11 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/redirection.c \
 								parsing/token.c \
 								parsing/utils.c \
-								parsing/wildcard/wildcard_match.c \
-								parsing/wildcard/wildcard_scan.c \
-								parsing/wildcard/wildcard_expand.c \
 								parsing/wildcard/wildcard_build.c \
 								parsing/wildcard/wildcard_cmd.c \
+								parsing/wildcard/wildcard_expand.c \
+								parsing/wildcard/wildcard_match.c \
+								parsing/wildcard/wildcard_scan.c \
 								utils/cmp.c \
 								utils/convert.c \
 								utils/cpy.c \

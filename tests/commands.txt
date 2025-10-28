@@ -519,20 +519,14 @@ echo *Z
 echo *t hola
 echo *t
 echo hola*hola *
-# cd *
 pwd || ls && echo hola
 pwd || ls || echo hola
-# ls || export ""
-# export "" || ls
-# ls && export ""
-# export "" && ls
 ls || <
 ls && <
 cat | echo || ls
 cat | echo && ls
 ls || cat | echo
 ls && cat | echo
-# export "" && unset ""
 ( ( ls ) )
 ( ( ) ls )
 ( ( ls&&pwd ) )
