@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 20:47:51 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 18:02:32 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/01 20:13:51 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,26 @@ int	is_valid_arg(char *arg)
 	int	i;
 
 	i = 0;
+	if (is_overflow(arg))
+		return (0);
+	while ((arg[i] > 8 && arg[i] < 14) || arg[i] == 32)
+		i++;
 	if (arg[i] == '+' || arg[i] == '-')
 		i++;
 	if (!arg[i])
 		return (0);
-	while (arg[i])
-	{
-		if (!ft_isdigit(arg[i]))
-			return (0);
+	while (arg[i] && ft_isdigit(arg[i]))
 		i++;
-	}
+	while ((arg[i] > 8 && arg[i] < 14) || arg[i] == 32)
+		i++;
+	if (arg[i] != '\0')
+		return (0);
 	return (1);
 }
 
 int	exec_exit(t_cmd *cmd, t_claude *claude)
 {
-	int	code;
+	long long	code;
 
 	if (isatty(0) && isatty(1))
 		ft_putstr_fd("exit\n", 1);
@@ -50,6 +54,7 @@ int	exec_exit(t_cmd *cmd, t_claude *claude)
 		print_err("exit", "too many arguments");
 		return (GENERAL_ERR);
 	}
-	code = ft_atoi(cmd->argv[1]);
-	exit(code % 256);
+	code = ft_atoll(cmd->argv[1]);
+	code = ((code % 256) + 256) % 256;
+	exit(code);
 }

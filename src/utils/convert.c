@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 00:26:40 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/26 00:30:02 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/01 20:14:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,39 @@ char	*ft_itoa(int n)
 	return (new);
 }
 
-int	ft_atoi(const char *str)
+int	is_overflow(const char *str)
 {
-	int	i;
-	int	nb;
-	int	sign;
+	int					i;
+	unsigned long long	nb;
+	unsigned long long	limit;
+
+	i = 0;
+	nb = 0;
+	limit = 9223372036854775807ULL;
+	while ((str[i] > 8 && str[i] < 14) || str[i] == 32)
+		i++;
+	if (str[i] == '+')
+		i++;
+	else if (str[i] == '-')
+	{
+		limit = 9223372036854775808ULL;
+		i++;
+	}
+	while (str[i] && str[i] >= '0' && str[i] <= '9')
+	{
+		if (nb > (limit - (str[i] - '0')) / 10)
+			return (GENERAL_ERR);
+		nb = nb * 10 + (str[i] - '0');
+		i++;
+	}
+	return (SUCCESS);
+}
+
+long long	ft_atoll(const char *str)
+{
+	int					i;
+	unsigned long long	nb;
+	int					sign;
 
 	i = 0;
 	nb = 0;
