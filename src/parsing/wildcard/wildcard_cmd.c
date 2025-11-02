@@ -90,9 +90,9 @@ int	expand_wildcards_in_cmd(t_cmd *cmd, t_claude *claude)
 	char	***expanded;
 	int		argc;
 
-	old_argv = cmd->argv;
 	if (!need_wildcard_expansion(cmd))
 		return (SUCCESS);
+	old_argv = cmd->argv;
 	argc = 0;
 	while (old_argv[argc])
 		argc++;

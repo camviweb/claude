@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 16:50:06 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 19:00:14 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 22:27:05 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@ static int	has_quote(char *str)
 	return (0);
 }
 
-// NOTE: has to return "-1" when malloc error
-// AND subfunctions will print the message
 int	calculate_wo_quote_len(char *str)
 {
 	int		i;
@@ -99,8 +97,11 @@ int	quote_remover(t_cmd *cmd, t_claude *claude)
 	if (cmd->outfile && has_quote(cmd->outfile) && remove_quote(&cmd->outfile,
 			claude))
 		return (1);
-	if (cmd->heredoc_delim && has_quote(cmd->heredoc_delim)
-		&& cmd->heredoc_quoted++ && remove_quote(&cmd->outfile, claude))
-		return (1);
+	if (cmd->heredoc_delim && has_quote(cmd->heredoc_delim))
+	{
+		cmd->heredoc_quoted++;
+		if (remove_quote(&cmd->heredoc_delim, claude))
+			return (1);
+	}
 	return (0);
 }

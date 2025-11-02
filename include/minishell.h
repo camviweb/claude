@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 18:38:49 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 21:43:44 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -241,14 +241,12 @@ int								reset_redirections(int stdin, int stdout);
 // argv.c
 void							copy_argv(char **new_argv, t_cmd *cmd);
 int								reallocate_argv(int count, char ***new_argv);
-void							update_cmd_argv(t_cmd *cmd, char **new_argv);
 void							remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
 void							init_cmd(t_cmd *cmd);
 t_cmd							*create_cmd(void);
 void							add_cmd(t_cmd **cmd, t_cmd *new);
-void							free_cmd_argv(t_cmd *cmd);
 t_cmd							*free_cmds(t_cmd *cmds);
 
 // input_utils.c

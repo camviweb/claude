@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 12:09:22 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 18:48:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 21:40:47 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,17 +32,13 @@ int	reallocate_argv(int count, char ***new_argv)
 	return (1);
 }
 
-void	update_cmd_argv(t_cmd *cmd, char **new_argv)
-{
-	free(cmd->argv);
-	cmd->argv = new_argv;
-}
-
 void	remove_empty_unquoted(t_cmd *cmd)
 {
 	int	i;
+	int	j;
 
 	i = 0;
+	j = 0;
 	while (cmd->argv[i])
 	{
 		if (cmd->argv[i][0] == '\0')
@@ -50,6 +46,11 @@ void	remove_empty_unquoted(t_cmd *cmd)
 			free(cmd->argv[i]);
 			cmd->argv[i] = NULL;
 		}
+		else
+		{
+			cmd->argv[j++] = cmd->argv[i];
+		}
 		i++;
 	}
+	cmd->argv[j] = NULL;
 }

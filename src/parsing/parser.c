@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 18:49:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 21:22:21 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), free(new_argv), NULL);
 	new_argv[count + 1] = NULL;
-	update_cmd_argv(cmd, new_argv);
+	free(cmd->argv);
+	cmd->argv = new_argv;
 	return (tokens->next);
 }
 
