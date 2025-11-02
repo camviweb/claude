@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 11:17:50 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 16:28:13 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ int	process_input(char *line, t_claude *claude)
 		return (-1);
 	if (!tokens)
 		return (1);
+	// print_tokens(tokens);
 	if (has_logical_operators(tokens))
 		return (process_logical(tokens, claude));
 	return (process_simple(tokens, claude));

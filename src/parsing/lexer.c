@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 12:29:22 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:58:52 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	skip_space_in_quote(char *line, int i, int len)
 {
 	char	quote;
-	
+
 	quote = line[i + len];
 	len++;
 	while (line[i + len] && line[i + len] != quote)
@@ -40,7 +40,7 @@ int	add_word(t_token **head, char *line, int i)
 	word = ft_substr(line, i, len);
 	if (!word)
 		return (-1);
-	new = create_token(WORD, word, 0);
+	new = create_token(WORD, word);
 	free(word);
 	if (!new)
 		return (-1);

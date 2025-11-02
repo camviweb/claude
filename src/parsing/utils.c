@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 16:32:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:49:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@ void	print_tokens(t_token *head)
 	tmp = head;
 	while (tmp)
 	{
-		printf("type = %d, val = %s, was_single_quote = %d\n", tmp->type,
-			tmp->val, tmp->was_single_quote);
+		printf("type = %d, val = %s\n", tmp->type, tmp->val);
 		tmp = tmp->next;
 	}
 }

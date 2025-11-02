@@ -49,6 +49,8 @@ SRC		=$(addprefix $(SRCD), main.c \
 								parsing/lexer_utils.c \
 								parsing/lexer.c \
 								parsing/parser.c \
+								parsing/quote_utils.c \
+								parsing/quote.c \
 								parsing/redirection.c \
 								parsing/token.c \
 								parsing/utils.c \

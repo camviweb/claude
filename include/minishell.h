@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 16:40:48 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:38:49 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,24 +61,18 @@ typedef struct s_token
 {
 	t_token_type				type;
 	char						*val;
-	int							was_single_quote;
-	int							was_double_quote;
 	struct s_token				*next;
 }								t_token;
 
 typedef struct s_cmd
 {
 	char						**argv;
-	int							*argv_s_quoted;
-	int							*argv_d_quoted;
 	char						*infile;
-	int							infile_s_quoted;
 	int							input_fd;
 	char						*outfile;
-	int							outfile_s_quoted;
 	int							output_fd;
 	char						*heredoc_delim;
-	int							heredoc_s_quoted;
+	int							heredoc_quoted;
 	int							append;
 	struct s_cmd				*next;
 }								t_cmd;
@@ -245,12 +239,9 @@ int								setup_child(t_pipeline *ctx, int i);
 int								reset_redirections(int stdin, int stdout);
 
 // argv.c
-void							copy_argv(char **new_argv, int *new_s_quoted,
-									int *new_quoted, t_cmd *cmd);
-int								reallocate_argv(int count, char ***new_argv,
-									int **new_s_quoted, int **new_quoted);
-void							update_cmd_argv(t_cmd *cmd, char **new_argv,
-									int *new_s_quoted, int *new_quoted);
+void							copy_argv(char **new_argv, t_cmd *cmd);
+int								reallocate_argv(int count, char ***new_argv);
+void							update_cmd_argv(t_cmd *cmd, char **new_argv);
 void							remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
@@ -304,9 +295,18 @@ t_token							*populate_cmd(t_token *tokens, t_cmd *cmd,
 int								check_pipe(t_token *tokens);
 t_cmd							*parser(t_token *tokens, t_claude *claude);
 
+// quote_utils.c
+void							populate_wo_quote_str(char *str,
+									char *wo_quote);
+
+// quote.c
+int								calculate_wo_quote_len(char *str);
+char							*remove_quote_from_str(char *str);
+int								remove_quote(char **str, t_claude *claude);
+int								quote_remover(t_cmd *cmd, t_claude *claude);
+
 // token.c
-t_token							*create_token(t_token_type type, char *val,
-									int was_single_quote);
+t_token							*create_token(t_token_type type, char *val);
 void							add_token(t_token **head, t_token *new);
 t_token							*free_tokens(t_token *head);
 

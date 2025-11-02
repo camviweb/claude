@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ast_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/02 18:27:07 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,9 @@ t_token	*copy_tokens_until(t_token *start, t_token *end)
 	head = NULL;
 	while (start && start != end)
 	{
-		new = create_token(start->type, start->val, start->was_single_quote);
+		new = create_token(start->type, start->val);
 		if (!new)
 			return (free_tokens(head));
-		new->was_double_quote = start->was_double_quote;
 		add_token(&head, new);
 		start = start->next;
 	}

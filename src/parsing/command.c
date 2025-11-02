@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 00:34:31 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:50:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,11 @@
 void	init_cmd(t_cmd *cmd)
 {
 	cmd->infile = NULL;
-	cmd->infile_s_quoted = 0;
 	cmd->input_fd = 0;
 	cmd->outfile = NULL;
-	cmd->outfile_s_quoted = 0;
 	cmd->output_fd = 1;
 	cmd->heredoc_delim = NULL;
-	cmd->heredoc_s_quoted = 0;
+	cmd->heredoc_quoted = 0;
 	cmd->append = 0;
 	cmd->next = NULL;
 }
@@ -37,14 +35,6 @@ t_cmd	*create_cmd(void)
 	if (!new->argv)
 		return (free(new), NULL);
 	new->argv[0] = NULL;
-	new->argv_s_quoted = malloc(sizeof(int));
-	if (!new->argv_s_quoted)
-		return (free(new->argv), free(new), NULL);
-	new->argv_s_quoted[0] = 0;
-	new->argv_d_quoted = malloc(sizeof(int));
-	if (!new->argv_d_quoted)
-		return (free(new->argv_s_quoted), free(new->argv), free(new), NULL);
-	new->argv_d_quoted[0] = 0;
 	init_cmd(new);
 	return (new);
 }
@@ -69,8 +59,6 @@ void	free_cmd_argv(t_cmd *cmd)
 	if (!cmd->argv)
 		return ;
 	ft_free(cmd->argv);
-	free(cmd->argv_s_quoted);
-	free(cmd->argv_d_quoted);
 }
 
 t_cmd	*free_cmds(t_cmd *cmds)

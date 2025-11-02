@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/02 18:26:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,28 @@
 t_token	*create_redirect_token(char *line, int i)
 {
 	if (line[i] == '>' && line[i + 1] && line[i + 1] == '>')
-		return (create_token(APPEND, ">>", 0));
+		return (create_token(APPEND, ">>"));
 	else if (line[i] == '>')
-		return (create_token(OUTPUT, ">", 0));
+		return (create_token(OUTPUT, ">"));
 	else if (line[i] == '<' && line[i + 1] && line[i + 1] == '<')
-		return (create_token(HEREDOC, "<<", 0));
+		return (create_token(HEREDOC, "<<"));
 	else if (line[i] == '<')
-		return (create_token(INPUT, "<", 0));
+		return (create_token(INPUT, "<"));
 	return (NULL);
 }
 
 t_token	*create_logic_token(char *line, int i)
 {
 	if (line[i] == '&' && line[i + 1] && line[i + 1] == '&')
-		return (create_token(AND, "&&", 0));
+		return (create_token(AND, "&&"));
 	else if (line[i] == '|' && line[i + 1] && line[i + 1] == '|')
-		return (create_token(OR, "||", 0));
+		return (create_token(OR, "||"));
 	else if (line[i] == '|')
-		return (create_token(PIPE, "|", 0));
+		return (create_token(PIPE, "|"));
 	else if (line[i] == '(')
-		return (create_token(LPAREN, "(", 0));
+		return (create_token(LPAREN, "("));
 	else if (line[i] == ')')
-		return (create_token(RPAREN, ")", 0));
+		return (create_token(RPAREN, ")"));
 	return (NULL);
 }
 

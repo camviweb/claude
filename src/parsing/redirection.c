@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/24 21:14:52 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 19:06:43 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,8 @@ t_token	*process_input_redirection(t_token *tokens, t_cmd *cmd,
 	if (!cmd->infile)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	cmd->infile_s_quoted = tokens->was_single_quote;
 	cmd->heredoc_delim = NULL;
-	cmd->heredoc_s_quoted = 0;
+	cmd->heredoc_quoted = 0;
 	tokens = tokens->next;
 	return (tokens);
 }
@@ -58,9 +57,7 @@ t_token	*process_heredoc(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!cmd->heredoc_delim)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	cmd->heredoc_s_quoted = tokens->was_single_quote;
 	cmd->infile = NULL;
-	cmd->infile_s_quoted = 0;
 	tokens = tokens->next;
 	return (tokens);
 }
@@ -89,7 +86,6 @@ t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 	if (!cmd->outfile)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	cmd->outfile_s_quoted = tokens->was_single_quote;
 	cmd->append = 0;
 	tokens = tokens->next;
 	return (tokens);
@@ -118,7 +114,6 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	if (!cmd->outfile)
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	cmd->outfile_s_quoted = tokens->was_single_quote;
 	cmd->append = 1;
 	return (tokens->next);
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 00:00:00 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 00:00:00 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:42:47 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	process_heredoc_input(char *line, t_cmd *cmd, int in_fd, t_claude *claude)
 {
 	char	*expanded;
 
-	if (!cmd->heredoc_s_quoted)
+	if (!cmd->heredoc_quoted)
 	{
 		expanded = expand_str(line, claude);
 		if (!expanded)

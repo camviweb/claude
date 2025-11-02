@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 00:00:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/11/02 16:41:03 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:58:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ char	**create_single_result(char *arg, t_claude *claude)
 
 	result = malloc(sizeof(char *) * 2);
 	if (!result)
-		return (claude->exit_code = MALLOC_ERR,
-			print_err("malloc", "memory exhausted"), NULL);
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	result[0] = ft_strdup(arg);
 	if (!result[0])
 		return (free(result), claude->exit_code = MALLOC_ERR,
@@ -52,8 +52,8 @@ static int	expand_each_arg(char ***exp, t_cmd *cmd, t_claude *claude)
 
 int	has_unquoted_wildcard(char *str)
 {
-	int	i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
 	quote = 0;
@@ -98,8 +98,8 @@ int	expand_wildcards_in_cmd(t_cmd *cmd, t_claude *claude)
 		argc++;
 	expanded = malloc(sizeof(char **) * argc);
 	if (!expanded)
-		return (claude->exit_code = MALLOC_ERR,
-			print_err("malloc", "memory exhausted"), 1);
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), 1);
 	if (!expand_each_arg(expanded, cmd, claude))
 		return (free(expanded), 1);
 	if (!build_new_argv(cmd, expanded, argc, claude))
