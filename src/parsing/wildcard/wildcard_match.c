@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   wildcard_match.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 00:00:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/27 00:00:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/02 16:08:16 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,20 +26,6 @@ int	match_pattern(char *pattern, char *str)
 	}
 	if (*pattern == *str)
 		return (match_pattern(pattern + 1, str + 1));
-	return (0);
-}
-
-int	has_wildcard(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (str[i] == '*')
-			return (1);
-		i++;
-	}
 	return (0);
 }
 

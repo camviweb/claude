@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 12:27:58 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 16:40:48 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -314,14 +314,45 @@ t_token							*free_tokens(t_token *head);
 void							print_tokens(t_token *head);
 void							print_cmds(t_cmd *cmds);
 
+// ast_build.c
+t_ast							*parse_expression(t_token *tokens,
+									t_claude *claude);
+t_ast							*build_ast(t_token *tokens, t_claude *claude);
+
+// ast_exec.c
+int								execute_pipeline_ast(t_cmd *pipeline,
+									t_claude *claude);
+int								execute_ast(t_ast *ast, t_claude *claude);
+
+// ast_parse.c
+t_ast							*create_binary_node(t_ast *left, t_ast *right,
+									t_token *op_pos);
+int								handle_parse_error(t_token *left,
+									t_token *right, t_claude *cl);
+t_token							*copy_tokens_until(t_token *start,
+									t_token *end);
+t_ast							*parse_pipeline(t_token *tokens,
+									t_claude *claude);
+t_ast							*parse_parentheses(t_token *tokens,
+									t_claude *claude);
+
+// ast_utils.c
+t_ast							*create_ast_node(t_ast_type type);
+t_ast							*create_ast_pipeline(t_cmd *pipeline);
+void							free_ast(t_ast *ast);
+t_token							*skip_to_matching_paren(t_token *tokens);
+t_token							*find_operator(t_token *tokens,
+									t_token_type op_type);
+
 // wildcard_build.c
 int								count_expanded_args(char ***expanded, int argc);
 void							free_expanded_arrays(char ***expanded,
 									int count);
-void							cleanup_old_argv(char **old_argv, int *old_sq,
-									int *old_dq);
 
 // wildcard_cmd.c
+char							**create_single_result(char *arg,
+									t_claude *claude);
+int								has_unquoted_wildcard(char *str);
 int								expand_wildcards_in_cmd(t_cmd *cmd,
 									t_claude *claude);
 
@@ -333,7 +364,6 @@ int								build_new_argv(t_cmd *cmd, char ***exp,
 
 // wildcard_match.c
 int								match_pattern(char *pattern, char *str);
-int								has_wildcard(char *str);
 void							sort_matches(char **matches, int count);
 
 // wildcard_scan.c
@@ -389,35 +419,5 @@ char							*ft_substr(char const *s, unsigned int start,
 int								init_claude(t_claude *claude, char **env);
 void							free_claude(t_claude *claude);
 int								convert_exit_code(t_claude *claude);
-
-// ast_build.c
-t_ast							*parse_expression(t_token *tokens,
-									t_claude *claude);
-t_ast							*build_ast(t_token *tokens, t_claude *claude);
-
-// ast_exec.c
-int								execute_pipeline_ast(t_cmd *pipeline,
-									t_claude *claude);
-int								execute_ast(t_ast *ast, t_claude *claude);
-
-// ast_parse.c
-t_ast							*create_binary_node(t_ast *left, t_ast *right,
-									t_token *op_pos);
-int								handle_parse_error(t_token *left,
-									t_token *right, t_claude *cl);
-t_token							*copy_tokens_until(t_token *start,
-									t_token *end);
-t_ast							*parse_pipeline(t_token *tokens,
-									t_claude *claude);
-t_ast							*parse_parentheses(t_token *tokens,
-									t_claude *claude);
-
-// ast_utils.c
-t_ast							*create_ast_node(t_ast_type type);
-t_ast							*create_ast_pipeline(t_cmd *pipeline);
-void							free_ast(t_ast *ast);
-t_token							*skip_to_matching_paren(t_token *tokens);
-t_token							*find_operator(t_token *tokens,
-									t_token_type op_type);
 
 #endif
