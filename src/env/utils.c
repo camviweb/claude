@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:26:07 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 00:34:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 12:56:13 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,11 +89,11 @@ int	calculate_expanded_len(char *str, t_claude *claude)
 	quote = 0;
 	while (str[i])
 	{
-		if ((str[i] == '\'' || str[i] == '\"') && !quote)
-			quote = str[i];
-		else if (str[i] == quote)
+		if (is_quote(str[i]) && !quote)
+			quote = str[i++];	
+		else if (str[i] == quote && i++)
 			quote = 0;
-		if (str[i] == '$' && quote != '\'')
+		else if (str[i] == '$' && quote != '\'')
 			i = calculate_expanded_var_len(str, i, &len, claude);
 		else
 		{

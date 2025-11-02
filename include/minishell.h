@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/01 20:02:30 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 12:27:58 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -279,7 +279,7 @@ int								check_syntax(char *line, t_claude *claude);
 int								has_logical_operators(t_token *tokens);
 
 // lexer.c
-int								add_quote(t_token **head, char *line, int i);
+int								skip_space_in_quote(char *line, int i, int len);
 int								add_word(t_token **head, char *line, int i);
 int								add_special(t_token **head, char *line, int i);
 t_token							*lexer(char *line, t_claude *claude);

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 23:22:16 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 12:59:18 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,11 @@ int	populate_expanded_str(char *str, char *expanded, t_claude *claude)
 	ctx.j = &j;
 	while (str[i])
 	{
-		if ((str[i] == '\'' || str[i] == '\"') && !quote)
-			quote = str[i];
-		else if (str[i] == quote)
+		if (is_quote(str[i]) && !quote)
+			quote = str[i++];
+		else if (str[i] == quote && i++)
 			quote = 0;
-		if (str[i] == '$' && quote != '\'')
+		else if (str[i] == '$' && quote != '\'')
 			i = replace_var(str, i, &ctx, claude);
 		else
 			expanded[j++] = str[i++];
