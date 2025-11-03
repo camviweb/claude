@@ -62,6 +62,8 @@ echo "'"h'o'la"'"
 "e"'c'ho 'b'"o"nj"o"'u'r
 ec"ho"
 ech'ho'
+&
+&!
 
 # BINARY
 /bin/echo

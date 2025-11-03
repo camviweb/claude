@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/11/02 18:27:07 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:49:09 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,6 @@ t_ast	*create_binary_node(t_ast *left, t_ast *right, t_token *op_pos)
 	return (node);
 }
 
-int	handle_parse_error(t_token *left, t_token *right, t_claude *cl)
-{
-	free_tokens(left);
-	free_tokens(right);
-	cl->exit_code = MALLOC_ERR;
-	print_err("malloc", "memory exhausted");
-	return (1);
-}
-
 t_token	*copy_tokens_until(t_token *start, t_token *end)
 {
 	t_token	*head;
@@ -46,7 +37,8 @@ t_token	*copy_tokens_until(t_token *start, t_token *end)
 	{
 		new = create_token(start->type, start->val);
 		if (!new)
-			return (free_tokens(head));
+			return (print_err("malloc", "memory exhausted"), free_tokens(head,
+					NULL));
 		add_token(&head, new);
 		start = start->next;
 	}
@@ -58,14 +50,13 @@ t_ast	*parse_pipeline(t_token *tokens, t_claude *claude)
 	t_cmd	*cmds;
 	t_ast	*node;
 
-	if (!tokens)
-		return (NULL);
 	cmds = parser(tokens, claude);
 	if (!cmds)
 		return (NULL);
 	node = create_ast_pipeline(cmds);
 	if (!node)
 	{
+		claude->exit_code = MALLOC_ERR;
 		free_cmds(cmds);
 		return (NULL);
 	}
@@ -95,6 +86,6 @@ t_ast	*parse_parentheses(t_token *tokens, t_claude *claude)
 		return (NULL);
 	}
 	result = parse_expression(inner_tokens, claude);
-	free_tokens(inner_tokens);
+	free_tokens(inner_tokens, NULL);
 	return (result);
 }

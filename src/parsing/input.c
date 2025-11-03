@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 20:01:21 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:22:56 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ static int	process_logical(t_token *tokens, t_claude *claude)
 {
 	t_ast	*ast;
 
-	ast = build_ast(tokens, claude);
-	free_tokens(tokens);
+	ast = parse_expression(tokens, claude);
+	free_tokens(tokens, NULL);
 	if (!ast && claude->exit_code == MALLOC_ERR)
 		return (-1);
 	if (ast)
@@ -64,7 +64,7 @@ static int	process_logical(t_token *tokens, t_claude *claude)
 static int	process_simple(t_token *tokens, t_claude *claude)
 {
 	claude->cmds = parser(tokens, claude);
-	free_tokens(tokens);
+	free_tokens(tokens, NULL);
 	if (!claude->cmds && claude->exit_code == MALLOC_ERR)
 		return (-1);
 	if (claude->cmds)
@@ -91,7 +91,7 @@ int	process_input(char *line, t_claude *claude)
 		return (-1);
 	if (!tokens)
 		return (1);
-	if (has_logical_operators(tokens))
+	if (has_logical_operator(tokens))
 		return (process_logical(tokens, claude));
 	return (process_simple(tokens, claude));
 }

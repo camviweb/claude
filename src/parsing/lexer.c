@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 18:58:52 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:25:37 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,7 @@ int	add_special(t_token **head, char *line, int i)
 	int		len;
 
 	len = 1;
-	new = create_redirect_token(line, i);
-	if (!new)
-		new = create_logic_token(line, i);
+	new = create_special_token(line, i);
 	if (!new)
 		return (-1);
 	if (ft_strlen(new->val) == 2)
@@ -71,6 +69,8 @@ t_token	*lexer(char *line, t_claude *claude)
 	t_token	*head;
 
 	i = check_syntax(line, claude);
+	if (i < 0)
+		return (NULL);
 	head = NULL;
 	while (line[i])
 	{
@@ -84,7 +84,7 @@ t_token	*lexer(char *line, t_claude *claude)
 		{
 			claude->exit_code = MALLOC_ERR;
 			print_err("malloc", "memory exhausted");
-			return (free_tokens(head));
+			return (free_tokens(head, NULL));
 		}
 	}
 	return (head);

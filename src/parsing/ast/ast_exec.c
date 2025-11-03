@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ast_exec.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/03 18:44:36 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/minishell.h"
 
+// NOTE: similar to handle_cmds()
 int	execute_pipeline_ast(t_cmd *pipeline, t_claude *claude)
 {
 	t_cmd	*current;
@@ -66,7 +67,6 @@ int	execute_ast(t_ast *ast, t_claude *claude)
 		return (execute_pipeline_ast(ast->pipeline, claude));
 	else if (ast->type == AST_AND)
 		return (execute_and(ast, claude));
-	else if (ast->type == AST_OR)
+	else
 		return (execute_or(ast, claude));
-	return (GENERAL_ERR);
 }

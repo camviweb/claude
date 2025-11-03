@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/11/02 21:48:46 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 17:02:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,6 @@ int	open_quote(char *line, t_claude *claude)
 
 void	handle_ast(t_ast *ast, t_claude *claude)
 {
-	if (!ast)
-		return ;
 	claude->exit_code = execute_ast(ast, claude);
 	free_ast(ast);
 }
