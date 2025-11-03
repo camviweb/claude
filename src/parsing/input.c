@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/03 18:22:56 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 19:47:44 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ int	exec_cmds(t_claude *claude)
 		return (execute_pipeline(claude));
 }
 
+// NOTE: has to return "-1" when malloc error
+// subfunctions will print the message and set exit code
 static int	process_logical(t_token *tokens, t_claude *claude)
 {
 	t_ast	*ast;
@@ -61,6 +63,8 @@ static int	process_logical(t_token *tokens, t_claude *claude)
 	return (1);
 }
 
+// NOTE: has to return "-1" when malloc error
+// subfunctions will print the message and set exit code
 static int	process_simple(t_token *tokens, t_claude *claude)
 {
 	claude->cmds = parser(tokens, claude);
@@ -76,6 +80,8 @@ static int	process_simple(t_token *tokens, t_claude *claude)
 	return (1);
 }
 
+// NOTE: has to return "-1" when malloc error
+// subfunctions will print the message and set exit code
 int	process_input(char *line, t_claude *claude)
 {
 	t_token	*tokens;

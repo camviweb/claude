@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/11/03 18:49:57 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 19:42:37 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static t_ast	*cleanup_parse(t_ast *left, t_ast *right)
 	return (NULL);
 }
 
+// NOTE: has to return NULL when malloc error and set exit code
+// subfunctions will print the message and set exit code
 static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 		t_claude *claude)
 {
@@ -31,13 +33,12 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 	if (tokens == op || !op->next)
 		return (claude->exit_code = SYNTAX_ERR, print_syntax_err(op->val),
 			NULL);
-	left_tokens = copy_tokens_until(tokens, op);
+	left_tokens = copy_tokens_until(tokens, op, claude);
 	if (!left_tokens)
-		return (claude->exit_code = MALLOC_ERR, NULL);
-	right_tokens = copy_tokens_until(op->next, NULL);
+		return (NULL);
+	right_tokens = copy_tokens_until(op->next, NULL, claude);
 	if (!right_tokens)
-		return (claude->exit_code = MALLOC_ERR, free_tokens(left_tokens, NULL),
-			NULL);
+		return (free_tokens(left_tokens, NULL), NULL);
 	left = parse_expression(left_tokens, claude);
 	right = parse_expression(right_tokens, claude);
 	free_tokens(left_tokens, right_tokens);
@@ -45,8 +46,7 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 		return (cleanup_parse(left, right));
 	node = create_binary_node(left, right, op);
 	if (!node)
-		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
-				"memory exhausted"), cleanup_parse(left, right));
+		return (claude->exit_code = MALLOC_ERR, cleanup_parse(left, right));
 	return (node);
 }
 
@@ -68,6 +68,8 @@ static t_token	*find_logical_op(t_token *tokens)
 	return (and_pos);
 }
 
+// NOTE: has to return NULL when malloc error
+// subfunctions will print the message and set exit code
 t_ast	*parse_expression(t_token *tokens, t_claude *claude)
 {
 	t_token	*op_pos;

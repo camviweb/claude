@@ -64,6 +64,7 @@ ec"ho"
 ech'ho'
 &
 &!
+""e"'c'ho 'b'"o"nj"o"'u'r"
 
 # BINARY
 /bin/echo
@@ -434,6 +435,10 @@ pwd && ls || echo hola
 (true && echo inside)
 (false || echo inside)
 ls && (ls)
+()
+( )
+( ( ) )
+( ( ( ( ) ) ) )
 
 # PARENTHESES WITH && (priority)
 (echo a) && echo b

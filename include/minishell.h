@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/03 16:42:47 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 19:39:58 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -323,8 +323,8 @@ int								execute_ast(t_ast *ast, t_claude *claude);
 // ast_parse.c
 t_ast							*create_binary_node(t_ast *left, t_ast *right,
 									t_token *op_pos);
-t_token							*copy_tokens_until(t_token *start,
-									t_token *end);
+t_token							*copy_tokens_until(t_token *start, t_token *end,
+									t_claude *claude);
 t_ast							*parse_pipeline(t_token *tokens,
 									t_claude *claude);
 t_ast							*parse_parentheses(t_token *tokens,
