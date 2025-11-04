@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:46 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 11:12:37 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 15:26:30 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,9 @@ int	init_claude(t_claude *claude, char **env)
 	claude->env = copy_env(env, claude);
 	if (!claude->env)
 		return (0);
+	claude->exported = copy_env(env, claude);
+	if (!claude->exported)
+		return (0);
 	return (1);
 }
 
@@ -28,6 +31,8 @@ void	free_claude(t_claude *claude)
 	rl_clear_history();
 	if (claude->env)
 		ft_free(claude->env);
+	if (claude->exported)
+		ft_free(claude->exported);
 }
 
 int	convert_exit_code(t_claude *claude)

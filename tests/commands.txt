@@ -121,6 +121,8 @@ unset HOL_A
 unset HOLA_
 unset unset
 unset HOL?A HOL.A
+export +HOLA=bonjour
+export HOL+A=bonjour
 
 export HOLA="cat Makefile | grep NAME" 
 echo $HOLA

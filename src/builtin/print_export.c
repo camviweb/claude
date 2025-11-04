@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 23:35:57 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 00:34:26 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 16:07:29 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	**sort_env(char **env, t_claude *claude)
 	return (sorted);
 }
 
-void	print_sorted_env_var(char *var)
+void	print_sorted_exported_var(char *var)
 {
 	int	i;
 
