@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:30:27 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 18:52:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 19:36:47 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,10 @@ int	unset_env_var(char *name, t_claude *claude)
 		if (!new)
 			return (MALLOC_ERR);
 		claude->env = new;
+		new = reallocate_env_and_remove(i, claude->exported);
+		if (!new)
+			return (MALLOC_ERR);
+		claude->exported = new;
 	}
 	return (SUCCESS);
 }

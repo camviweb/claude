@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 20:33:42 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/04 16:07:27 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 17:45:32 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	set_env_var(char *name, char *val, t_claude *claude)
 	i = find_env_var(name, claude->env);
 	if (i >= 0)
 		return (replace_in_strarr(new, i, &claude->env));
-	return (add_in_strarr(new, &claude->exported));
+	return (add_in_strarr(new, &claude->env));
 }
 
 int	exec_env(t_claude *claude)

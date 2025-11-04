@@ -127,6 +127,13 @@ export HOL+A=bonjour
 export HOLA="cat Makefile | grep NAME" 
 echo $HOLA
 
+export ""
+export %
+export $?
+unset ""
+export ""=""
+export ''=''
+
 # CD
 cd
 cd src obj
@@ -402,6 +409,9 @@ pwd && ls && echo hola
 echo -n bonjour && echo -n hola
 &&
 ls &&
+ls && export ""
+export "" && ls
+ls && >
 
 # LOGICAL OPERATORS (OR ||)
 true || echo should_not_print
@@ -418,6 +428,9 @@ true || true || echo should_not_print
 echo hola || cat
 pwd || ls
 ||
+ls || export ""
+export "" || ls
+ls || <
 
 # COMBINED && and ||
 true && echo yes || echo no
@@ -443,6 +456,8 @@ ls && (ls)
 ( )
 ( ( ) )
 ( ( ( ( ) ) ) )
+( ( ls ) )
+( ( ) ls )
 
 # PARENTHESES WITH && (priority)
 (echo a) && echo b
@@ -516,15 +531,15 @@ false || echo $?
 # WILDCARDS - Basic expansion
 echo *
 ls *
-echo *.c
-echo *.md
+cd *
 echo M*
-echo *file
-echo *ake*
 echo test*
+echo *file
+echo *.md
+echo *ake*
+echo *.*
 
 # WILDCARDS - No matches (pattern stays as-is)
-echo *.xyz
 echo *.nonexistent
 echo zzzz*
 ls *.zzz
@@ -574,29 +589,21 @@ echo *.xyz || echo no_match
 
 # WILDCARDS - Complex patterns
 echo *e*
-echo *e
-echo e*
 echo *.
-echo *.*
 echo *a*e*
 
 # WILDCARDS - Edge cases
-echo **
-echo ***
-echo ****
 echo *******file
 echo Ma*file
+
+# WILDCARDS - Consecutive asterisks (same as one)
+echo **
+echo ***
 
 # WILDCARDS - With commands that fail
 cat *.nonexistent
 ls *.zzz
 cat *.xyz
-
-# WILDCARDS - Empty directory behavior (will pass in current dir)
-echo *
-
-# WILDCARDS - With spaces in results
-echo * * *
 
 # WILDCARDS - Single character before/after
 echo *d
@@ -617,17 +624,8 @@ pwd && echo *
 (ls *.md)
 (echo * && ls)
 
-# WILDCARDS - Sorting (alphabetical)
-echo *
-
 # WILDCARDS - With existing echo test conflict
 echo '*'
-
-# WILDCARDS - Start and end patterns
-echo *e
-echo M*
-echo *.md
-echo *.*
 
 # WILDCARDS - With cat and existing files
 cat M*
@@ -643,14 +641,7 @@ cat *.md
 echo * && echo $?
 echo *.xyz && echo $?
 
-# WILDCARDS - Consecutive asterisks (same as one)
-echo *
-echo **
-echo ***
-
 # MINISHELL MAP
-*
-echo *
 echo D*
 echo *Z
 echo *s hola
@@ -658,11 +649,7 @@ echo *s
 echo hola*hola *
 pwd || ls && echo hola
 pwd || ls || echo hola
-ls || <
-ls && >
 ls || cat | echo
-( ( ls ) )
-( ( ) ls )
 ( ( ls&&pwd ) )
 ( ( ls ) &&pwd )
 (ls && ( ( pwd ) ) )
@@ -700,7 +687,6 @@ ls > Docs/hey && pwd > hola
 cat hola
 cat Docs/hey
 pwd
-ls *
 ls *.*
 ls *.hola
 cat M*le
