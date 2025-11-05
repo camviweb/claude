@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/04 15:58:59 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:16:33 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -184,6 +184,7 @@ int								populate_expanded_str(char *str, char *expanded,
 									t_claude *claude);
 char							*expand_str(char *str, t_claude *claude);
 int								expand(char **str, t_claude *claude);
+int								has_dollar(char *str);
 
 // getter.c
 char							*get_env_val(char *var_name, t_claude *claude);
