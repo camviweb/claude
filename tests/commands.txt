@@ -408,6 +408,8 @@ pwd && ls
 pwd && ls && echo hola
 echo -n bonjour && echo -n hola
 &&
+&&&&&
+&&&&&&&&&&&&&&
 ls &&
 ls && export ""
 export "" && ls
