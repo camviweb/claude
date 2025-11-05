@@ -17,7 +17,7 @@ make
 
 ## Manual tests
 ```
-valgrind --leak-check=full --show-leak-kinds=all ./minishell
+valgrind --leak-check=full --show-leak-kinds=all --suppressions=readline.supp ./minishell
 ```
 | Command | Ouput | No leaks | Exit status | 
 |---------|-------|----------|-------------|

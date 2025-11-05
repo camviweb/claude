@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 18:16:33 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:38:50 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -302,6 +302,7 @@ void							populate_wo_quote_str(char *str,
 									char *wo_quote);
 
 // quote.c
+int								has_quote(char *str);
 int								calculate_wo_quote_len(char *str);
 char							*remove_quote_from_str(char *str);
 int								remove_quote(char **str, t_claude *claude);

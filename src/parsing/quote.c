@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 16:50:06 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 22:27:05 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:38:34 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-static int	has_quote(char *str)
+int	has_quote(char *str)
 {
 	int	i;
 

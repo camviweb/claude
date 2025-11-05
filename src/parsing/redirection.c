@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 18:32:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:47:20 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,8 @@ t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 			print_syntax_err(tokens->val), NULL);
 	if (expand(&tokens->val, claude))
 		return (claude->exit_code = MALLOC_ERR, NULL);
+	if (has_quote(tokens->val) && remove_quote(&tokens->val, claude))
+		return (claude->exit_code = MALLOC_ERR, NULL);
 	fd = open(tokens->val, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd < 0)
 		return (get_error(tokens->val), NULL);
@@ -102,6 +104,8 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
 			print_syntax_err(tokens->val), NULL);
 	if (expand(&tokens->val, claude))
+		return (claude->exit_code = MALLOC_ERR, NULL);
+	if (has_quote(tokens->val) && remove_quote(&tokens->val, claude))
 		return (claude->exit_code = MALLOC_ERR, NULL);
 	fd = open(tokens->val, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	if (fd < 0)
