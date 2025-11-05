@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 15:56:21 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:30:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,4 +76,18 @@ t_cmd	*free_cmds(t_cmd *cmds)
 		cmds = tmp;
 	}
 	return (NULL);
+}
+
+int	outfile_already_exist(char *outfile, t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->outfile[i])
+	{
+		if (!ft_strcmp(outfile, cmd->outfile[i]))
+			return (1);
+		i++;
+	}
+	return (0);
 }

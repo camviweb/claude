@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 15:29:10 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:31:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -252,6 +252,8 @@ void							init_cmd(t_cmd *cmd);
 t_cmd							*create_cmd(void);
 void							add_cmd(t_cmd **cmd, t_cmd *new);
 t_cmd							*free_cmds(t_cmd *cmds);
+int								outfile_already_exist(char *outfile,
+									t_cmd *cmd);
 
 // input_utils.c
 int								cmd_expander(t_cmd *cmd, t_claude *claude);

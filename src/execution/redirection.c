@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 12:31:21 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 15:50:29 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:51:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,11 @@ int	setup_output_redirection(t_cmd *cmd)
 					0644);
 		if (cmd->output_fd < 0)
 			return (get_error(cmd->outfile[i]), GENERAL_ERR);
-		if (dup2(cmd->output_fd, 1) < 0)
-			return (close(cmd->output_fd), get_error("dup2"), GENERAL_ERR);
-		close(cmd->output_fd);
 		i++;
 	}
+	if (dup2(cmd->output_fd, 1) < 0)
+		return (close(cmd->output_fd), get_error("dup2"), GENERAL_ERR);
+	close(cmd->output_fd);
+	cmd->output_fd = 1;
 	return (SUCCESS);
 }

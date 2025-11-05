@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 11:47:17 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 11:16:09 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:48:41 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ int	count_cmds(t_cmd *cmds)
 int	init_pipeline(t_pipeline *ctx, t_cmd *cmds)
 {
 	ctx->prev_fd_in = -1;
+	ctx->cur_fd[0] = -1;
+	ctx->cur_fd[1] = -1;
 	ctx->cmd_count = count_cmds(cmds);
 	ctx->pids = malloc(sizeof(pid_t) * ctx->cmd_count);
 	if (!ctx->pids)

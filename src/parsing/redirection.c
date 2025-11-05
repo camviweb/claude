@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:37:48 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 15:46:02 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 16:33:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,8 @@ t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 		return (NULL);
 	}
 	cmd->append = 0;
+	if (outfile_already_exist(tokens->val, cmd))
+		return (tokens->next);
 	return (handle_outfile_arr(tokens, cmd, claude));
 }
 
@@ -123,6 +125,7 @@ t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 		print_syntax_err(tokens->val);
 		return (NULL);
 	}
-	cmd->append = 1;
+	if (outfile_already_exist(tokens->val, cmd))
+		return (tokens->next);
 	return (handle_outfile_arr(tokens, cmd, claude));
 }
