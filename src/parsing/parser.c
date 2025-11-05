@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 18:04:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 21:22:21 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:25:14 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,10 @@ t_token	*handle_word(t_token *tokens, t_cmd *cmd, t_claude *claude)
 	count = 0;
 	while (cmd->argv[count])
 		count++;
-	if (!reallocate_argv(count, &new_argv))
+	if (!reallocate_strarr(count, &new_argv))
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	copy_argv(new_argv, cmd);
+	copy_strarr(new_argv, cmd->argv);
 	new_argv[count] = ft_strdup(tokens->val);
 	if (!new_argv[count])
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",

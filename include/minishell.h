@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/04 15:58:59 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:29:10 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ typedef struct s_cmd
 	char						**argv;
 	char						*infile;
 	int							input_fd;
-	char						*outfile;
+	char						**outfile;
 	int							output_fd;
 	char						*heredoc_delim;
 	int							heredoc_quoted;
@@ -243,8 +243,8 @@ int								setup_child(t_pipeline *ctx, int i);
 int								reset_redirections(int stdin, int stdout);
 
 // argv.c
-void							copy_argv(char **new_argv, t_cmd *cmd);
-int								reallocate_argv(int count, char ***new_argv);
+void							copy_strarr(char **new_arr, char **arr);
+int								reallocate_strarr(int count, char ***new_arr);
 void							remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
@@ -283,6 +283,8 @@ t_token							*process_heredoc(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);
 t_token							*process_output_redirection(t_token *tokens,
 									t_cmd *cmd, t_claude *claude);
+t_token							*handle_outfile_arr(t_token *tokens, t_cmd *cmd,
+									t_claude *claude);
 t_token							*process_append(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);
 
