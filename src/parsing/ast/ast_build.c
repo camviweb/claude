@@ -50,6 +50,20 @@ static t_ast	*parse_with_operator(t_token *tokens, t_token *op,
 	return (node);
 }
 
+static int	comes_after(t_token *first, t_token *second)
+{
+	t_token	*current;
+
+	current = first;
+	while (current)
+	{
+		if (current == second)
+			return (1);
+		current = current->next;
+	}
+	return (0);
+}
+
 static t_token	*find_logical_op(t_token *tokens)
 {
 	t_token	*or_pos;
@@ -63,7 +77,7 @@ static t_token	*find_logical_op(t_token *tokens)
 		return (and_pos);
 	if (!and_pos)
 		return (or_pos);
-	if (or_pos > and_pos)
+	if (comes_after(and_pos, or_pos))
 		return (or_pos);
 	return (and_pos);
 }
