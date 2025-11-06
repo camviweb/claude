@@ -45,10 +45,9 @@ fi
 echo "[RUN] valgrind memory checks (readline reachable leaks suppressed)"
 set +e
 $timeout_cmd valgrind \
-  --quiet \
   --leak-check=full \
   --show-leak-kinds=all \
-  --errors-for-leak-kinds=definite,indirect \
+  --errors-for-leak-kinds=definite,indirect,possible,reachable \
   --error-exitcode=42 \
   --suppressions="$supp_file" \
   --track-origins=yes \
