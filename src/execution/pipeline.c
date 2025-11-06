@@ -26,8 +26,8 @@ int	execute_pipeline_command(t_pipeline *ctx, t_cmd *cmd, int i,
 	if (ctx->pids[i] == 0)
 	{
 		if (setup_child(ctx, i))
-			exit(GENERAL_ERR);
-		exec_child(cmd, i, claude);
+			cleanup_child_and_exit(claude, ctx, GENERAL_ERR);
+		exec_child(cmd, i, claude, ctx);
 	}
 	return (SUCCESS);
 }

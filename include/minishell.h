@@ -201,7 +201,10 @@ int								calculate_expanded_len(char *str,
 									t_claude *claude);
 
 // child.c
-void							exec_child(t_cmd *cmd, int i, t_claude *claude);
+void							cleanup_child_and_exit(t_claude *claude,
+									t_pipeline *ctx, int exit_code);
+void							exec_child(t_cmd *cmd, int i, t_claude *claude,
+									t_pipeline *ctx);
 int								wait_for_children(t_pipeline *ctx);
 int								setup_child_redirections(t_cmd *cmd,
 									t_claude *claude);
