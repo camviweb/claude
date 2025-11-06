@@ -102,7 +102,7 @@ fclean: clean
 
 re: fclean all
 
-test: test-functional test-valgrind
+test: test-functional test-signal test-valgrind
 
 test-functional: $(NAME)
 	@echo "[TEST] Running functional tests (output comparison)..."
@@ -113,11 +113,14 @@ test-functional: $(NAME)
 	echo "[INFO] Test reports available in test_results/"; \
 	exit $$TEST_EXIT
 
+test-signal: $(NAME)
+	@echo "[TEST] Running signal handling tests (Ctrl-C, Ctrl-D)..."
+	@chmod +x tests/signal_check.sh
+	@bash tests/signal_check.sh
+
 test-valgrind: $(NAME)
 	@echo "[TEST] Running memory leak checks..."
 	@chmod +x tests/memory_check.sh
 	@bash tests/memory_check.sh
 
-test-quick: test-functional
-
-.PHONY: all clean fclean re test test-functional test-valgrind test-quick
+.PHONY: all clean fclean re test test-functional test-signal test-valgrind

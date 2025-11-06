@@ -32,6 +32,11 @@ jobs:
           chmod +x tests/functional.sh tests/generate_html_report.sh
           make test-functional
 
+      - name: Run signal tests
+        run: |
+          chmod +x tests/signal_check.sh
+          make test-signal
+
       - name: Run memory leak checks
         run: |
           chmod +x tests/memory_check.sh

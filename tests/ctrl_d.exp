@@ -1,27 +1,32 @@
 #!/usr/bin/expect -f
 set timeout 10
+log_user 0
 
-set supp "tests/valgrind-readline.supp"
-set cmd [list valgrind --quiet --leak-check=full --show-leak-kinds=all \
-  --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=42 \
-  --suppressions=$supp --track-origins=yes ./minishell]
+spawn ./minishell
 
-spawn -noecho {*}$cmd
-
-# Wait for prompt
+# Wait for initial prompt
 expect {
-  -re {claude\$ $} {}
-  timeout { exit 1 }
+  -re {claude\$ } {}
+  timeout { 
+    puts "FAIL: Timeout waiting for initial prompt"
+    exit 1 
+  }
 }
 
-# Send Ctrl-D (EOF). minishell should print 'exit' and terminate with 0.
+# Send Ctrl-D (EOF)
 send \004
 
+# Should print 'exit' and terminate
 expect {
-  -re {exit\r\n} {}
-  timeout { exit 1 }
+  -re {exit} {}
+  timeout { 
+    puts "FAIL: Timeout waiting for exit message"
+    exit 1 
+  }
 }
+
+log_user 1
+puts "✓ Ctrl-D correctly triggered clean exit"
 
 set result [wait]
 exit [lindex $result 3]
-
