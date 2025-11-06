@@ -133,6 +133,8 @@ export $?
 unset ""
 export ""=""
 export ''=''
+unset export
+export hola | unset hola | echo $?
 
 # CD
 cd
@@ -143,6 +145,17 @@ cd sr
 cd Makefile
 cd $HOME $HOME
 cd minishell Docs crashtest.c
+cd /
+cd "/"
+cd '/'
+cd ///
+cd /minishell
+cd _
+cd $HOME/42
+cd "$PWD/src"
+cd '$PWD/src'
+cd .
+cd ..
 
 # ECHO
 echo
