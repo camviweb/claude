@@ -43,6 +43,7 @@ int	exec_exit(t_cmd *cmd, t_claude *claude)
 	if (!cmd->argv[1])
 	{
 		code = claude->exit_code;
+		free_claude(claude);
 		exit (code);
 	}
 	else if (!is_valid_arg(cmd->argv[1]))
