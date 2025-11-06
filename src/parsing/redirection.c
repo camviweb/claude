@@ -65,38 +65,65 @@ t_token	*process_heredoc(t_token *tokens, t_cmd *cmd, t_claude *claude)
 t_token	*process_output_redirection(t_token *tokens, t_cmd *cmd,
 		t_claude *claude)
 {
+	int	count;
+
+	count = 0;
+	while (cmd->outfile[count])
+		count++;
 	tokens = tokens->next;
 	if (!tokens)
 		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
 			print_syntax_err("newline"), NULL);
 	if (tokens->type != WORD)
-		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
-			print_syntax_err(tokens->val), NULL);
-	if (cmd->outfile)
-		free(cmd->outfile);
-	cmd->outfile = ft_strdup(tokens->val);
-	if (!cmd->outfile)
+	{
+		claude->exit_code = SYNTAX_ERR;
+		claude->stop = 1;
+		print_syntax_err(tokens->val);
+		return (NULL);
+	}
+	if (handle_append_arr(0, count, cmd, claude))
+		return (NULL);
+	return (handle_outfile_arr(tokens, count, cmd, claude));
+}
+
+t_token	*handle_outfile_arr(t_token *tokens, int count, t_cmd *cmd,
+		t_claude *claude)
+{
+	char	**new_outfile;
+
+	if (!reallocate_strarr(count, &new_outfile))
 		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
 				"memory exhausted"), NULL);
-	cmd->append = 0;
+	copy_strarr(new_outfile, cmd->outfile);
+	new_outfile[count] = ft_strdup(tokens->val);
+	if (!new_outfile[count])
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), ft_free(new_outfile), NULL);
+	new_outfile[count + 1] = NULL;
+	free(cmd->outfile);
+	cmd->outfile = new_outfile;
 	return (tokens->next);
 }
 
 t_token	*process_append(t_token *tokens, t_cmd *cmd, t_claude *claude)
 {
+	int	count;
+
+	count = 0;
+	while (cmd->outfile[count])
+		count++;
 	tokens = tokens->next;
 	if (!tokens)
 		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
 			print_syntax_err("newline"), NULL);
 	if (tokens->type != WORD)
-		return (claude->exit_code = SYNTAX_ERR, claude->stop = 1,
-			print_syntax_err(tokens->val), NULL);
-	if (cmd->outfile)
-		free(cmd->outfile);
-	cmd->outfile = ft_strdup(tokens->val);
-	if (!cmd->outfile)
-		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
-				"memory exhausted"), NULL);
-	cmd->append = 1;
-	return (tokens->next);
+	{
+		claude->exit_code = SYNTAX_ERR;
+		claude->stop = 1;
+		print_syntax_err(tokens->val);
+		return (NULL);
+	}
+	if (handle_append_arr(1, count, cmd, claude))
+		return (NULL);
+	return (handle_outfile_arr(tokens, count, cmd, claude));
 }

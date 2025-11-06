@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 18:38:50 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:10:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,11 +69,11 @@ typedef struct s_cmd
 	char						**argv;
 	char						*infile;
 	int							input_fd;
-	char						*outfile;
+	char						**outfile;
 	int							output_fd;
 	char						*heredoc_delim;
 	int							heredoc_quoted;
-	int							append;
+	int							*append;
 	struct s_cmd				*next;
 }								t_cmd;
 
@@ -243,9 +243,16 @@ int								init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int								setup_child(t_pipeline *ctx, int i);
 int								reset_redirections(int stdin, int stdout);
 
+// append.c
+void							copy_intarr(int *new_arr, int *arr,
+									int count);
+int								reallocate_intarr(int count, int **new_arr);
+int								handle_append_arr(int append, int count,
+									t_cmd *cmd, t_claude *claude);
+
 // argv.c
-void							copy_argv(char **new_argv, t_cmd *cmd);
-int								reallocate_argv(int count, char ***new_argv);
+void							copy_strarr(char **new_arr, char **arr);
+int								reallocate_strarr(int count, char ***new_arr);
 void							remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
@@ -283,6 +290,8 @@ t_token							*process_input_redirection(t_token *tokens,
 t_token							*process_heredoc(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);
 t_token							*process_output_redirection(t_token *tokens,
+									t_cmd *cmd, t_claude *claude);
+t_token							*handle_outfile_arr(t_token *tokens, int count,
 									t_cmd *cmd, t_claude *claude);
 t_token							*process_append(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);

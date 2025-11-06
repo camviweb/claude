@@ -6,28 +6,28 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 12:09:22 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 21:40:47 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:24:53 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-void	copy_argv(char **new_argv, t_cmd *cmd)
+void	copy_strarr(char **new_arr, char **arr)
 {
 	int	i;
 
 	i = 0;
-	while (cmd->argv[i])
+	while (arr[i])
 	{
-		new_argv[i] = cmd->argv[i];
+		new_arr[i] = arr[i];
 		i++;
 	}
 }
 
-int	reallocate_argv(int count, char ***new_argv)
+int	reallocate_strarr(int count, char ***new_arr)
 {
-	*new_argv = malloc(sizeof(char *) * (count + 2));
-	if (!*new_argv)
+	*new_arr = malloc(sizeof(char *) * (count + 2));
+	if (!*new_arr)
 		return (0);
 	return (1);
 }
