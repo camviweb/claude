@@ -12,8 +12,21 @@
 
 #include "../../include/minishell.h"
 
+void	cleanup_child_and_exit(t_claude *claude, t_pipeline *ctx, int exit_code)
+{
+	if (claude->cmds)
+		free_cmds(claude->cmds);
+	if (claude->env)
+		ft_free(claude->env);
+	if (claude->exported)
+		ft_free(claude->exported);
+	if (ctx && ctx->pids)
+		free(ctx->pids);
+	exit(exit_code);
+}
+
 // NOTE: has to exit with exit_code for wait_for_children
-void	exec_child(t_cmd *cmd, int i, t_claude *claude)
+void	exec_child(t_cmd *cmd, int i, t_claude *claude, t_pipeline *ctx)
 {
 	char	*executable;
 	int		error;
@@ -21,24 +34,24 @@ void	exec_child(t_cmd *cmd, int i, t_claude *claude)
 	reset_signals_for_child();
 	error = setup_child_redirections(cmd, claude);
 	if (error)
-		exit(error);
+		cleanup_child_and_exit(claude, ctx, error);
 	if (!cmd->argv[0])
-		exit(SUCCESS);
+		cleanup_child_and_exit(claude, ctx, SUCCESS);
 	if (is_builtin(cmd->argv[0]))
-		exit(exec_builtin(cmd, claude));
+		cleanup_child_and_exit(claude, ctx, exec_builtin(cmd, claude));
 	executable = find_executable(cmd->argv[0], claude);
 	if (!executable && claude->exit_code == MALLOC_ERR)
-		exit(MALLOC_ERR);
+		cleanup_child_and_exit(claude, ctx, MALLOC_ERR);
 	if (!executable)
 	{
 		print_err(cmd->argv[0], "command not found");
-		exit(NOTFOUND_ERR);
+		cleanup_child_and_exit(claude, ctx, NOTFOUND_ERR);
 	}
 	(void)i;
 	execve(executable, cmd->argv, claude->env);
 	free(executable);
 	get_error(cmd->argv[0]);
-	exit(GENERAL_ERR);
+	cleanup_child_and_exit(claude, ctx, GENERAL_ERR);
 }
 
 static int	handle_child_status(int status)
