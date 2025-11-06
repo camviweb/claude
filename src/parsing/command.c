@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 16:30:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:16:06 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	init_cmd(t_cmd *cmd)
 	cmd->output_fd = 1;
 	cmd->heredoc_delim = NULL;
 	cmd->heredoc_quoted = 0;
-	cmd->append = 0;
 	cmd->next = NULL;
 }
 
@@ -38,6 +37,7 @@ t_cmd	*create_cmd(void)
 	if (!new->outfile)
 		return (free(new->argv), free(new), NULL);
 	new->outfile[0] = NULL;
+	new->append = NULL;
 	init_cmd(new);
 	return (new);
 }
@@ -68,6 +68,8 @@ t_cmd	*free_cmds(t_cmd *cmds)
 			ft_free(cmds->argv);
 		if (cmds->outfile)
 			ft_free(cmds->outfile);
+		if (cmds->append)
+			free(cmds->append);
 		if (cmds->infile)
 			free(cmds->infile);
 		if (cmds->heredoc_delim)
@@ -76,18 +78,4 @@ t_cmd	*free_cmds(t_cmd *cmds)
 		cmds = tmp;
 	}
 	return (NULL);
-}
-
-int	outfile_already_exist(char *outfile, t_cmd *cmd)
-{
-	int	i;
-
-	i = 0;
-	while (cmd->outfile[i])
-	{
-		if (!ft_strcmp(outfile, cmd->outfile[i]))
-			return (1);
-		i++;
-	}
-	return (0);
 }
