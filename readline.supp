@@ -1,0 +1,13 @@
+{
+   readline_all
+   Memcheck:Leak
+   ...
+   fun:readline
+}
+
+{
+   history_all
+   Memcheck:Leak
+   ...
+   fun:add_history
+}
