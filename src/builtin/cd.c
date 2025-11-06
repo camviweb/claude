@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 17:50:39 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/27 20:01:11 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 16:02:17 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,9 @@ int	update_old_pwd(char *old_pwd, t_claude *claude)
 {
 	int	ret;
 
+	ret = set_exported_var("OLDPWD", old_pwd, claude);
+	if (ret)
+		return (free(old_pwd), ret);
 	ret = set_env_var("OLDPWD", old_pwd, claude);
 	free(old_pwd);
 	return (ret);
@@ -45,7 +48,7 @@ int	update_pwd(t_claude *claude)
 
 	if (!getcwd(buf, PATH_MAX))
 		return (get_error("cd"), GENERAL_ERR);
-	return (set_env_var("PWD", buf, claude));
+	return (set_exported_var("PWD", buf, claude));
 }
 
 int	exec_cd(t_cmd *cmd, t_claude *claude)

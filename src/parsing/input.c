@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 23:59:01 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/03 19:47:44 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:39:00 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	exec_single_command(t_claude *claude)
 	stdin = dup(0);
 	stdout = dup(1);
 	cmd = claude->cmds;
-	if (cmd->infile || cmd->outfile || cmd->heredoc_delim)
+	if (cmd->infile || cmd->outfile[0] || cmd->heredoc_delim)
 	{
 		status = setup_child_redirections(cmd, claude);
 		if (status)

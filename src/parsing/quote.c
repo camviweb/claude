@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 16:50:06 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 22:27:05 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 12:22:55 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-static int	has_quote(char *str)
+int	has_quote(char *str)
 {
 	int	i;
 
@@ -84,17 +84,20 @@ int	quote_remover(t_cmd *cmd, t_claude *claude)
 {
 	int	i;
 
-	i = 0;
-	while (cmd->argv[i])
+	i = -1;
+	while (cmd->argv[++i])
 	{
 		if (has_quote(cmd->argv[i]) && remove_quote(&cmd->argv[i], claude))
 			return (1);
-		i++;
+	}
+	i = -1;
+	while (cmd->outfile[++i])
+	{
+		if (has_quote(cmd->outfile[i]) && remove_quote(&cmd->outfile[i],
+				claude))
+			return (1);
 	}
 	if (cmd->infile && has_quote(cmd->infile) && remove_quote(&cmd->infile,
-			claude))
-		return (1);
-	if (cmd->outfile && has_quote(cmd->outfile) && remove_quote(&cmd->outfile,
 			claude))
 		return (1);
 	if (cmd->heredoc_delim && has_quote(cmd->heredoc_delim))

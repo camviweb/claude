@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:00:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/28 00:34:23 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/04 16:07:28 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ char	*create_env_var(char *name, char *val)
 	char	*new;
 	char	*tmp;
 
+	if (!val)
+		return (ft_strdup(name));
 	tmp = ft_strjoin(name, "=");
 	if (!tmp)
 		return (NULL);
@@ -32,22 +34,22 @@ char	*create_env_var(char *name, char *val)
 	return (new);
 }
 
-int	replace_env_var(char *new, int i, t_claude *claude)
+int	replace_in_strarr(char *new, int i, char ***arr)
 {
-	free(claude->env[i]);
-	claude->env[i] = new;
+	free((*arr)[i]);
+	(*arr)[i] = new;
 	return (SUCCESS);
 }
 
-int	add_env_var(char *new, t_claude *claude)
+int	add_in_strarr(char *new, char ***arr)
 {
 	char	**new_env;
 
-	new_env = reallocate_env_and_add(new, claude->env);
+	new_env = reallocate_env_and_add(new, *arr);
 	if (!new_env)
 		return (free(new), MALLOC_ERR);
 	free(new);
-	claude->env = new_env;
+	(*arr) = new_env;
 	return (SUCCESS);
 }
 

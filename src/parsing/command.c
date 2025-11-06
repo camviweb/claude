@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 12:52:37 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 21:43:30 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:16:06 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,9 @@ void	init_cmd(t_cmd *cmd)
 {
 	cmd->infile = NULL;
 	cmd->input_fd = 0;
-	cmd->outfile = NULL;
 	cmd->output_fd = 1;
 	cmd->heredoc_delim = NULL;
 	cmd->heredoc_quoted = 0;
-	cmd->append = 0;
 	cmd->next = NULL;
 }
 
@@ -35,6 +33,11 @@ t_cmd	*create_cmd(void)
 	if (!new->argv)
 		return (free(new), NULL);
 	new->argv[0] = NULL;
+	new->outfile = malloc(sizeof(char *));
+	if (!new->outfile)
+		return (free(new->argv), free(new), NULL);
+	new->outfile[0] = NULL;
+	new->append = NULL;
 	init_cmd(new);
 	return (new);
 }
@@ -63,10 +66,12 @@ t_cmd	*free_cmds(t_cmd *cmds)
 		tmp = cmds->next;
 		if (cmds->argv)
 			ft_free(cmds->argv);
+		if (cmds->outfile)
+			ft_free(cmds->outfile);
+		if (cmds->append)
+			free(cmds->append);
 		if (cmds->infile)
 			free(cmds->infile);
-		if (cmds->outfile)
-			free(cmds->outfile);
 		if (cmds->heredoc_delim)
 			free(cmds->heredoc_delim);
 		free(cmds);

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/03 19:39:58 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:10:27 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,17 +69,18 @@ typedef struct s_cmd
 	char						**argv;
 	char						*infile;
 	int							input_fd;
-	char						*outfile;
+	char						**outfile;
 	int							output_fd;
 	char						*heredoc_delim;
 	int							heredoc_quoted;
-	int							append;
+	int							*append;
 	struct s_cmd				*next;
 }								t_cmd;
 
 typedef struct s_claude
 {
 	char						**env;
+	char						**exported;
 	t_cmd						*cmds;
 	int							exit_code;
 	int							stop;
@@ -131,6 +132,8 @@ int								find_env_var(char *name, char **env);
 int								is_valid_var_name(char *name);
 
 // env.c
+int								set_env_var(char *name, char *val,
+									t_claude *claude);
 int								exec_env(t_claude *claude);
 
 // exec.c
@@ -144,24 +147,25 @@ int								exec_exit(t_cmd *cmd, t_claude *claude);
 // export_utils.c
 void							print_export_error(char *arg);
 char							*create_env_var(char *name, char *val);
-int								replace_env_var(char *new, int i,
-									t_claude *claude);
-int								add_env_var(char *new, t_claude *claude);
+int								replace_in_strarr(char *new, int i,
+									char ***arr);
+int								add_in_strarr(char *new, char ***arr);
 char							**reallocate_env_and_add(char *var, char **env);
 
 // export.c
 int								extract_var_name_and_val(char *arg,
 									char **var_name, char **var_val);
-int								set_env_var(char *name, char *val,
+int								set_exported_var(char *name, char *val,
 									t_claude *claude);
 int								export_argv(char *arg, t_claude *claude);
-int								print_sorted_env(char **env, t_claude *claude);
+int								print_sorted_exported(char **exported,
+									t_claude *claude);
 int								exec_export(t_cmd *cmd, t_claude *claude);
 
 // print_export.c
 void							sort_env_var(char **env, int count);
 char							**sort_env(char **env, t_claude *claude);
-void							print_sorted_env_var(char *var);
+void							print_sorted_exported_var(char *var);
 
 // pwd.c
 int								exec_pwd(void);
@@ -180,6 +184,7 @@ int								populate_expanded_str(char *str, char *expanded,
 									t_claude *claude);
 char							*expand_str(char *str, t_claude *claude);
 int								expand(char **str, t_claude *claude);
+int								has_dollar(char *str);
 
 // getter.c
 char							*get_env_val(char *var_name, t_claude *claude);
@@ -238,9 +243,16 @@ int								init_pipeline(t_pipeline *ctx, t_cmd *cmds);
 int								setup_child(t_pipeline *ctx, int i);
 int								reset_redirections(int stdin, int stdout);
 
+// append.c
+void							copy_intarr(int *new_arr, int *arr,
+									int count);
+int								reallocate_intarr(int count, int **new_arr);
+int								handle_append_arr(int append, int count,
+									t_cmd *cmd, t_claude *claude);
+
 // argv.c
-void							copy_argv(char **new_argv, t_cmd *cmd);
-int								reallocate_argv(int count, char ***new_argv);
+void							copy_strarr(char **new_arr, char **arr);
+int								reallocate_strarr(int count, char ***new_arr);
 void							remove_empty_unquoted(t_cmd *cmd);
 
 // command.c
@@ -279,6 +291,8 @@ t_token							*process_heredoc(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);
 t_token							*process_output_redirection(t_token *tokens,
 									t_cmd *cmd, t_claude *claude);
+t_token							*handle_outfile_arr(t_token *tokens, int count,
+									t_cmd *cmd, t_claude *claude);
 t_token							*process_append(t_token *tokens, t_cmd *cmd,
 									t_claude *claude);
 
@@ -297,6 +311,7 @@ void							populate_wo_quote_str(char *str,
 									char *wo_quote);
 
 // quote.c
+int								has_quote(char *str);
 int								calculate_wo_quote_len(char *str);
 char							*remove_quote_from_str(char *str);
 int								remove_quote(char **str, t_claude *claude);

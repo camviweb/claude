@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/11/03 17:02:54 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:57:07 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,17 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 			return (1);
 		i++;
 	}
+	i = 0;
+	while (cmd->outfile[i])
+	{
+		if (expand(&cmd->outfile[i], claude))
+			return (1);
+		i++;
+	}
 	remove_empty_unquoted(cmd);
 	if (expand_wildcards_in_cmd(cmd, claude))
 		return (1);
 	if (cmd->infile && expand(&cmd->infile, claude))
-		return (1);
-	if (cmd->outfile && expand(&cmd->outfile, claude))
 		return (1);
 	if (quote_remover(cmd, claude))
 		return (1);
