@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   wildcard_cmd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 00:00:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/27 00:00:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/02 18:58:22 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/minishell.h"
 
-static char	**create_quoted_result(char *arg, t_claude *claude)
+char	**create_single_result(char *arg, t_claude *claude)
 {
 	char	**result;
 
 	result = malloc(sizeof(char *) * 2);
 	if (!result)
-		return (claude->exit_code = MALLOC_ERR,
-			print_err("malloc", "memory exhausted"), NULL);
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), NULL);
 	result[0] = ft_strdup(arg);
 	if (!result[0])
 		return (free(result), claude->exit_code = MALLOC_ERR,
@@ -28,17 +28,17 @@ static char	**create_quoted_result(char *arg, t_claude *claude)
 	return (result);
 }
 
-static int	expand_each_arg(char ***exp, t_cmd *cmd, t_claude *cl, int argc)
+static int	expand_each_arg(char ***exp, t_cmd *cmd, t_claude *claude)
 {
 	int	i;
 
 	i = 0;
-	while (i < argc)
+	while (cmd->argv[i])
 	{
-		if (!cmd->argv_s_quoted[i] && !cmd->argv_d_quoted[i])
-			exp[i] = expand_wildcard(cmd->argv[i], cl);
+		if (has_unquoted_wildcard(cmd->argv[i]))
+			exp[i] = expand_wildcard(cmd->argv[i], claude);
 		else
-			exp[i] = create_quoted_result(cmd->argv[i], cl);
+			exp[i] = create_single_result(cmd->argv[i], claude);
 		if (!exp[i])
 		{
 			while (--i >= 0)
@@ -50,29 +50,61 @@ static int	expand_each_arg(char ***exp, t_cmd *cmd, t_claude *cl, int argc)
 	return (1);
 }
 
+int	has_unquoted_wildcard(char *str)
+{
+	int		i;
+	char	quote;
+
+	i = 0;
+	quote = 0;
+	while (str[i])
+	{
+		if (is_quote(str[i]) && !quote)
+			quote = str[i];
+		else if (str[i] == quote)
+			quote = 0;
+		else if (str[i] == '*' && !quote)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+static int	need_wildcard_expansion(t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd->argv[i])
+	{
+		if (has_unquoted_wildcard(cmd->argv[i]))
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
 int	expand_wildcards_in_cmd(t_cmd *cmd, t_claude *claude)
 {
 	char	**old_argv;
-	int		*old_sq;
-	int		*old_dq;
 	char	***expanded;
 	int		argc;
 
+	if (!need_wildcard_expansion(cmd))
+		return (SUCCESS);
 	old_argv = cmd->argv;
-	old_sq = cmd->argv_s_quoted;
-	old_dq = cmd->argv_d_quoted;
 	argc = 0;
 	while (old_argv[argc])
 		argc++;
 	expanded = malloc(sizeof(char **) * argc);
 	if (!expanded)
-		return (claude->exit_code = MALLOC_ERR,
-			print_err("malloc", "memory exhausted"), 1);
-	if (!expand_each_arg(expanded, cmd, claude, argc))
+		return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+				"memory exhausted"), 1);
+	if (!expand_each_arg(expanded, cmd, claude))
 		return (free(expanded), 1);
 	if (!build_new_argv(cmd, expanded, argc, claude))
 		return (free_expanded_arrays(expanded, argc), 1);
 	free_expanded_arrays(expanded, argc);
-	cleanup_old_argv(old_argv, old_sq, old_dq);
+	ft_free(old_argv);
 	return (0);
 }

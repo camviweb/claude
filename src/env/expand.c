@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 23:22:16 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/02 18:08:11 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	populate_expanded_str(char *str, char *expanded, t_claude *claude)
 	ctx.j = &j;
 	while (str[i])
 	{
-		if ((str[i] == '\'' || str[i] == '\"') && !quote)
+		if (is_quote(str[i]) && !quote)
 			quote = str[i];
 		else if (str[i] == quote)
 			quote = 0;
@@ -70,7 +70,7 @@ int	populate_expanded_str(char *str, char *expanded, t_claude *claude)
 	return (0);
 }
 
-// NOTE: has to return NULL when malloc error
+// NOTE: has to return NULL when malloc error AND print the message
 // subfunctions will print the message
 char	*expand_str(char *str, t_claude *claude)
 {
@@ -82,7 +82,7 @@ char	*expand_str(char *str, t_claude *claude)
 		return (NULL);
 	expanded = malloc(sizeof(char) * (new_len + 1));
 	if (!expanded)
-		return (NULL);
+		return (print_err("malloc", "memory exhausted"), NULL);
 	if (populate_expanded_str(str, expanded, claude))
 		return (free(expanded), NULL);
 	return (expanded);

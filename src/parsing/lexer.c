@@ -6,37 +6,21 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 00:02:24 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 13:44:58 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:25:37 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-int	add_quote(t_token **head, char *line, int i)
+int	skip_space_in_quote(char *line, int i, int len)
 {
-	int		start;
-	char	*in_quote;
-	int		len;
-	t_token	*new;
-	int		is_single_quote;
+	char	quote;
 
-	start = i + 1;
-	len = 0;
-	is_single_quote = (line[i] == '\'');
-	while (line[start + len] && line[start + len] != line[i])
+	quote = line[i + len];
+	len++;
+	while (line[i + len] && line[i + len] != quote)
 		len++;
-	if (!len)
-		return (start + 1);
-	in_quote = ft_substr(line, start, len);
-	if (!in_quote)
-		return (-1);
-	new = create_token(WORD, in_quote, is_single_quote);
-	free(in_quote);
-	if (!new)
-		return (-1);
-	new->was_double_quote = !is_single_quote;
-	add_token(head, new);
-	return (start + len + 1);
+	return (len);
 }
 
 int	add_word(t_token **head, char *line, int i)
@@ -47,12 +31,16 @@ int	add_word(t_token **head, char *line, int i)
 
 	len = 0;
 	while (line[i + len] && !is_whitespace(line[i + len]) && \
-!is_operator(line[i + len]) && !is_quote(line[i + len]))
+!is_operator(line[i + len]))
+	{
+		if (is_quote(line[i + len]))
+			len = skip_space_in_quote(line, i, len);
 		len++;
+	}
 	word = ft_substr(line, i, len);
 	if (!word)
 		return (-1);
-	new = create_token(WORD, word, 0);
+	new = create_token(WORD, word);
 	free(word);
 	if (!new)
 		return (-1);
@@ -66,9 +54,7 @@ int	add_special(t_token **head, char *line, int i)
 	int		len;
 
 	len = 1;
-	new = create_redirect_token(line, i);
-	if (!new)
-		new = create_logic_token(line, i);
+	new = create_special_token(line, i);
 	if (!new)
 		return (-1);
 	if (ft_strlen(new->val) == 2)
@@ -83,13 +69,13 @@ t_token	*lexer(char *line, t_claude *claude)
 	t_token	*head;
 
 	i = check_syntax(line, claude);
+	if (i < 0)
+		return (NULL);
 	head = NULL;
 	while (line[i])
 	{
 		if (is_whitespace(line[i]))
 			i++;
-		else if (is_quote(line[i]))
-			i = add_quote(&head, line, i);
 		else if (is_operator(line[i]))
 			i = add_special(&head, line, i);
 		else
@@ -98,7 +84,7 @@ t_token	*lexer(char *line, t_claude *claude)
 		{
 			claude->exit_code = MALLOC_ERR;
 			print_err("malloc", "memory exhausted");
-			return (free_tokens(head));
+			return (free_tokens(head, NULL));
 		}
 	}
 	return (head);

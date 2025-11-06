@@ -3,22 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   ast_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/03 19:32:08 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/minishell.h"
 
+// NOTE: has to return NULL when malloc error and print the message
 t_ast	*create_ast_node(t_ast_type type)
 {
 	t_ast	*node;
 
 	node = malloc(sizeof(t_ast));
 	if (!node)
-		return (NULL);
+		return (print_err("malloc", "memory exhausted"), NULL);
 	node->type = type;
 	node->pipeline = NULL;
 	node->left = NULL;
@@ -26,6 +27,8 @@ t_ast	*create_ast_node(t_ast_type type)
 	return (node);
 }
 
+// NOTE: has to return NULL when malloc error
+// subfunctions will print the message
 t_ast	*create_ast_pipeline(t_cmd *pipeline)
 {
 	t_ast	*node;

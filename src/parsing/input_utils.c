@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/27 19:59:55 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 17:02:54 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,20 +21,19 @@ int	cmd_expander(t_cmd *cmd, t_claude *claude)
 	i = 0;
 	while (cmd->argv[i])
 	{
-		if (!cmd->argv_s_quoted[i] && expand(&cmd->argv[i], claude))
+		if (expand(&cmd->argv[i], claude))
 			return (1);
 		i++;
 	}
 	remove_empty_unquoted(cmd);
 	if (expand_wildcards_in_cmd(cmd, claude))
 		return (1);
-	if (cmd->infile && !cmd->infile_s_quoted && expand(&cmd->infile, claude))
+	if (cmd->infile && expand(&cmd->infile, claude))
 		return (1);
-	if (cmd->outfile && !cmd->outfile_s_quoted)
-	{
-		if (expand(&cmd->outfile, claude))
-			return (1);
-	}
+	if (cmd->outfile && expand(&cmd->outfile, claude))
+		return (1);
+	if (quote_remover(cmd, claude))
+		return (1);
 	return (0);
 }
 
@@ -81,8 +80,6 @@ int	open_quote(char *line, t_claude *claude)
 
 void	handle_ast(t_ast *ast, t_claude *claude)
 {
-	if (!ast)
-		return ;
 	claude->exit_code = execute_ast(ast, claude);
 	free_ast(ast);
 }

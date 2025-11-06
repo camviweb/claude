@@ -3,15 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ast_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bergun <bergun@student.42.fr>              +#+  +:+       +#+        */
+/*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:45:00 by bergun            #+#    #+#             */
-/*   Updated: 2025/10/25 23:45:00 by bergun           ###   ########.fr       */
+/*   Updated: 2025/11/03 19:54:01 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../include/minishell.h"
 
+// NOTE: has to return NULL when malloc error
+// subfunctions will print the message
 t_ast	*create_binary_node(t_ast *left, t_ast *right, t_token *op_pos)
 {
 	t_ast	*node;
@@ -27,16 +29,8 @@ t_ast	*create_binary_node(t_ast *left, t_ast *right, t_token *op_pos)
 	return (node);
 }
 
-int	handle_parse_error(t_token *left, t_token *right, t_claude *cl)
-{
-	free_tokens(left);
-	free_tokens(right);
-	cl->exit_code = MALLOC_ERR;
-	print_err("malloc", "memory exhausted");
-	return (1);
-}
-
-t_token	*copy_tokens_until(t_token *start, t_token *end)
+// NOTE: has to return NULL when malloc error and print the message
+t_token	*copy_tokens_until(t_token *start, t_token *end, t_claude *claude)
 {
 	t_token	*head;
 	t_token	*new;
@@ -44,35 +38,38 @@ t_token	*copy_tokens_until(t_token *start, t_token *end)
 	head = NULL;
 	while (start && start != end)
 	{
-		new = create_token(start->type, start->val, start->was_single_quote);
+		new = create_token(start->type, start->val);
 		if (!new)
-			return (free_tokens(head));
-		new->was_double_quote = start->was_double_quote;
+			return (claude->exit_code = MALLOC_ERR, print_err("malloc",
+					"memory exhausted"), free_tokens(head, NULL));
 		add_token(&head, new);
 		start = start->next;
 	}
 	return (head);
 }
 
+// NOTE: has to return NULL when malloc error and set exit code
+// subfunctions will print the message
 t_ast	*parse_pipeline(t_token *tokens, t_claude *claude)
 {
 	t_cmd	*cmds;
 	t_ast	*node;
 
-	if (!tokens)
-		return (NULL);
 	cmds = parser(tokens, claude);
 	if (!cmds)
 		return (NULL);
 	node = create_ast_pipeline(cmds);
 	if (!node)
 	{
+		claude->exit_code = MALLOC_ERR;
 		free_cmds(cmds);
 		return (NULL);
 	}
 	return (node);
 }
 
+// NOTE: has to return NULL when malloc error
+// subfunctions will print the message and set exit code
 t_ast	*parse_parentheses(t_token *tokens, t_claude *claude)
 {
 	t_token	*inner_tokens;
@@ -88,14 +85,16 @@ t_ast	*parse_parentheses(t_token *tokens, t_claude *claude)
 		claude->exit_code = SYNTAX_ERR;
 		return (NULL);
 	}
-	inner_tokens = copy_tokens_until(tokens->next, end);
-	if (!inner_tokens)
+	if (tokens->next == end)
 	{
-		claude->exit_code = MALLOC_ERR;
-		print_err("malloc", "memory exhausted");
+		print_syntax_err(")");
+		claude->exit_code = SYNTAX_ERR;
 		return (NULL);
 	}
+	inner_tokens = copy_tokens_until(tokens->next, end, claude);
+	if (!inner_tokens)
+		return (NULL);
 	result = parse_expression(inner_tokens, claude);
-	free_tokens(inner_tokens);
+	free_tokens(inner_tokens, NULL);
 	return (result);
 }

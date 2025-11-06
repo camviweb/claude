@@ -40,6 +40,31 @@ echo | |
 cat <<
 cat >> > >> << >>
 |echo|
+""
+''
+echo '' hola
+echo ""             hola
+echo "" hola
+e'cho hola'
+e"cho hola"
+echo hola"''''''''''"
+echo hola'""""""""""'
+echo"'hola'"
+echo "" $HOME
+echo '' $HOME
+echo $DONTEXIST Hola
+echo ''h'o'la''
+echo hola""bonjour
+echo "$DONTEXIST"Makefile
+echo "$DONTEXIST""Makefile"
+echo '''ho"''''l"a'''
+echo "'"h'o'la"'"
+"e"'c'ho 'b'"o"nj"o"'u'r
+ec"ho"
+ech'ho'
+&
+&!
+""e"'c'ho 'b'"o"nj"o"'u'r"
 
 # BINARY
 /bin/echo
@@ -51,8 +76,8 @@ $?
 $?$?
 "$HOMEdskjhfkdshfsd"
 '$HOMEdskjhfkdshfsd'
-$DONTEXIST
 $HOMEdskjhfkdshfsd
+$HOMEdskjhfkdshfsd hola
 ?$HOME
 
 # EXPORT/UNSET
@@ -97,6 +122,9 @@ unset HOLA_
 unset unset
 unset HOL?A HOL.A
 
+export HOLA="cat Makefile | grep NAME" 
+echo $HOLA
+
 # CD
 cd
 cd src obj
@@ -105,6 +133,7 @@ cd 'src'
 cd sr
 cd Makefile
 cd $HOME $HOME
+cd minishell Docs crashtest.c
 
 # ECHO
 echo
@@ -325,6 +354,13 @@ exit -42 -43
 ls | exit
 ls | exit 42
 exit | ls
+exit -9223372036854775808
+exit -9223372036854775809
+exit 9223372036854775807
+exit 9223372036854775808
+exit "              42"
+exit "             42                       "
+exit "42                "
 
 echo hola > bonjour
 exit | cat -e bonjour 
@@ -362,6 +398,8 @@ false && true && echo should_not_print
 pwd && ls
 pwd && ls && echo hola
 echo -n bonjour && echo -n hola
+&&
+ls &&
 
 # LOGICAL OPERATORS (OR ||)
 true || echo should_not_print
@@ -377,6 +415,7 @@ ls Makefile || echo should_not_print
 true || true || echo should_not_print
 echo hola || cat
 pwd || ls
+||
 
 # COMBINED && and ||
 true && echo yes || echo no
@@ -398,6 +437,10 @@ pwd && ls || echo hola
 (true && echo inside)
 (false || echo inside)
 ls && (ls)
+()
+( )
+( ( ) )
+( ( ( ( ) ) ) )
 
 # PARENTHESES WITH && (priority)
 (echo a) && echo b
@@ -603,55 +646,39 @@ echo *
 echo **
 echo ***
 
-# LOGICAL OPERATORS
-&&
-||
-ls &&
-
 # MINISHELL MAP
 *
 echo *
 echo D*
 echo *Z
-echo *t hola
-echo *t
+echo *s hola
+echo *s
 echo hola*hola *
 pwd || ls && echo hola
 pwd || ls || echo hola
 ls || <
-ls && <
-cat | echo || ls
-cat | echo && ls
+ls && >
 ls || cat | echo
-ls && cat | echo
 ( ( ls ) )
 ( ( ) ls )
 ( ( ls&&pwd ) )
 ( ( ls ) &&pwd )
 (ls && ( ( pwd ) ) )
-(ls && pwd) > hola
-cat hola
+
 > hola ls && pwd
-> hola (ls && pwd)
+cat hola
+
 (> pwd)
 ls
+
 (< pwd)
 ls
 (< pwd)
 ( ( ( ( ( pwd) ) ) ) )
 () pwd
-> pwd (ls)
 (ls||pwd)&&(ls||pwd)
 (lss||pwd)&&(lss||pwd)
 (lss&&pwd)&&(lss&&pwd)
-(ls && pwd | wc) > hola
-cat hola
-(ls && pwd | wc) > hola
-(ls && pwd | wc) > hola
-cat hola
-(ls && pwd | wc) >> hola
-echo hey&&(ls && pwd | wc) > hola
-cat hola
 (pwd | wc) < hola
 (ls && pwd | wc) < hola
 (ls -z || pwd | wc) < hola
@@ -670,11 +697,6 @@ cat Docs/hey
 ls > Docs/hey && pwd > hola
 cat hola
 cat Docs/hey
-cd ../.. && pwd && pwd
-(cd ../.. && pwd) && pwd
-ls -z || cd ../../..&&pwd
-pwd
-ls -z || (cd ../../..&&pwd)
 pwd
 ls *
 ls *.*

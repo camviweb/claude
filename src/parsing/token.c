@@ -6,13 +6,13 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:17:11 by canguyen          #+#    #+#             */
-/*   Updated: 2025/10/25 13:43:01 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/03 16:34:14 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/minishell.h"
 
-t_token	*create_token(t_token_type type, char *val, int was_single_quote)
+t_token	*create_token(t_token_type type, char *val)
 {
 	t_token	*new;
 
@@ -26,8 +26,6 @@ t_token	*create_token(t_token_type type, char *val, int was_single_quote)
 		return (NULL);
 	}
 	new->type = type;
-	new->was_single_quote = was_single_quote;
-	new->was_double_quote = 0;
 	new->next = NULL;
 	return (new);
 }
@@ -47,17 +45,25 @@ void	add_token(t_token **head, t_token *new)
 	current->next = new;
 }
 
-t_token	*free_tokens(t_token *head)
+t_token	*free_tokens(t_token *first, t_token *second)
 {
 	t_token	*tmp;
 
-	while (head)
+	while (first)
 	{
-		tmp = head->next;
-		if (head->val)
-			free(head->val);
-		free(head);
-		head = tmp;
+		tmp = first->next;
+		if (first->val)
+			free(first->val);
+		free(first);
+		first = tmp;
+	}
+	while (second)
+	{
+		tmp = second->next;
+		if (second->val)
+			free(second->val);
+		free(second);
+		second = tmp;
 	}
 	return (NULL);
 }
