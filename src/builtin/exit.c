@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 20:47:51 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/01 20:13:51 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 11:53:36 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,20 +41,23 @@ int	exec_exit(t_cmd *cmd, t_claude *claude)
 	if (isatty(0) && isatty(1))
 		ft_putstr_fd("exit\n", 1);
 	if (!cmd->argv[1])
-		exit(claude->exit_code);
+	{
+		code = claude->exit_code;
+		free_claude(claude);
+		exit (code);
+	}
 	else if (!is_valid_arg(cmd->argv[1]))
 	{
 		ft_putstr_fd("claude: exit: ", 2);
 		ft_putstr_fd(cmd->argv[1], 2);
 		ft_putstr_fd(": numeric argument required\n", 2);
+		free_claude(claude);
 		exit(2);
 	}
 	else if (cmd->argv[2])
-	{
-		print_err("exit", "too many arguments");
-		return (GENERAL_ERR);
-	}
+		return (print_err("exit", "too many arguments"), GENERAL_ERR);
 	code = ft_atoll(cmd->argv[1]);
 	code = ((code % 256) + 256) % 256;
+	free_claude(claude);
 	exit(code);
 }

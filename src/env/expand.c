@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 22:53:08 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/02 18:08:11 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:23:33 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,10 +94,27 @@ int	expand(char **str, t_claude *claude)
 {
 	char	*expanded;
 
-	expanded = expand_str(*str, claude);
-	if (!expanded)
-		return (claude->exit_code = MALLOC_ERR, 1);
-	free(*str);
-	*str = expanded;
+	if (has_dollar(*str))
+	{
+		expanded = expand_str(*str, claude);
+		if (!expanded)
+			return (claude->exit_code = MALLOC_ERR, 1);
+		free(*str);
+		*str = expanded;
+	}
+	return (0);
+}
+
+int	has_dollar(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '$')
+			return (1);
+		i++;
+	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: canguyen <canguyen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:28:30 by canguyen          #+#    #+#             */
-/*   Updated: 2025/11/05 16:31:17 by canguyen         ###   ########.fr       */
+/*   Updated: 2025/11/06 12:22:45 by canguyen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -184,6 +184,7 @@ int								populate_expanded_str(char *str, char *expanded,
 									t_claude *claude);
 char							*expand_str(char *str, t_claude *claude);
 int								expand(char **str, t_claude *claude);
+int								has_dollar(char *str);
 
 // getter.c
 char							*get_env_val(char *var_name, t_claude *claude);
@@ -305,6 +306,7 @@ void							populate_wo_quote_str(char *str,
 									char *wo_quote);
 
 // quote.c
+int								has_quote(char *str);
 int								calculate_wo_quote_len(char *str);
 char							*remove_quote_from_str(char *str);
 int								remove_quote(char **str, t_claude *claude);
