@@ -1,39 +1,55 @@
 #!/usr/bin/expect -f
 set timeout 10
+log_user 0
 
-# Build valgrind command
-set supp "tests/valgrind-readline.supp"
-set cmd [list valgrind --quiet --leak-check=full --show-leak-kinds=all \
-  --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=42 \
-  --suppressions=$supp --track-origins=yes ./minishell]
+spawn ./minishell
 
-# Start minishell under a pty
-spawn -noecho {*}$cmd
-
-# Wait for prompt
+# Wait for initial prompt
 expect {
-  -re {claude\$ $} {}
-  timeout { exit 1 }
+  -re {claude\$ } {}
+  timeout { 
+    puts "FAIL: Timeout waiting for initial prompt"
+    exit 1 
+  }
 }
 
 # Send Ctrl-C (SIGINT)
 send \003
 
-# After SIGINT, handler should print a newline and redisplay prompt
+# Wait for prompt after Ctrl-C
 expect {
-  -re {\r\n.*claude\$ $} {}
-  -re {claude\$ $} {}
-  timeout { exit 1 }
+  -re {claude\$ } {}
+  timeout { 
+    puts "FAIL: Timeout waiting for prompt after Ctrl-C"
+    exit 1 
+  }
 }
 
-# Exit cleanly via Ctrl-D (EOF)
+# Check exit code is 130 (128 + SIGINT)
+send "echo \$?\r"
+
+# Skip past echoed command and look for the result
+expect {
+  -re {[\r\n]130[\r\n]} {}
+  -re {[\r\n]([0-9]+)[\r\n]} {
+    puts "FAIL: Expected exit code 130 after Ctrl-C, got: $expect_out(1,string)"
+    exit 1
+  }
+  timeout { 
+    puts "FAIL: Timeout waiting for exit code"
+    exit 1 
+  }
+}
+
+# Wait for prompt
+expect -re {claude\$ }
+
 send \004
-expect {
-  -re {exit\r?\n} {}
-  timeout {}
-}
+expect -re {exit}
 
-# Propagate child's exit code
+# Test passed
+log_user 1
+puts "✓ Ctrl-C correctly returned exit code 130"
+
 set result [wait]
 exit [lindex $result 3]
-

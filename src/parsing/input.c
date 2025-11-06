@@ -86,6 +86,8 @@ int	process_input(char *line, t_claude *claude)
 {
 	t_token	*tokens;
 
+	if (g_signal == SIGINT)
+		claude->exit_code = 128 + SIGINT;
 	g_signal = 0;
 	if (!*line)
 		return (1);
