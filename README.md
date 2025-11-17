@@ -32,12 +32,12 @@ valgrind --leak-check=full --show-leak-kinds=all --suppressions=readline.supp ./
 |$ /bin/env|PATH=...<br>[other variables]<br>$ |✅|0|
 |$ echo 'hello|claude: syntax error: unclosed quotes<br>$ |✅|2|
 |$ cat \| cat \| cat \| ls |[ls result]<br><br><br><br>$|✅|0|
-|$ echo my shit terminal is [$TERM]|my shit terminal is [xterm-256color]<br>$ |✅|0|
+|$ echo my terminal is [$TERM]|my terminal is [xterm-256color]<br>$ |✅|0|
 |$ echo hola > bonjour<br>$ echo que tal >> bonjour<br>$ cat bonjour|hola<br>que tal<br>$ |✅|0<br>0<br>0|
 |$ cat << hola|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
 |$ cat << 'hola'|> $HOME<br>> hola<br>$HOME<br>$ |✅|0|
 |$ cat << "hola"|> $HOME<br>> hola<br>/home/camvi<br>$ |✅|0|
-|$ cat << $HOME|> prout<br>/home/camvi<br>> $HOME<br>prout<br>/home/camvi<br>$ |✅|0|
+|$ cat << $HOME|> hello<br>> /home/camvi<br>> $HOME<br>hello<br>/home/camvi<br>$ |✅|0|
 |$ cat\|ls|Makefile  src [...]<br><br>$ |✅|0|
 |$ export|export PWD="..."<br>export ...="..."<br>$ |✅|0|
 
