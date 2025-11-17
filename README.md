@@ -2,7 +2,7 @@
 ![validation](./minishell.png)
 
 ## Description
-Recode bash
+Implement a simple shell in C
 
 ## Usage
 ### Compilation
